@@ -7,6 +7,7 @@
   var stage = null;
   var options = {};
   var ready = false;
+  var unavailableReason = "";
   var starting = false;
   var started = false;
   var resumeAvailable = false;
@@ -45,18 +46,25 @@
     if (!root) return;
     clearTimeout(statusTimer);
     var status = root.querySelector(".kl-play-status");
-    status.textContent = message || "";
-    root.querySelector(".kl-resume").hidden = !resumeAvailable || !!message;
-    if (temporary) statusTimer = setTimeout(function () { setStatus(ready ? "" : "جارٍ تجهيز اللعبة…"); }, 3500);
+    status.textContent = unavailableReason || message || "";
+    root.querySelector(".kl-resume").hidden = !resumeAvailable || !!status.textContent;
+    if (temporary && !unavailableReason) statusTimer = setTimeout(function () { setStatus(ready ? "" : "جارٍ تجهيز اللعبة…"); }, 3500);
   }
 
   function setReady(value) {
     ready = !!value;
+    if (ready) unavailableReason = "";
     if (!root) return;
     var play = root.querySelector(".kl-play");
     play.setAttribute("aria-disabled", String(!ready));
-    play.setAttribute("aria-busy", String(!ready || starting));
+    play.setAttribute("aria-busy", String((!ready && !unavailableReason) || starting));
     setStatus(ready ? "" : "جارٍ تجهيز اللعبة…");
+  }
+
+  function setUnavailable(message) {
+    unavailableReason = String(message || "تعذر تشغيل اللعبة في هذا المتصفح. حاول مجدداً أو استخدم متصفحاً يدعم WebGL 2.");
+    starting = false;
+    setReady(false);
   }
 
   function setResumeAvailable(value) {
@@ -99,6 +107,14 @@
     dialog(title, '<p>غير متاح في النسخة الحالية</p><p class="kl-small-note">يمكنك الآن لعب بلوت محلياً مع اللاعبين الآليين من زر «العب بلوت».</p>');
   }
 
+  function runtimeUnavailable() {
+    dialog("تعذر تشغيل اللعبة", '<p class="kl-runtime-unavailable"></p>', [
+      { label: "إعادة المحاولة", primary: true, action: function () { window.location.reload(); } },
+      { label: "إغلاق", action: closeDialog }
+    ]);
+    root.querySelector(".kl-runtime-unavailable").textContent = unavailableReason;
+  }
+
   function profile() {
     dialog("اسم اللاعب", '<label class="kl-profile-label" for="kl-player-input">كيف تحب أن يظهر اسمك؟</label><input id="kl-player-input" class="kl-profile-input" maxlength="20" autocomplete="nickname" enterkeyhint="done"><p class="kl-profile-error" role="status"></p><p class="kl-small-note">اسم محلي لواجهة البداية على هذا الجهاز. لا يرتبط بحساب كملنا.</p>', [
       { label: "حفظ", primary: true, action: function () {
@@ -132,6 +148,7 @@
   }
 
   function toggleMute() {
+    if (unavailableReason) { runtimeUnavailable(); return; }
     if (typeof options.onMute !== "function") { setStatus("الصوت غير جاهز بعد.", true); closeDialog(); return; }
     var next = muted === null ? null : !muted;
     Promise.resolve().then(function () { return options.onMute(next); }).then(function (result) {
@@ -143,6 +160,7 @@
   }
 
   function nativeMenu() {
+    if (unavailableReason) { runtimeUnavailable(); return; }
     if (!ready) { closeDialog(); setStatus("جارٍ تجهيز اللعبة…"); return; }
     if (starting || typeof options.onNativeMenu !== "function") return;
     starting = true;
@@ -158,6 +176,7 @@
   }
 
   function play(resume) {
+    if (unavailableReason) { runtimeUnavailable(); return; }
     if (!ready) { setStatus("جارٍ تجهيز اللعبة…", false); return; }
     if (starting) return;
     var callback = resume ? options.onResume : options.onPlay;
@@ -299,6 +318,7 @@
   var api = {
     mount: mount,
     setReady: setReady,
+    setUnavailable: setUnavailable,
     setResumeAvailable: setResumeAvailable,
     setMuted: function (value) { muted = typeof value === "boolean" ? value : null; },
     show: show,

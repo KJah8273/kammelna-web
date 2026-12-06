@@ -285,10 +285,11 @@
     return connection;
   }
 
-  function fail() {
+  function fail(message) {
     failed = true;
     ready = false;
     showHomeButton(false);
+    callLobby("setUnavailable", message || "تعذر تشغيل اللعبة في هذا المتصفح. أعد التحميل للمحاولة مجدداً.");
     callLobby("hide");
   }
 

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#120b07">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>كملنا — بلوت | إعادة بناء WebGL</title>
-  <link rel="stylesheet" href="Menu/menu.css?v=20261206.2">
+  <link rel="stylesheet" href="Menu/menu.css?v=20261206.3">
   <style>
     :root { color-scheme: dark; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
     * { box-sizing: border-box; }
@@ -70,11 +70,12 @@
     <h2 id="error-title">تعذر تشغيل اللعبة</h2>
     <p id="error-message" class="note"></p>
     <button id="retry" type="button">حاول مجدداً</button>
+    <button id="menu-after-error" type="button" hidden>العودة إلى القائمة</button>
     <details><summary>تفاصيل الخطأ</summary><pre id="error-details"></pre></details>
   </section>
   <noscript>فعّل JavaScript في المتصفح لتشغيل اللعبة.</noscript>
-  <script src="Menu/menu.js?v=20261206.2"></script>
-  <script src="Menu/bridge.js?v=20261206.2"></script>
+  <script src="Menu/menu.js?v=20261206.3"></script>
+  <script src="Menu/bridge.js?v=20261206.3"></script>
   <script>
     (function () {
       "use strict";
@@ -85,6 +86,7 @@
       var fill = document.getElementById("progress-fill");
       var percentLabel = document.getElementById("progress-value");
       var errorPanel = document.getElementById("error-panel");
+      var menuAfterError = document.getElementById("menu-after-error");
       var fullscreen = document.getElementById("fullscreen");
       var slowRetry = document.getElementById("slow-retry");
       var loaderTimer;
@@ -92,7 +94,7 @@
       var lastProgressAt = Date.now();
       var highestProgress = 0;
       var failed = false;
-      window.kammelnaStatus = { phase: "boot", progress: 0, shellVersion: "2026-12-06.2" };
+      window.kammelnaStatus = { phase: "boot", progress: 0, shellVersion: "2026-12-06.3" };
       if (window.KammelnaBridge && window.KammelnaLobby) {
         window.KammelnaBridge.mount();
         loading.hidden = true;
@@ -102,7 +104,7 @@
       function fail(message, details) {
         if (failed) return;
         failed = true;
-        if (window.KammelnaBridge && window.KammelnaBridge.fail) window.KammelnaBridge.fail();
+        if (window.KammelnaBridge && window.KammelnaBridge.fail) window.KammelnaBridge.fail(message);
         clearTimers();
         window.kammelnaStatus.phase = "error";
         document.body.dataset.state = "error";
@@ -112,10 +114,16 @@
         document.getElementById("error-message").textContent = message;
         document.getElementById("error-details").textContent = String(details || message);
         errorPanel.hidden = false;
+        menuAfterError.hidden = !(window.KammelnaLobby && window.KammelnaLobby.show);
         document.getElementById("retry").focus();
       }
       function restart() { window.location.reload(); }
       document.getElementById("retry").addEventListener("click", restart);
+      menuAfterError.addEventListener("click", function () {
+        if (!window.KammelnaLobby) return;
+        errorPanel.hidden = true;
+        window.KammelnaLobby.show();
+      });
       slowRetry.addEventListener("click", restart);
       canvas.addEventListener("pointerdown", function () { canvas.focus({ preventScroll: true }); }, { passive: true });
       canvas.addEventListener("webglcontextlost", function () {

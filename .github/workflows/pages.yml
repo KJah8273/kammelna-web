@@ -9,6 +9,7 @@ on:
       - 'Builds/WebGL/**'
       - 'tools/check-webgl.mjs'
       - 'tools/check-menu-bridge.mjs'
+      - 'tools/check-menu-live.cjs'
       - 'tools/prepare-webgl.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -45,6 +46,24 @@ jobs:
           python3 tools/prepare-webgl.py
           node tools/check-webgl.mjs Builds/WebGL "$RUNNER_TEMP/web-check.json"
           node tools/check-menu-bridge.mjs
+
+      - name: Prepare browser verification
+        run: npm install --prefix "$RUNNER_TEMP/kammelna-browser-check" --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
+
+      - name: Verify the recovered menu with the installed Chrome browser
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/kammelna-browser-check/node_modules/playwright-core
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node tools/check-menu-live.cjs Builds/WebGL "$RUNNER_TEMP/kammelna-menu-live"
+
+      - name: Preserve browser verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kammelna-menu-browser-check
+          path: ${{ runner.temp }}/kammelna-menu-live
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
