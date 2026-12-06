@@ -1,19 +1,20 @@
 #!/usr/bin/env node
-// Built-in Node modules only. This checks package integrity and launcher control
-// flow in a deliberately small DOM stub; it is not browser or gameplay testing.
+// Built-in Node modules; rebuilt manifests share the Python import validator.
+// Checks integrity and launcher control flow, not browser rendering or gameplay.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const buildRoot = path.resolve(process.argv[2] || path.join(projectRoot, 'Builds/WebGL'));
 const reportPath = path.resolve(process.argv[3] || path.join(projectRoot, 'BuildReports/web-check.json'));
 const report = {
   checkedAtUtc: new Date().toISOString(), nodeVersion: process.version,
-  scope: 'Supplied WebGL artifact integrity and simulated launcher control flow; no browser rendering or gameplay.',
+  scope: 'WebGL artifact integrity and simulated launcher control flow; no browser rendering or gameplay.',
   unityRebuilt: false, tests: [],
 };
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -30,6 +31,12 @@ async function check(name, run) {
 }
 
 const html = await fs.readFile(path.join(buildRoot, 'index.html'), 'utf8');
+const buildFiles = await fs.readdir(path.join(buildRoot, 'Build'));
+function compiledArtifact(suffix) {
+  const matches = buildFiles.filter(name => name.endsWith(suffix));
+  assert.equal(matches.length, 1, `Expected exactly one uncompressed ${suffix} artifact`);
+  return 'Build/' + matches[0];
+}
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
   .filter(match => !/\bsrc\s*=/i.test(match[1])).map(match => match[2]);
 const launcherSource = inlineScripts.join('\n');
@@ -160,9 +167,36 @@ await check('HTML template variables resolved and element IDs unique', () => {
   return { inlineScripts: inlineScripts.length, elementIds: ids.length, htmlSha256: digest(html) };
 });
 
+await check('Unity rebuild status is backed by a validated export manifest', async () => {
+  const manifestPath = path.join(buildRoot, 'build-manifest.json');
+  try { await fs.access(manifestPath); }
+  catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return { unityRebuilt: false, reason: 'No rebuild manifest; the player remains the supplied compiled artifact.' };
+  }
+  const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  let result;
+  try {
+    result = execFileSync(python, [path.join(projectRoot, 'tools/import-cloud-build.py'), buildRoot,
+      '--validate-only', '--artifacts-only'], { encoding: 'utf8', timeout: 120000, maxBuffer: 1024 * 1024 });
+  } catch (error) {
+    throw new Error(String(error.stderr || error.message).trim());
+  }
+  const verification = JSON.parse(result);
+  assert.equal(verification.validated, true);
+  assert.equal(verification.unityRebuilt, true);
+  report.unityRebuilt = true;
+  report.buildMetadata = verification;
+  return verification;
+});
+
 await check('Inline, Unity and recovered-menu JavaScript parse', async () => {
   new vm.Script(launcherSource, { filename: 'index.html:inline' });
-  const scripts = ['Build/WebGL.loader.js', 'Build/WebGL.framework.js', 'Menu/menu.js', 'Menu/bridge.js'];
+  const scripts = [compiledArtifact('.loader.js'), compiledArtifact('.framework.js'), 'Menu/menu.js', 'Menu/bridge.js'];
+  for (const name of ['Menu/online-client.js', 'Menu/online.js']) {
+    try { await fs.access(path.join(buildRoot, name)); scripts.push(name); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
   for (const name of scripts) {
     new vm.Script(await fs.readFile(path.join(buildRoot, name), 'utf8'), { filename: name });
   }
@@ -208,18 +242,18 @@ await check('All launcher-referenced asset files exist and are nonempty', async 
   return { assets, optionalStreamingAssetsDirectory: h.call.config.streamingAssetsUrl };
 });
 
-await check('Supplied WebAssembly module validates and compiles in Node V8', async () => {
-  const bytes = await fs.readFile(path.join(buildRoot, 'Build/WebGL.wasm'));
+await check('Exported WebAssembly module validates and compiles in Node V8', async () => {
+  const bytes = await fs.readFile(path.join(buildRoot, compiledArtifact('.wasm')));
   assert.deepEqual([...bytes.subarray(0, 8)], [0, 97, 115, 109, 1, 0, 0, 0]);
-  assert.ok(WebAssembly.validate(bytes), 'WebAssembly.validate rejected the supplied module');
+  assert.ok(WebAssembly.validate(bytes), 'WebAssembly.validate rejected the exported module');
   const module = await WebAssembly.compile(bytes);
   return { sizeBytes: bytes.length, imports: WebAssembly.Module.imports(module).length,
     exports: WebAssembly.Module.exports(module).length, instantiated: false,
-    note: 'This compiles the supplied WASM in V8; it does not rebuild modified Unity C#.' };
+    note: 'V8 compilation is not a Unity source rebuild; unityRebuilt is established separately by export-manifest verification.' };
 });
 
 await check('Unity data header and all entry ranges are valid', async () => {
-  const bytes = await fs.readFile(path.join(buildRoot, 'Build/WebGL.data'));
+  const bytes = await fs.readFile(path.join(buildRoot, compiledArtifact('.data')));
   const magic = Buffer.from('UnityWebData1.0\0', 'ascii');
   assert.ok(bytes.subarray(0, magic.length).equals(magic), 'Unexpected Unity data format');
   const headerEnd = bytes.readUInt32LE(magic.length);

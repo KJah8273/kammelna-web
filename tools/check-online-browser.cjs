@@ -4,6 +4,8 @@
 // installed Chrome, and the real Unity backend. No browser download, existing
 // profile, tracing/storage-state export, sandbox disabling, or billing changes.
 // Run only after compiling the new online-capable WASM and publishing KammelnaWeb.
+// Requires ONLINE_LIVE_TEST=1; keep this as an explicit post-build/manual gate.
+// Every execution creates four temporary guest identities whose profiles remain.
 // CHROME_BIN, PLAYWRIGHT_MODULE, WEBGL_ROOT, ONLINE_TEST_OUTPUT are configurable.
 // ONLINE_NATIVE_CLIENTS=2 (default) or 4: the remaining clients are lightweight
 // browser pages running the same real service client, without another Unity VM.
@@ -102,6 +104,10 @@ async function waitAck(page,version){
   await page.waitForFunction(()=>window.KammelnaBridge.getView()==='online'&&document.getElementById('kammelna-lobby').hidden);
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 }
+async function waitActionFinished(page){
+  await page.waitForFunction(()=>window.__onlineSmoke.commands.filter(command=>command.method==='OnlineActionFinished').length>=window.__onlineSmoke.actions.length,null,{timeout:20000});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+}
 async function clickCard(page){
   const state=await view(page),game=state.room.game,action=game.actions.find(a=>a.kind==='card');assert.ok(action,'Own seat has no legal card');
   const index=game.hand.indexOf(action.card),n=game.hand.length,spacing=n<2?0:Math.min(116,798/(n-1)),x=-spacing*(n-1)*0.5+spacing*index;
@@ -110,7 +116,7 @@ async function clickCard(page){
   await page.bringToFront();await page.mouse.click(left+(540+x)*scale,top+1654*scale);
   await page.waitForFunction(id=>window.__onlineSmoke.actions.includes(id),action.id,{timeout:10000});
   await page.waitForFunction(version=>window.KammelnaServices.getState().room?.game?.version>version,game.version,{timeout:20000});
-  const next=await view(page);await waitAck(page,next.room.game.version);return next;
+  const next=await view(page);await waitAck(page,next.room.game.version);await waitActionFinished(page);return next;
 }
 
 async function mockedUi(){
@@ -148,6 +154,7 @@ async function mockedUi(){
 async function main(){
   await fsp.mkdir(outputDir,{recursive:true});
   try{
+    assert.ok(/^(1|true)$/i.test(process.env.ONLINE_LIVE_TEST||''),'Set ONLINE_LIVE_TEST=1 for this explicit live-service check; it creates four guest profiles.');
     await startServer();await step('installed Chrome provides sandboxed WebGL2',launch);
     await step('online HTML workflows preserve input and render remote text safely',mockedUi);
     await step('new native capability and real service client load in isolated contexts',async()=>{
@@ -189,6 +196,7 @@ async function main(){
       const start=await view(pages[0]),sun=start.room.game.actions.find(a=>a.kind==='sun');assert.ok(sun);
       await pages[0].evaluate(id=>window.kammelnaUnity.SendMessage('Action '+id,'Press'),sun.id);
       await pages[0].waitForFunction(id=>window.__onlineSmoke.actions.includes(id),sun.id);await waitAck(pages[0],2);
+      await waitActionFinished(pages[0]);
       await refresh(pages[1]);await waitAck(pages[1],2);
       assert.equal((await view(pages[0])).room.game.phase,'playing');
       for(let i=0;i<2;i++){await screenshot(pages[i],`02-player-${i}-eight-cards`);}

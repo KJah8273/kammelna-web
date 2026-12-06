@@ -1,235 +1,207 @@
 # Kammelna browser port
 
-**Play online:** [kjah8273.github.io/kammelna-web](https://kjah8273.github.io/kammelna-web/)
+**Play:** [kjah8273.github.io/kammelna-web](https://kjah8273.github.io/kammelna-web/)
 
-**Repository:** [KJah8273/kammelna-web](https://github.com/KJah8273/kammelna-web)
+**Source:** [KJah8273/kammelna-web](https://github.com/KJah8273/kammelna-web)
 
-## Current status
+A WebAssembly reconstruction of Kammelna Baloot, using the supplied Unity project
+and original artwork, fonts, audio and recovery evidence from the 3.10.1 XAPK.
 
-This repository continues the supplied Unity project using the original 3.10.1
-XAPK and recovery files. It now includes an interactive browser main menu based
-on the supplied screenshot, using original artwork recovered from the phone
-menu scene and sprite atlases. The package contains **48 recovered PNGs and three
-original font files**, with their source references and hashes.
+## Current build status
 
-**The included `.wasm`, `.data`, loader and framework are the previously supplied
-compiled player. The new main menu is HTML/CSS/JavaScript above the Unity canvas;
-it connects to the existing player's real buttons. The pending C# fixes, in-game
-layout changes and new suit icons still require a full Unity rebuild.**
+Source commit `bfe2691` includes the online client, server integration, recovered
+table artwork, wallpaper shop and a Unity JSON decoding fix. **Unity Build
+Automation build #2 successfully exported the new WebAssembly player after
+all 426 Editor checks passed. The archive has not been downloaded or imported,
+and the website still serves the previous offline player.**
 
-No new Unity player was compiled in this environment. Unity and a standalone
-C# compiler were unavailable. **The supplied player is now deployed and has
-passed a live desktop Brave smoke test**, including a completed Hokom round,
-round scoring, the next deal, and save/resume across a page reload.
-A physical iPad play test has not been completed. The current scope is a local
-Baloot reconstruction; the complete original Android client has not been restored.
+Unity lists a **28.55 MB ZIP** for build #2. Its download redirect was blocked
+in Brave with `ERR_BLOCKED_BY_CLIENT`, and the browser connection subsequently
+stopped responding. Local artifact validation and native online browser testing
+remain pending. See the [build #2 record](BuildReports/cloud-build-2.md).
 
-The new menu also passed a separate **nine-step real Chromium integration test**:
-initialization, Play, Home, Resume, resume after reload, local profile persistence,
-rules and the unavailable-WebGL fallback. The successful
-[menu verification and Pages run](https://github.com/KJah8273/kammelna-web/actions/runs/47687441846)
-tested commit `18205ec`, using Chrome 158.0.8127.88 with its sandbox enabled.
-See [the menu test record](BuildReports/menu-smoke-test.md) and the earlier
-[desktop gameplay test](BuildReports/live-smoke-test.md) for their distinct scopes.
+Build #1 compiled the C# scripts and passed 394 engine/asset checks and 19 UI
+checks, then stopped at an online-state regression. The fix and additional
+literal server fixtures are included in build #2. See the
+[first build record](BuildReports/cloud-build-1.md).
 
-## Recovered main menu
+| Component | Current status |
+| --- | --- |
+| Live GitHub Pages player and checked-in `Builds/WebGL` | Previously supplied offline WebAssembly player with the earlier recovered-art menu |
+| Latest `Assets` source | Successfully compiled and exported by UBA #2 from `bfe2691`; new output has not been imported into `Builds/WebGL` |
+| Unity build target | **Kammelna WebGL Online**, Unity **6000.3.8f1**, Web target, free Windows builder; pre-export and post-export hooks configured |
+| New native client verification | 394 engine/asset + 19 Arabic UI + 13 online presentation checks passed; actual rebuilt-player browser gameplay pending |
+| Physical iPad | Not tested |
 
-The header, logo, selector, profile artwork, cards, rug, circular green Play
-button, side buttons and bottom navigation use recovered game sprites. Arabic
-text uses the original HacenLiner and Sukar fonts. The portrait menu scales from
-the supplied 709 × 1536 reference, with safe-area handling and touch controls.
+The earlier hosted player passed a desktop Brave smoke test through a Hokom
+round, its score, the next deal and save/resume after reload. The earlier menu
+also passed nine real Chrome integration steps. Those records describe the
+previous player, not the new online export:
+[gameplay](BuildReports/live-smoke-test.md),
+[menu](BuildReports/menu-smoke-test.md).
 
-Play opens the actual local Unity game. Returning home saves it; Resume uses the
-player's existing saved-game callback. More contains sound, rules, information,
-local name editing and access to an older save through the native Unity menu.
-The guest name belongs only to this browser interface and does not create or
-modify a Kammelna account.
+The [live service check](BuildReports/online-service-smoke-test.md) separately
+verified four Unity guests, private/password rooms, friends, chat, private
+hands, one server-authorized trick and reconnect. It used REST requests and
+does not substitute for a rebuilt-player browser test.
 
-Online rooms, friends, rankings, purchases and tournaments are unavailable; their
-controls explain that limitation. There are no fabricated notification counts or
-tournament dates. If WebGL2 cannot start, the menu remains viewable and Play
-shows the actual failure reason instead of pretending the game is still loading.
+See the [build guide](tools/BUILD_WEBGL.md) and
+[Unity build #2](https://cloud.unity.com/organizations/18968509149608/projects/fc16d10b-06a2-4f37-8319-3c1bc83a0a2a/cloud-build/buildtargets/kammelna-webgl-online/builds/2).
 
-The specific wooden tournament advertisement and silver lettering in the photo
-were not found in the supplied recovery. That area uses an original brown panel
-and readable text. The in-game table retains the supplied Unity build's existing
-layout. See [menu provenance](RecoveryReports/menu-provenance.md) for the exact
-asset sources, implementation boundary and remaining visual gaps.
+## Features in the updated source
 
-## Automatic GitHub Pages deployment
+- **Online Baloot:** named rooms, public/private visibility, optional password
+  protection for public rooms and required passwords for private rooms. Four
+  human players share a server-controlled match; each receives only their own
+  hand and the permitted public table state.
+- **Friends and chat:** friend codes, requests, invitations, room chat and global
+  community chat. An invitation does not bypass a room password.
+- **Rankings:** server-owned match statistics with no seeded wins. Only completed
+  matches with four original human players, no bots and no timeout substitutions
+  earn ranked results.
+- **Offline practice:** the local Baloot engine and its saved game remain
+  separate from online room state. Returning from an online table cannot replace
+  the offline save.
+- **Original artwork:** recovered menu/table sprites, card faces, Arabic fonts,
+  sound effects and nine-slice controls. The updated menu removes the requested
+  notification, subscription, voice-session, friendly-game and tournament/league
+  shortcuts.
+- **Free wallpaper shop:** preview and choose among five recovered table
+  backgrounds. Selection is stored locally and synchronized to the guest profile
+  when connected; the rebuilt native client applies it to both table modes.
 
-The Pages workflow in `.github/workflows/pages.yml` validates and publishes the
-contents of `Builds/WebGL` to the play URL above. It runs automatically when
-changes to that folder, the web preparation/check scripts, or the workflow reach `main`.
+| Wallpaper | Source ID |
+| --- | --- |
+| الطاولة الأصلية | `classic` |
+| المجلس | `majlis` |
+| بيت الشعر | `bait-shaar` |
+| الحديقة | `garden` |
+| جبال أبها | `abha` |
 
-The large WebAssembly file is stored as `Build/WebGL.wasm.gz` to fit the connected
-upload service's request limit. The workflow restores `WebGL.wasm` and verifies
-its recorded size and SHA-256 before publishing. Browsers receive the original
-uncompressed file; no special compression headers or player changes are required.
-The local Python launcher performs the same restoration automatically.
+The browser UI waits for the new native capability handshake and a table-state
+acknowledgement before presenting online gameplay. Copying new JavaScript over
+the old player does not add the missing Unity rendering code.
 
-The deployment currently uses the **supplied existing compiled player plus the
-updated shell and recovered-art browser menu**. GitHub Actions validates the
-artifacts and bridge, then runs the real Chrome menu integration test before
-publishing. It does not compile Unity C# in this workflow.
-The gameplay, Arabic UI, and recovered-icon source updates require a licensed
-Unity rebuild. After a new build, `python tools/prepare-webgl.py --pack` refreshes
-the stored WebAssembly file and its checksum. Committing the generated WebGL files
-to `main` then publishes the rebuilt game automatically.
+### Guest identities and service scope
 
-Opening the hosted play URL requires no local server, editor installation, or
-download of the Unity project.
+Online play uses this port's own anonymous Unity Authentication identities and
+the `KammelnaWeb` Cloud Code service. These guests are separate from original
+Kammelna app accounts. Their Unity session token is retained in this browser;
+clearing browser storage can lose that identity. Original account sign-in,
+purchases, balances and account transfer are not implemented.
 
-## Build the updated Unity source on Windows
+The authoritative server uses a private Cloud Save document, validates actions
+against the current match and deduplicates retried mutations. It is designed for
+a small community; its shared-document architecture and service quotas limit
+scale. The wallpaper shop makes no purchases. See
+[server setup, rules and limits](server/README.md).
 
-The repository root is the Unity project directory. These build steps produce a
-new player containing the pending C# and resource changes.
+## Build and publish
 
-1. Clone or download this repository.
-2. Use **Unity 6000.3.8f1**, with a valid Unity license and **Web Build Support** installed.
-3. Close this project in Unity if using the command below.
-4. Open PowerShell in the repository root, then run:
+The repository root is the Unity project. Use the configured Unity Build
+Automation target or a licensed local **Unity 6000.3.8f1** installation with
+**Web Build Support**. Both paths run the engine, Arabic UI and online
+presentation suites before exporting a player.
 
-```powershell
-& .\tools\build-webgl.ps1
+A successful rebuild must produce a fresh player, the online JavaScript bridge,
+all menu assets, current Editor reports and a `build-manifest.json` with
+source/output hashes. The build gate rejects the supplied old player.
+
+GitHub Pages publishes the checked-in `Builds/WebGL` folder through
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml). This workflow
+validates the exported files and runs browser checks; it **does not compile
+Unity C#**. Unity Build Automation does not automatically replace the files in
+this repository.
+
+Release tooling and these records are intended for
+`release/unity-online-build-2` until the archive is available and validated.
+They do not replace the live player by themselves. Obtain build #2's complete
+ZIP through its normal Unity dashboard download, then validate, import and pack
+it from a checkout whose authored Unity inputs match `bfe2691`:
+
+```text
+python tools/import-cloud-build.py UNITY_BUILD.zip --validate-only
+python tools/import-cloud-build.py UNITY_BUILD.zip
+python tools/prepare-webgl.py --pack
 ```
 
-For an editor outside the default Unity Hub location:
+The importer verifies the native bridge and successful Editor reports before
+replacing the previous player. A failed validation leaves the old output intact.
 
-```powershell
-& .\tools\build-webgl.ps1 -UnityPath 'D:\UnityEditors\6000.3.8f1\Editor\Unity.exe'
-```
+The pack helper stores the player as `*.wasm.gz` with its size and SHA-256.
+The Pages workflow restores and verifies the original uncompressed bytes before
+publishing. Keep the export's HTML, data, framework, loader, assets and manifest
+together. A source-only commit does not update the running Unity player.
 
-Or open the project in Unity, switch **File → Build Profiles → Web**, then use
-**Kammelna → Build WebGL**. The build runs the gameplay and UI regression suites,
-checks the generated artifacts and writes a source/build hash manifest.
+See [BUILD_WEBGL.md](tools/BUILD_WEBGL.md) for build commands, cloud settings and
+release verification.
 
-See `tools/BUILD_WEBGL.md` for full details. Logs and test reports go to
-`BuildReports`. The output folder is `Builds/WebGL`.
+## Run locally and reproduce checks
 
-## Run the browser version locally
-
-With Python 3 installed, double-click **Start-WebGL.cmd**. It starts a server
-only on this computer and opens the game in your browser. Keep its terminal
-window open while playing. This launcher works with the included old player,
-or with the updated player after a successful Unity build.
-
-On other systems, or from a terminal:
+The hosted play link needs no local server or editor installation. For local
+development, use Python 3:
 
 ```text
 python tools/serve-webgl.py --open
 ```
 
-If port 8000 is occupied, add `--port 8001`. Other static HTTP/HTTPS hosts can
-serve the entire `Builds/WebGL` folder after `python tools/prepare-webgl.py`.
-Serve `.wasm` as `application/wasm` and
-`.data` as `application/octet-stream`. Opening `index.html` directly from the
-filesystem is not supported by this Unity build.
+On Windows, `Start-WebGL.cmd` runs the same local launcher. Add `--port 8001`
+if needed. Serve the game over HTTP/HTTPS; opening `index.html` directly from
+the filesystem is unsupported. Offline practice can run without a match
+server after loading, but this is not an offline-installable PWA guarantee.
 
-The current game runs locally against bots. It does not implement original
-accounts, purchases or online multiplayer. Loaded gameplay does not require
-an online match server; offline reopening of the page is not guaranteed.
-
-## Source changes in this update
-
-- Correct four-aces declaration scoring to 40 match points in Sun/Ashkal.
-- Correct sequence-100 declaration priority and retain earned baloot on the
-  successful bidder's Hokom sweep.
-- Restore readable original second-round Hokom bidding predicates, including
-  an ace/jack/nine trump group without an invented off-suit-points condition.
-- Reject malformed saved states, impossible turns/tricks and a zero random
-  state that could otherwise stall a future shuffle. The save layout is unchanged.
-- Preserve Arabic-Indic and Persian number order, correct lam–alef joining,
-  handle mixed-script brackets/emoji, and wrap logical text before display ordering.
-- Stop ongoing sound effects when muting.
-- Recover the original phone Hokom suit icons from their scene/atlas references.
-- Improve loader errors, retry controls, slow-loading feedback, safe-area layout
-  and rendering resolution on high-DPI tablets.
-- Add a build gate, reproducible checks and explicit provenance documentation.
-- Add the recovered-art browser menu and its existing-player bridge, including
-  local profile editing, save/resume navigation and graphics-failure recovery.
-  These browser changes are available without recompiling Unity.
-
-## What was actually verified
-
-| Verification | Result | Scope |
-| --- | --- | --- |
-| Original XAPK metadata | Exact match to recovery metadata, version 39 | Original input identity |
-| Six original native tables | All match the port's rank/points/declaration/team data | Data verification, not full algorithm parity |
-| Recovered suit icons | Four original scene-to-sprite-to-atlas mappings verified | Source assets; require Unity rebuild |
-| Audio provenance | Seven exact OGG matches, eight WAVs with exact audio payloads | WAV header length fields were repaired earlier |
-| Browser artifact and launcher checks | 26 passed, zero failed | Static integrity and simulated launcher control flow |
-| Main-menu artwork | 48 PNGs and three fonts mapped in the asset manifest | Original atlas crops/fonts; new HTML layout and event handlers |
-| Local HTTP server | Correct MIME types and expected missing-file responses | HTTP serving, not browser gameplay |
-| Python helpers | Syntax checked; native verifier and icon recovery executed | Relevant local tools |
-| New Unity gameplay/UI tests | Added and source-reviewed, not executed here | Unity rebuild required |
-| GitHub Pages deployment | Successful; supplied artifacts validated in CI | Publishes the existing player, not a Unity source rebuild |
-| Hosted browser gameplay | Passed desktop Brave smoke test: startup, bidding, play, Hokom round result, next deal | One round; not a full match or complete rule-parity test |
-| Hosted save/resume | Saved match remained available after page reload and resumed | Observed in desktop Brave |
-| New-menu integration | Nine steps passed in real Chrome 158, with zero captured console errors or page exceptions | Play/Home/Resume, reload persistence, rules, and a simulated missing-WebGL2 case; sandbox enabled |
-| Physical iPad gameplay | Not tested | Target-device validation remains required |
-
-`BuildReports/web-check.json` explicitly records that the supplied WASM was
-validated and compiled by Node/V8 without instantiation. This is **not** a
-Unity source compilation or a gameplay test.
-The separate `BuildReports/live-smoke-test.md` records actual browser interaction
-with the earlier published player on 2026-12-06. `BuildReports/menu-smoke-test.md`
-records the later main-menu integration test; it does not claim a complete match.
-
-## Original recovery evidence
-
-All 5,372 exported C# files in the AssetRipper project are `Dummy class.`
-placeholders, including 1,997 in the game's assembly. The separate ILSpy output
-contains useful constants and method fragments, but also unresolved native
-loads/calls, invalid arithmetic and missing behavior. Its decompiler's method
-percentage does not mean the original game source was fully recovered.
-
-The original XAPK was retrieved separately. Its ARM64 `libil2cpp.so` and matching
-metadata resolved the earlier missing-native-input issue. No original Android
-binary or recovered DLL was executed; the native-table verification reads bytes through ELF
-load-segment mappings. Full recovered inputs are not duplicated in this small
-repository; keep the original XAPK and recovery archive separately for recovery work.
-
-Read:
-
-- `RecoveryReports/recovery-audit.md` — archive inventory and recovery limitations.
-- `RecoveryReports/gameplay-provenance.md` — method-level evidence and reconstructed behavior.
-- `RecoveryReports/native-verification.json` — exact original identities and native tables.
-- `RecoveryReports/ui-provenance.md` and `ui-assets.json` — original graphics and remaining layout gaps.
-- `RecoveryReports/menu-provenance.md` — new browser menu, original assets and remaining banner gap.
-- `RecoveryReports/audio-provenance.json` — sound payload comparisons.
-
-## Reproduce the available checks
-
-Requires Node for the first command, and Python for the others. Icon extraction
-additionally requires Pillow. Python 3.10 or later is recommended for all helpers.
+Useful local checks:
 
 ```text
+node --test server/kammelna-cloud.test.cjs
+node tools/check-online-client.mjs
+node tools/check-menu-bridge.mjs
 node tools/check-webgl.mjs
-python tools/verify-original.py PATH_TO_ORIGINAL.xapk --recovery PATH_TO_RECOVERY.zip
-python tools/recover-ui-assets.py PATH_TO_RECOVERY.zip
 ```
 
-`tools/update-web-shell.py` updates the hosting HTML for the existing uncompressed
-artifact names and copies the template's `Menu` directory into `Builds/WebGL/Menu`.
-It cannot compile C#, modify the player binaries or rebuild Unity assets.
-After a full Unity build, use its generated HTML and manifest together.
+These checks cover service rules, the browser protocol/bridge and exported-file
+integrity. They do not compile C# or establish native gameplay.
 
-`tools/check-menu-live.cjs` serves the built files on loopback and tests them using
-an already installed Chrome browser and `playwright-core`. It downloads no
-browser and keeps the Chromium sandbox enabled. Set `CHROME_BIN` and
-`PLAYWRIGHT_MODULE` to their installed locations; the Pages workflow provides
-the exact invocation and preserves the JSON report and screenshots as an artifact.
+`tools/check-online-live.mjs` exercises the actual UGS service using four
+temporary guest identities. `tools/check-online-browser.cjs` additionally
+requires the rebuilt native player and an installed Chrome browser; its scope
+includes native acknowledgements and actions in at least two clients. Both
+create live test state and clean up their rooms/friendships. A service REST
+pass alone is not a native browser pass.
 
-## Remaining work
+The live browser check requires `ONLINE_LIVE_TEST=1`. In GitHub Actions, run
+**Publish Kammelna WebGL** manually with **verify_online** enabled to include
+it before deployment after the release workflow is brought to `main`. The
+prepared offline browser gate has ten steps, including wallpaper selection,
+the native wallpaper command and persistence. It blocks external requests and
+creates no online profiles. Neither prepared browser gate has passed against
+the unavailable build #2 archive yet.
 
-Rebuild the updated Unity source and play a complete match in a desktop browser
-and on the target iPad. Then restore and validate
-the original advanced auction, open/closed Hokom/Ekkah rules, declaration
-resolution and original bot orchestration.
+## Recovery evidence and remaining limits
 
-The current in-game Unity UI remains a portrait 1080×1920 stage. The recovered original
-tablet scene uses a wider 2560×1920 layout and has not been reinstated. The
-browser main-menu update does not alter that game-table layout. Recovering the
-missing tournament banner and matching the original in-game screens remain
-separate visual tasks.
+This is a reconstruction, not a recovered complete original Android client.
+All 5,372 exported AssetRipper C# files were dummy placeholders, including 1,997
+in the game assembly. ILSpy fragments and original native tables provide
+useful evidence, but do not establish full algorithm recovery.
+
+Six original native rank/points/declaration/team tables were verified against
+the XAPK. Original gameplay rule parity, advanced auction/declaration behavior,
+Hokom/Ekkah details and bot orchestration still need comparison and testing.
+Offline and online rule implementations are separate and should not be assumed
+identical. The current native table remains a portrait 1080 × 1920 stage; the
+original wider tablet scene has not been fully restored.
+
+Next release gates are downloading and importing the verified build #2 archive,
+running the offline and native multi-client browser checks, and publishing the
+complete validated output. A complete match and physical iPad testing remain
+separate validation work. Recovered inputs remain outside this compact
+repository.
+
+Detailed evidence:
+
+- [Recovery audit](RecoveryReports/recovery-audit.md)
+- [Gameplay provenance](RecoveryReports/gameplay-provenance.md)
+- [Native table verification](RecoveryReports/native-verification.json)
+- [UI provenance](RecoveryReports/ui-provenance.md)
+- [Menu provenance](RecoveryReports/menu-provenance.md)
+- [Audio provenance](RecoveryReports/audio-provenance.json)

@@ -31,5 +31,5 @@ __pycache__/
 .env
 .env.*
 # Restored automatically from the checksum-verified packed WebAssembly file.
-Builds/WebGL/Build/WebGL.wasm
-Builds/WebGL/Build/WebGL.wasm.tmp
+Builds/WebGL/Build/*.wasm
+Builds/WebGL/Build/*.wasm.tmp

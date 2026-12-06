@@ -10,9 +10,17 @@ on:
       - 'tools/check-webgl.mjs'
       - 'tools/check-menu-bridge.mjs'
       - 'tools/check-menu-live.cjs'
+      - 'tools/check-online-browser.cjs'
+      - 'tools/check-online-client.mjs'
+      - 'tools/import-cloud-build.py'
       - 'tools/prepare-webgl.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
+    inputs:
+      verify_online:
+        description: 'Verify the rebuilt player with four temporary Unity guests before deployment'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,7 +34,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -41,11 +49,13 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Validate supplied WebGL player and launcher
+      - name: Validate the exported WebGL player and launcher
         run: |
           python3 tools/prepare-webgl.py
           node tools/check-webgl.mjs Builds/WebGL "$RUNNER_TEMP/web-check.json"
           node tools/check-menu-bridge.mjs
+          node tools/check-online-client.mjs
+          node --test server/kammelna-cloud.test.cjs
 
       - name: Prepare browser verification
         run: npm install --prefix "$RUNNER_TEMP/kammelna-browser-check" --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
@@ -56,12 +66,29 @@ jobs:
           CHROME_BIN: /usr/bin/google-chrome
         run: node tools/check-menu-live.cjs Builds/WebGL "$RUNNER_TEMP/kammelna-menu-live"
 
+      - name: Verify online Unity tables against the real service
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_online }}
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/kammelna-browser-check/node_modules/playwright-core
+          CHROME_BIN: /usr/bin/google-chrome
+          ONLINE_LIVE_TEST: '1'
+        run: node tools/check-online-browser.cjs Builds/WebGL "$RUNNER_TEMP/kammelna-online-live"
+
       - name: Preserve browser verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kammelna-menu-browser-check
           path: ${{ runner.temp }}/kammelna-menu-live
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Preserve online verification evidence
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.verify_online }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kammelna-online-browser-check
+          path: ${{ runner.temp }}/kammelna-online-live
           retention-days: 7
           if-no-files-found: warn
 

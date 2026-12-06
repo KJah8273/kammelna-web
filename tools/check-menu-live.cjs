@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 "use strict";
 
-// Browser integration test for the already compiled player. This does not build
+// Offline browser integration test for the already compiled player. This does not build
 // Unity or validate a full match. No browser is downloaded, no existing browser
-// profile is opened, and the Chromium sandbox remains enabled.
+// profile is opened, and the Chromium sandbox remains enabled. Non-local requests
+// are blocked: the routine menu gate must never create real online profiles.
 // Environment: CHROME_BIN=/usr/bin/google-chrome
 // PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core (or resolvable module name)
 // Optional: WEBGL_ROOT, MENU_TEST_OUTPUT. In CI only, a failed WebGL2 probe may
@@ -22,7 +23,7 @@ const outputDir = path.resolve(process.env.MENU_TEST_OUTPUT || process.argv[3] |
 const chromePath = process.env.CHROME_BIN || "/usr/bin/google-chrome";
 const report = {
   startedAtUtc: new Date().toISOString(),
-  scope: "Real Chromium initialization, lobby interactions, Unity button bridge, and saved-game resume. No complete round, full-match correctness, or physical iPad verification.",
+  scope: "Real Chromium initialization, offline mode selection, wallpaper shop selection and native command, lobby interactions, Unity button bridge, and saved-game/profile/wallpaper persistence. Native table screenshots provide visual evidence for review. External requests are blocked. No complete round, online play, full-match correctness, or physical iPad verification.",
   passed: false,
   buildRoot,
   viewport: { width: 709, height: 1536 },
@@ -36,7 +37,8 @@ const report = {
   console: [],
   pageErrors: [],
   failedRequests: [],
-  httpErrors: []
+  httpErrors: [],
+  externalRequests: []
 };
 
 let browser;
@@ -51,6 +53,7 @@ const fatalUnity = /SendMessage: object .+ (?:not found!|does not have receiver 
 // actual type token followed by ':' or a line end, rather than benign messages
 // about exception support, exception handling, or caught-exception counters.
 const managedException = /\b(?:[A-Za-z_][A-Za-z0-9_]*\.)*(?:[A-Za-z_][A-Za-z0-9_]*)?Exception(?=\s*:|\s*(?:$|\n))/;
+const testWallpaper = { id: "majlis", name: "المجلس" };
 
 async function step(name, operation) {
   const started = Date.now();
@@ -69,11 +72,13 @@ async function step(name, operation) {
 async function startServer() {
   const mime = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-    ".wasm": "application/wasm", ".data": "application/octet-stream", ".png": "image/png",
+    ".wasm": "application/wasm", ".data": "application/octet-stream", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp",
     ".ttf": "font/ttf", ".otf": "font/otf", ".json": "application/json", ".ogg": "audio/ogg", ".wav": "audio/wav"
   };
   assert.ok(fs.existsSync(path.join(buildRoot, "index.html")), "Missing built index.html");
-  assert.ok(fs.existsSync(path.join(buildRoot, "Build/WebGL.wasm")), "Prepare WebGL.wasm before running this test.");
+  const wasmFiles = fs.readdirSync(path.join(buildRoot, "Build")).filter(name => name.endsWith(".wasm"));
+  assert.equal(wasmFiles.length, 1, "Prepare exactly one uncompressed WebAssembly player before running this test.");
+  report.wasm = { file: wasmFiles[0], bytes: fs.statSync(path.join(buildRoot, "Build", wasmFiles[0])).size };
   server = http.createServer(async (request, response) => {
     try {
       if (request.method !== "GET" && request.method !== "HEAD") { response.writeHead(405); response.end(); return; }
@@ -88,7 +93,9 @@ async function startServer() {
       if (!file.startsWith(buildRoot + path.sep)) { response.writeHead(403); response.end(); return; }
       const stat = await fsp.stat(file);
       if (!stat.isFile()) { response.writeHead(404); response.end(); return; }
-      response.writeHead(200, { "Content-Type": mime[path.extname(file)] || "application/octet-stream", "Content-Length": stat.size, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+      let extension = path.extname(file), encoding;
+      if (extension === ".gz" || extension === ".br") { encoding = extension === ".gz" ? "gzip" : "br"; extension = path.extname(file.slice(0, -path.extname(file).length)); }
+      response.writeHead(200, { "Content-Type": mime[extension] || "application/octet-stream", "Content-Length": stat.size, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...(encoding ? { "Content-Encoding": encoding } : {}) });
       if (request.method === "HEAD") response.end();
       else fs.createReadStream(file).on("error", () => response.destroy()).pipe(response);
     } catch (error) { response.writeHead(error.code === "ENOENT" ? 404 : 500); response.end(); }
@@ -143,7 +150,17 @@ function observe(target, scenario) {
   target.on("response", response => { if (response.status() >= 400) report.httpErrors.push({ scenario, status: response.status(), url: response.url() }); });
 }
 
+async function localOnly(context, baseUrl) {
+  const origin = new URL(baseUrl).origin;
+  await context.route("**/*", route => {
+    if (new URL(route.request().url()).origin === origin) return route.continue();
+    report.externalRequests.push({ method: route.request().method(), url: route.request().url() });
+    return route.abort("blockedbyclient");
+  });
+}
+
 function assertNoRuntimeErrors() {
+  assert.deepEqual(report.externalRequests, [], "Offline menu verification attempted an external request.");
   const failures = report.console.filter(item => item.scenario === "runtime" &&
     (fatalUnity.test(item.text) || managedException.test(item.text)));
   assert.deepEqual(failures, [], "Unity reported a missing SendMessage receiver or a runtime exception.");
@@ -153,6 +170,7 @@ function assertNoRuntimeErrors() {
   // failed request is retained as a failure rather than silently ignored.
   const networkFailures = report.failedRequests.filter(item => item.scenario === "runtime" && !/ERR_ABORTED/.test(item.failure?.errorText || ""));
   assert.deepEqual(networkFailures, [], "A runtime asset failed to download.");
+  assert.deepEqual(report.console.filter(item => item.scenario === "runtime" && /Kammelna wallpaper (?:is missing|rejected|preference:)/.test(item.text)), [], "Unity could not load, apply, or persist the selected wallpaper.");
 }
 
 async function waitForReady(target) {
@@ -175,7 +193,7 @@ async function installCommandRecorder(target) {
     const original = instance.SendMessage;
     instance.SendMessage = function () {
       const args = Array.from(arguments);
-      window.__klTestCommandRecorder.push({ target: args[0], method: args[1], at: new Date().toISOString() });
+      window.__klTestCommandRecorder.push({ target: args[0], method: args[1], ...(args[1] === "SetWallpaper" ? { wallpaper: args[2] } : {}), at: new Date().toISOString() });
       return original.apply(this, args);
     };
   });
@@ -195,6 +213,7 @@ async function screenshot(target, name, canvasOnly) {
 
 async function waitForGame(target) {
   await target.locator("#kammelna-lobby").waitFor({ state: "hidden", timeout: 20000 });
+  if (await target.evaluate(() => !!window.KammelnaOnline)) await target.locator("#kammelna-online").waitFor({ state: "hidden" });
   await target.locator("#lobby-return").waitFor({ state: "visible" });
   await target.waitForTimeout(1800);
   const canvas = await target.locator("#unity-canvas").evaluate(el => ({ width: el.width, height: el.height }));
@@ -215,6 +234,7 @@ async function changeName(target, value) {
   await target.locator(".kl-player-name").click();
   await target.locator(".kl-profile-input").fill(value);
   await target.locator(".kl-dialog-action-primary").click();
+  await target.locator(".kl-dialog-layer").waitFor({ state: "hidden" });
   assert.equal(await target.locator(".kl-player-name").innerText(), value);
 }
 
@@ -225,6 +245,7 @@ async function main() {
     const url = await startServer();
     await step("Installed Chrome creates WebGL2 with sandbox enabled", () => launchBrowser(chromium, url));
     mainContext = await browser.newContext({ viewport: report.viewport, deviceScaleFactor: 1, locale: "ar", hasTouch: true, reducedMotion: "reduce" });
+    await localOnly(mainContext, url);
     page = await mainContext.newPage();
     page.setDefaultTimeout(20000);
     observe(page, "runtime");
@@ -235,18 +256,60 @@ async function main() {
       assert.equal(await page.locator(".kl-play span").innerText(), "العب بلوت");
       assert.equal(await page.locator(".kl-player-name").innerText(), "لاعب ضيف");
       assert.equal(await page.locator(".kl-resume").isVisible(), false);
+      if (await page.evaluate(() => !!window.KammelnaOnline)) {
+        const lobbyText = await page.locator("#kammelna-lobby").innerText();
+        for (const label of ["الإشعارات", "اشترك الآن", "جلسة صوتية", "لعبة ودية", "بطولة كملنا", "كأس كملنا", "الدوريات"]) assert.ok(!lobbyText.includes(label), `Removed menu item is still shown: ${label}`);
+        assert.equal(await page.evaluate(() => window.KammelnaServices.getState().user), null, "A fresh offline visit must not create an online profile.");
+      }
       await screenshot(page, "01-lobby-portrait");
       assertNoRuntimeErrors();
       return state;
     });
 
-    await step("Play dispatches real Play Button.Press and opens the Unity table", async () => {
+    await step("Wallpaper shop previews five choices and applies a saved selection through native Unity", async () => {
+      assert.equal(await page.evaluate(() => window.KammelnaNativeCapabilities?.wallpaper), true, "This shop gate requires the rebuilt player with native wallpaper support.");
+      await page.locator('.kl-nav-button[data-action="store"]').click();
+      await page.locator(".kl-dialog-shop").waitFor({ state: "visible" });
+      const choices = await page.locator(".kl-wallpaper-option").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-wallpaper")).sort());
+      assert.deepEqual(choices, ["abha", "bait-shaar", "classic", "garden", "majlis"]);
+      await page.waitForFunction(() => Array.from(document.querySelectorAll(".kl-wallpaper-swatch")).every(img => img.complete && img.naturalWidth > 0));
+      const previous = await page.evaluate(() => window.KammelnaLobby.getWallpaper().id);
+      assert.equal(previous, "classic", "The isolated browser should start with the default table.");
+      const selected = page.locator(`.kl-wallpaper-option[data-wallpaper="${testWallpaper.id}"]`);
+      await selected.click();
+      assert.equal(await selected.getAttribute("aria-pressed"), "true");
+      assert.equal(await page.evaluate(() => window.KammelnaLobby.getWallpaper().id), previous, "Previewing must not apply a choice before confirmation.");
+      await page.waitForFunction(id => {
+        const image = document.querySelector(".kl-shop-preview-image");
+        return image?.complete && image.naturalWidth > 0 && image.getAttribute("src")?.endsWith(id + "-phone.png");
+      }, testWallpaper.id);
+      await page.locator(".kl-shop-apply").click();
+      await page.waitForFunction(() => document.querySelector(".kl-shop-apply")?.getAttribute("aria-busy") === "false" && document.querySelector(".kl-shop-status")?.textContent === "تم تطبيق الخلفية وحفظ اختيارك.");
+      assert.equal(await page.evaluate(() => window.KammelnaLobby.getWallpaper().id), testWallpaper.id);
+      assert.equal(await page.evaluate(() => localStorage.getItem("kammelna.wallpaper.v1")), testWallpaper.id);
+      assert.equal(await selected.locator(".kl-wallpaper-selected").isVisible(), true);
+      assert.equal(await page.locator(".kl-wallpaper-current").innerText(), testWallpaper.name);
+      const commands = await recordCommands(page, "wallpaper selection");
+      assert.ok(commands.some(item => item.target === "Kammelna Application" && item.method === "SetWallpaper" && item.wallpaper === testWallpaper.id), "The real Unity instance did not receive the selected wallpaper.");
+      assertNoRuntimeErrors();
+      await screenshot(page, "01b-wallpaper-shop-majlis");
+      await page.getByRole("button", { name: "عودة للرئيسية", exact: true }).click();
+      await page.locator(".kl-dialog-layer").waitFor({ state: "hidden" });
+      report.wallpaper = { ...testWallpaper, nativeCommandObserved: true, restoredAfterReload: false };
+      return { choices, selected: testWallpaper.id, previewRequiresApply: true };
+    });
+
+    await step("Local training dispatches real Play Button.Press and opens the Unity table", async () => {
       await page.locator(".kl-play").click();
+      if (await page.evaluate(() => !!window.KammelnaOnline)) {
+        await page.locator(".ko-mode-choices").waitFor({ state: "visible" });
+        await page.getByRole("button", { name: "تدريب محلي", exact: true }).click();
+      }
       const canvas = await waitForGame(page);
       const commands = await recordCommands(page, "new game");
       assert.ok(commands.some(item => item.target === "Play Button" && item.method === "Press"));
       await screenshot(page, "02-game-start");
-      await screenshot(page, "03-game-canvas", true);
+      await screenshot(page, "03-game-canvas-majlis", true);
       return canvas;
     });
 
@@ -266,12 +329,16 @@ async function main() {
       await goHome(page);
     });
 
-    await step("Local profile edit survives a full page reload with saved game", async () => {
+    await step("Local profile, wallpaper selection, and saved game survive a full page reload", async () => {
       await changeName(page, "اختبار بلوت");
       await page.waitForTimeout(1500); // Let Unity's asynchronous IndexedDB save settle.
       await page.reload({ waitUntil: "load" });
       await waitForReady(page);
       assert.equal(await page.locator(".kl-player-name").innerText(), "اختبار بلوت");
+      assert.equal(await page.evaluate(() => window.KammelnaLobby.getWallpaper().id), testWallpaper.id);
+      assert.equal(await page.evaluate(() => localStorage.getItem("kammelna.wallpaper.v1")), testWallpaper.id);
+      assert.equal(await page.locator(".kl-wallpaper-current").innerText(), testWallpaper.name);
+      report.wallpaper.restoredAfterReload = true;
       await page.locator(".kl-resume").waitFor({ state: "visible" });
       assertNoRuntimeErrors();
     });
@@ -281,7 +348,7 @@ async function main() {
       await waitForGame(page);
       const commands = await recordCommands(page, "after-reload resume");
       assert.ok(commands.some(item => item.target === "Resume Button" && item.method === "Press"));
-      await screenshot(page, "05-game-after-reload");
+      await screenshot(page, "05-game-after-reload-majlis");
       await goHome(page);
     });
 
@@ -300,6 +367,7 @@ async function main() {
 
     await step("Missing WebGL2 keeps menu usable and Play explains its persistent failure", async () => {
       failureContext = await browser.newContext({ viewport: report.viewport, deviceScaleFactor: 1, locale: "ar" });
+      await localOnly(failureContext, url);
       await failureContext.addInitScript(() => {
         const original = HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext = function (kind) {
