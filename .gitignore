@@ -1,0 +1,35 @@
+# Unity-generated caches, local settings, logs and IDE output
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.user
+*.suo
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+# Original archives and activation files stay outside this repository.
+*.apk
+*.xapk
+*.zip
+*.ulf
+*.alf
+.env
+.env.*
+# Restored automatically from the checksum-verified packed WebAssembly file.
+Builds/WebGL/Build/WebGL.wasm
+Builds/WebGL/Build/WebGL.wasm.tmp

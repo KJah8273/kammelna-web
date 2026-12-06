@@ -1,0 +1,1103 @@
+{
+  "checkpoint": "2026-12-06 continuation",
+  "unityEditorRequired": "6000.3.8f1",
+  "unityRebuilt": false,
+  "csharpTestsExecuted": false,
+  "browserGameplayVerified": false,
+  "compiledPlayerIncludesSourceChanges": false,
+  "compiledPlayerOrigin": "Byte-identical Unity artifacts from uploaded KammelnaUnity(1).zip; hosting HTML updated",
+  "webChecks": {
+    "passed": 25,
+    "failed": 0,
+    "scope": "static and simulated launcher behavior"
+  },
+  "originalNativeTablesVerified": 6,
+  "originalMetadataMatchesRecovery": true,
+  "files": [
+    {
+      "path": "Assets/Editor/KammelnaBuild.cs",
+      "sizeBytes": 10300,
+      "sha256": "68e37e0a32f1678f7f2eeeec69849dcc3142406caef5f26498aaf490c631b74f"
+    },
+    {
+      "path": "Assets/Editor/KammelnaBuild.cs.meta",
+      "sizeBytes": 59,
+      "sha256": "22a51a3546b96f427cff6bab888ef064468d35ebfdee42686384f8cf2dd0dfa5"
+    },
+    {
+      "path": "Assets/Editor/KammelnaTests.cs",
+      "sizeBytes": 33832,
+      "sha256": "71054dc36eae9cede6fd83b2cc9591ebfc893f481b0183d52328d826081904ed"
+    },
+    {
+      "path": "Assets/Editor/KammelnaTests.cs.meta",
+      "sizeBytes": 59,
+      "sha256": "46c371e811d03eb3f91616d94f1ee1cae02c7132f7bbe26458304540036970ec"
+    },
+    {
+      "path": "Assets/Editor/KammelnaUiTests.cs",
+      "sizeBytes": 8114,
+      "sha256": "b83a73b53f4ccfe4e7a83a598ccef0fe013ef62b2dfccbce4198238556e3328d"
+    },
+    {
+      "path": "Assets/Editor/KammelnaUiTests.cs.meta",
+      "sizeBytes": 60,
+      "sha256": "e929ee8ecd7e7b39cc2f9b0b65859fddebf5038782c74139c1924549c107be61"
+    },
+    {
+      "path": "Assets/Editor.meta",
+      "sizeBytes": 172,
+      "sha256": "385a35bb554a7c369aa65f24121068bd4a46e1da45405db43af25f167733ffdc"
+    },
+    {
+      "path": "Assets/Resources/Art/Baloot_Logo.png",
+      "sizeBytes": 213454,
+      "sha256": "902631c2eef0b4a9cb5ea6c2f8f907c3cd4f4fd111bf433501491b1ce104cd99"
+    },
+    {
+      "path": "Assets/Resources/Art/Baloot_Logo.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "606998dc4d503ba5724b0cd91fe0662d8d7f7c09ea0d8be9239f8bb8e50ed84e"
+    },
+    {
+      "path": "Assets/Resources/Art/Kammelna_appIcon.png",
+      "sizeBytes": 43797,
+      "sha256": "fd5c018c80e71e8b7dd40d2d8a741e5bd4a5f7eb2560820c256b2832abc3c3ae"
+    },
+    {
+      "path": "Assets/Resources/Art/Kammelna_appIcon.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "48be0ada1209eda30e6f4040a167496e14c27821f089b6cf0acb2e19669aef1c"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar1.png",
+      "sizeBytes": 10235,
+      "sha256": "96f2f824e03c898be6779561679b6426ce9bfd6737c653e4263dbc45964a43dd"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar1.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "38e871941143ddb7593ec234bf22b7f6f7a3e9d2f3cd5ed95b9b85a6271e1dba"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar2.png",
+      "sizeBytes": 11374,
+      "sha256": "2001860255f4741f6d9e5e1dbb1cd19d55e3ad11aefb4baa914fb3e5c31bd130"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar2.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "17b9f50e6134f2d7071a1cfee96cea29ddf19ebe881233392f7f916acb59678c"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar3.png",
+      "sizeBytes": 10425,
+      "sha256": "4bf9cd5e65dbb3f9fc251da169bfd448f78319498165341ba1928e58b40e6033"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar3.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "c2bd62ec9815ccf92acaf8dd11f360e6cedd42576f8b1c705a78fe430d0712c4"
+    },
+    {
+      "path": "Assets/Resources/Art/black_gradient_goldBorder_panel_2.png",
+      "sizeBytes": 8543,
+      "sha256": "679aeaa700c586f65f4bef002c9f58d69beb2847715576df303e6e1c02796121"
+    },
+    {
+      "path": "Assets/Resources/Art/black_gradient_goldBorder_panel_2.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "5396874777d2ac3ea287d73294d29c105f1196cf3b0d19361f7a024421fda262"
+    },
+    {
+      "path": "Assets/Resources/Art/brown_panel.png",
+      "sizeBytes": 49848,
+      "sha256": "08c6b07a11de3eee8e33f0d342c60f75f98ec14f20e79d0b7f542b22c11d4c16"
+    },
+    {
+      "path": "Assets/Resources/Art/brown_panel.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "e43183c0f2ac468f2c3e45991a8958cf6853111261d1d40b20e136fd0ba5ea0f"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/back.png",
+      "sizeBytes": 11220,
+      "sha256": "556087c0af1f652fb469d06ddcce7a4ef2835fe9619d5ac9812f1c1e1de60f3e"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/back.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "e97371a2316659246a33313001c8172a1a33f7caea117450f937de97a80db3d5"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c10.png",
+      "sizeBytes": 52492,
+      "sha256": "2ecae19d1c4183045c46b824fe5513262d8316ddc8d900d95b5b998684551657"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c10.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "19c285d98cb5e991aa0a15d8de445a1b1f5a3be7c6bee40d3e3c731a4237b1bb"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c7.png",
+      "sizeBytes": 45884,
+      "sha256": "a8b8c268e0aa4b1c8012c7e3b16f4677f9ac583091441ca6b01bf94ae28ba6f8"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c7.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "1f2b8c7b7d5f3b626a26eff300288e97416aa6e45b780694921ff2f1fc89e60e"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c8.png",
+      "sizeBytes": 51036,
+      "sha256": "6ceb103726fffb838571f382e339ebb144941421122ffef7b33cc9220ea27920"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c8.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "eb963c3306ec17ea644196d1ba792c7cd633b19ead71119a56460b2ceb692559"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c9.png",
+      "sizeBytes": 51639,
+      "sha256": "ebcabc2e7b00e4b697a9fe37975fdd1ee1e188a2521ff33b38457e5b15239644"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c9.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "4eb72236b7f95157afa6ddaba53ca7b6353a46e6c5e485b8da50485a8753e1ff"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ca.png",
+      "sizeBytes": 33485,
+      "sha256": "b782e42790038cc4f6009e41d9d9d59f22af4ec4c6dc80b5f77fa89635a28492"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ca.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "9418aa90755960a8935423c00ad85316895f6ca11f6b50b507bb7f794bd081e4"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/cj.png",
+      "sizeBytes": 110647,
+      "sha256": "088dc33ca4a0382480314c9698b5a545cdd7ef01d23eb0aa89cbed5ee605d281"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/cj.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "d861a845853fbe049624e5397a857d7eb8a43dd7fe55e56e13b83b20dcc042c6"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ck.png",
+      "sizeBytes": 106690,
+      "sha256": "2c401624fd0ce87c9cd57d4de6cb03fbae967679575b915d9b188b945845a1ba"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ck.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "63b338ca3a30feea44b4a62273e150d2691dce43a640dd6a9cf1454c52ead13d"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/cq.png",
+      "sizeBytes": 112213,
+      "sha256": "401ed64e88812164d55864db0a971fee8848c88465576a22711f514c6aa241f5"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/cq.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "2599505fe543468a02c86dc64641a29c8a9fc4275c9b4b75fb25a64ae7e09d0d"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d10.png",
+      "sizeBytes": 51999,
+      "sha256": "fe98ac6c31f1ffa2a0bc685100eb9790d6d2b3e3c263c60376d698967bc70b00"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d10.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "7e0149729ce8b9bcb00b2bf29fa5a7d1932fb21fe245c0155f1cff84b7c38224"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d7.png",
+      "sizeBytes": 45122,
+      "sha256": "7e1e5d96b30c64c557f23a89f9799697926cf6ee401913e16866f6bc78325e1a"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d7.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "fff095d70dd549fb03d36cfdd326192d7fe0e4c3fb3bbe195befbb997f689415"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d8.png",
+      "sizeBytes": 48900,
+      "sha256": "bfce23dfdc39cea08170e9fda12741e324d4103fb035a1df3dd6d50b2baec2f6"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d8.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "85a387079add8ed29a239ed0bcc304cc54145ca22ddf5853eda800a7c96d45df"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d9.png",
+      "sizeBytes": 51638,
+      "sha256": "d32b3606a42d1683b3df43b20e30da3e5042742b7ce6a897235fe036d390c880"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d9.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "d96a3fb47be020032003bf1cfb97d28b484cbd2c1d4a9b0744d2c4213797b7b6"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/da.png",
+      "sizeBytes": 32767,
+      "sha256": "b75c341d424e37066d476b6dde3999615b4476cc54bb73830cc6b5b62c153ba1"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/da.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "99d47bb23cfee9a119ba7692c4a11af672a4d3713c56e0564cba63bf726fc060"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dj.png",
+      "sizeBytes": 117604,
+      "sha256": "cf3bc3025a9549c60b9c1d5bca9339d3c8a6cf648b092d502be87689114bc5af"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dj.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "73474083c9d8f177b63aba28f786198e3f906eed5736f2ca4990bba4398656cf"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dk.png",
+      "sizeBytes": 115423,
+      "sha256": "455ba9b1b83f0343b494e9a723b4b1821eab47b2751ad3e11dc0007ee9ceea7a"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dk.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "36a9ac685397d71abf8db0e1a54f9cdf480d6cc2c3514d6a00ddb75e8892709d"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dq.png",
+      "sizeBytes": 115562,
+      "sha256": "5a4cf793a4340641acc23fd16a123bdc57f70cccc5b02d1b1bfd3357cf9b0eb9"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dq.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "b5ae00e1e1d8f8ea34504b61ee91d3ba7e64b3aae362796eef27efebf01c9fed"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/glow.png",
+      "sizeBytes": 11347,
+      "sha256": "d15d31ca9ade7da4d8c226d9a4b6a31437d50c2fa705e8eb145df2315dfd248f"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/glow.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "7a4e33da86c492bdac6418edd5e79b2f9a0c2a9df122a7bc7a3e8deb0a8bc0d1"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h10.png",
+      "sizeBytes": 62409,
+      "sha256": "1eef53570ff89d44ae1a1c5eb26dc9a18011b3905f6a0cd080477abf5e266ebc"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h10.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "c9a767bd7fb34f41ea0c389e057289baf0f554d95f788beca5e9e460d33ae34c"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h7.png",
+      "sizeBytes": 52312,
+      "sha256": "1262d748a7635f3ff055f678964d2bba2e99f691fd744c8d392baec4c982be88"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h7.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "eb40cab35b6afafaf22a9a43d9f8a7fa9da19b8c581b0db6dded98d76ec8ef54"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h8.png",
+      "sizeBytes": 57225,
+      "sha256": "b15ba45de9a1da3af8b8978e4e612b360faa24899e685db0649dd3d4eaec5291"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h8.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "30764b2e9bdaf46231b993f7b3cfd6f2cd41794dd6092bdd45977e89604b0818"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h9.png",
+      "sizeBytes": 60544,
+      "sha256": "e7a164da1cb1714f21d5209e0830352587bd5b8e599da74f72cc466a4b698539"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h9.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "c65301363597278f23885a0f6298979fd5e90dfe08f07e5b7512635861e19c16"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ha.png",
+      "sizeBytes": 35450,
+      "sha256": "dea90c399b4d64e2c2dc5002b1584c44c7551c6e72b63660aa6322b214a2a363"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ha.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "25b61e58b16d3eebfd9f1066f8705e5d765131632699e06466d1201c8062492f"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hj.png",
+      "sizeBytes": 120350,
+      "sha256": "5127f7950cf444b6c2619362cb7af93b9a28a291c0743597d87a4e6629163df9"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hj.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "ef6f918026930bac2f17e6e62ca57e1d31c13c5ffce35d0d1fd54901fd461f97"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hk.png",
+      "sizeBytes": 113623,
+      "sha256": "200c4a2302af5338dd2e33ffcf92fea520c75a8482e815f473ddfacbe98e18d9"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hk.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "79b60a31773db404481ff37baf5aa931c7aedad830fa72bd47ed5bcb0d00f732"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hq.png",
+      "sizeBytes": 117301,
+      "sha256": "b3b0f4ba7fff6a7eb6330a7fec02d48f0cf63d0b626c4fb8a5d7a40bbdeab106"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hq.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "6f8e43465069966e64722f3069ec446ac46229cf726252a1aa4d559d206f0708"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s10.png",
+      "sizeBytes": 49197,
+      "sha256": "ee62af89a66abd287bbb8dbba2dd3557d19b8bac0478dffd72de05ede2d34d39"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s10.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "18c3f9374eabe5dd3319e569681c5bf3f01a96d62105db872cdd2cfe3f0bad8f"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s7.png",
+      "sizeBytes": 43087,
+      "sha256": "0e7ca339af671b7bea9d5fce1197e65ad0fb1e5694089aa91490a3ec25a1b67e"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s7.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "579d39a3c90ab9033c35692a80b549efd7b5b32ef2585b2ba7786efa27b8025d"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s8.png",
+      "sizeBytes": 46474,
+      "sha256": "7d4f701a18550f37f1715c1493ff9e148721aee3d9828645f87398b6db836856"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s8.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "9c6e33d0dc4d16a8062993d6240f8fb52b68865e6c31bcc5e31d84c0a7efb0ba"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s9.png",
+      "sizeBytes": 48415,
+      "sha256": "2e37dcaf4e63aa590c7fc86918501b85c544bb622be9ce69cb766d2a5a0e77cf"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s9.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "b01090faebf9a87e4ae506ba79611fd5bae9478e566dd32d693fa4a9ff5a8aa4"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sa.png",
+      "sizeBytes": 78816,
+      "sha256": "12b695237444e08264dd84cf31a79d75ee685e2754a06b32485be854abe7820f"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sa.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "736c8eee6cdd148adc32dd86feb842bff4006250420e569ba4024497b1ce0c0b"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sj.png",
+      "sizeBytes": 112665,
+      "sha256": "b05a01620380003169f3a2aae0c36a8433546fc9ecf7ec2cf8c32be2114e3316"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sj.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "139df2e61567ade38043a6eb96245e02365f3630360d5259ba0963600d0260e6"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sk.png",
+      "sizeBytes": 112994,
+      "sha256": "52ec0727b3a0b4fea5b3b63ff37afbc148aa3f79320b09b27461820cd27bd006"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sk.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "b8eb4295b1e6762b7142b43d5900dce7fa379ddfbe4d85449e46c48934c2501e"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sq.png",
+      "sizeBytes": 121435,
+      "sha256": "875cf054627def6a8254c57b317018da6be57ea700df75ece7b515264187dafa"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sq.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "d0588fc39737a72f72cda603313c6ffc011c2877700ce8880be175fbd0340508"
+    },
+    {
+      "path": "Assets/Resources/Art/cards.meta",
+      "sizeBytes": 172,
+      "sha256": "d69ac201fd6de3278eb5f9f7ecf5db03442981baaed3ba9a5d7a67851f2a07eb"
+    },
+    {
+      "path": "Assets/Resources/Art/darkBrown_gradient_25pt_panel_2.png",
+      "sizeBytes": 105947,
+      "sha256": "28934392a0a5798a70add9013c17b000555d71836d5aa5f417bfaa18c24ff2e0"
+    },
+    {
+      "path": "Assets/Resources/Art/darkBrown_gradient_25pt_panel_2.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "6d4368ab8d958dd8e4f7d6723dfa3daad020a04cf240c83b6e6661e504429fed"
+    },
+    {
+      "path": "Assets/Resources/Art/game-bg.png",
+      "sizeBytes": 596260,
+      "sha256": "fe23ccfeb65436453008d995c917dc6b5b3c2deb44c50085068e64f2cebbebf5"
+    },
+    {
+      "path": "Assets/Resources/Art/game-bg.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "a43e879920724d1d2afc45f65818234d708dcbeb9a593b621da4c61d51b396fb"
+    },
+    {
+      "path": "Assets/Resources/Art/glow.png",
+      "sizeBytes": 11347,
+      "sha256": "d15d31ca9ade7da4d8c226d9a4b6a31437d50c2fa705e8eb145df2315dfd248f"
+    },
+    {
+      "path": "Assets/Resources/Art/glow.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "48977d0d8de51cd636068992bab440f75f48182e6b42c21229d31c3403a33799"
+    },
+    {
+      "path": "Assets/Resources/Art/green_button_9.png",
+      "sizeBytes": 20124,
+      "sha256": "2ec7d2e4bcb55af371116d445291451b9115e111d0048139ded40501cd41c48a"
+    },
+    {
+      "path": "Assets/Resources/Art/green_button_9.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "1510c44a80d1a14c57a8eb1067a28c115fe14ff4b95ec716bc8afa9df77853bf"
+    },
+    {
+      "path": "Assets/Resources/Art/kammelna_logo.png",
+      "sizeBytes": 119221,
+      "sha256": "f4e1252df47ccf7ae9ab10674142570f4a63c5b5dc2d60831e8e55aa12491df1"
+    },
+    {
+      "path": "Assets/Resources/Art/kammelna_logo.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "b51d4f7d7004348c27f757856cf2515d10929a5e56046be7e6a2adbd162e297f"
+    },
+    {
+      "path": "Assets/Resources/Art/menu-bg.png",
+      "sizeBytes": 142837,
+      "sha256": "096751c6987e9466146ad65d509c70e01b15f163f76ce0c89208de21fb352e82"
+    },
+    {
+      "path": "Assets/Resources/Art/menu-bg.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "778391ebac16ca55bff498003f5e3c3470ef9b1399c8c3a2811f434b50efb6a9"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/club.png",
+      "sizeBytes": 1218,
+      "sha256": "5d051971fb3b82487da2695fb3f57756bef43f20486b64b41513b825d21a9549"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/club.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "404dfec02024fab4dc758744ba1498dd83979cadb68016aa4efb3cd11ede64b3"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/diamond.png",
+      "sizeBytes": 1010,
+      "sha256": "85d7cbfe62fb83a233b5c876d263993b1f98d78199198f62fbf14ae265ca39ce"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/diamond.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "ef7c951826a0a90fc30067e9951ceaecf99549f2908ba68a560b3b1cf9dee940"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/heart.png",
+      "sizeBytes": 1060,
+      "sha256": "a17fcad8fbe5c8f98cf2f5316c5077ca9a9379cab2449be1fea4ab12e8f7eb10"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/heart.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "191759f071db20c81ff03391894022f7aa57fe1d73fc033f55ba06241bf15195"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/spade.png",
+      "sizeBytes": 1025,
+      "sha256": "f9a74d90a6c2ad88315851d693fd3e68f81eb86d61da5b5d62ffa12d2a1dcbfe"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/spade.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "dfd25f15751d17470f7cb25f686258d9038061a163125a5fc0b1ecfbb2c0cf41"
+    },
+    {
+      "path": "Assets/Resources/Art/suits.meta",
+      "sizeBytes": 172,
+      "sha256": "1e94d6414ced9d24c8d6aae17552b7dd129af6e88dde9f9469db43e4ec1f2f34"
+    },
+    {
+      "path": "Assets/Resources/Art/white_brownBorder_button_4.png",
+      "sizeBytes": 32769,
+      "sha256": "af1c43fd306242a41f8ca5e1a27d5840e897f8525761d3b7fb3b71d54f191862"
+    },
+    {
+      "path": "Assets/Resources/Art/white_brownBorder_button_4.png.meta",
+      "sizeBytes": 3007,
+      "sha256": "007b7c70b288283dc748f1fdcaddfba99072d3132c62ea109d85da012e1bc3a4"
+    },
+    {
+      "path": "Assets/Resources/Art.meta",
+      "sizeBytes": 172,
+      "sha256": "97e45de5500edb9e75ffb4d8b42d1cf7b3a8f8eda299dbf36110afb1afcab610"
+    },
+    {
+      "path": "Assets/Resources/Audio/card1.ogg",
+      "sizeBytes": 5296,
+      "sha256": "9ef170568d14d4c1a3dfc93d69f10736cddada4039acbc3fd17dea544f774294"
+    },
+    {
+      "path": "Assets/Resources/Audio/card1.ogg.meta",
+      "sizeBytes": 485,
+      "sha256": "6f3d2509ccf7f158686a878f0429c20715dffba3000d83d8d3013356968b5270"
+    },
+    {
+      "path": "Assets/Resources/Audio/card2.ogg",
+      "sizeBytes": 5850,
+      "sha256": "28a84c75a4beea617e49b856682cc250e683540d9ed0b96c4f5cd63243acc201"
+    },
+    {
+      "path": "Assets/Resources/Audio/card2.ogg.meta",
+      "sizeBytes": 485,
+      "sha256": "e4da83b3f0b08af04aa5df2365ffb104689893143668e6cbdb876cc15f801d9a"
+    },
+    {
+      "path": "Assets/Resources/Audio/card3.ogg",
+      "sizeBytes": 5202,
+      "sha256": "e802e1dcc64a9a28de9e1de256a1d0dc240bfca7b90ffcfb70374a3acff9fe4a"
+    },
+    {
+      "path": "Assets/Resources/Audio/card3.ogg.meta",
+      "sizeBytes": 485,
+      "sha256": "97cc44b6f1ebad1647d57dc7d909eac889ccedf00db1fa2700de67e0e7c61227"
+    },
+    {
+      "path": "Assets/Resources/Audio/card4.ogg",
+      "sizeBytes": 5449,
+      "sha256": "44f06817a06f5b073c43d863f1a6c99aa1420e682369e014464ae401be901709"
+    },
+    {
+      "path": "Assets/Resources/Audio/card4.ogg.meta",
+      "sizeBytes": 485,
+      "sha256": "9070c4ed38531dd985ed267c11761daa2041a10f335eb061bb06e4f5c0e873ae"
+    },
+    {
+      "path": "Assets/Resources/Audio/card5.ogg",
+      "sizeBytes": 5897,
+      "sha256": "c4ee21ce3de6c0bf82c1718373811c1935bd7dcff10898724f7717a90ce4d287"
+    },
+    {
+      "path": "Assets/Resources/Audio/card5.ogg.meta",
+      "sizeBytes": 485,
+      "sha256": "aca69fc211d08738de611c03f2a93dde18c296cd152654569d93ebc416650f20"
+    },
+    {
+      "path": "Assets/Resources/Audio/card6.ogg",
+      "sizeBytes": 5528,
+      "sha256": "c1d2f5566256e616cf26369dc5d8a93d2d620d256b8e4a8e171b65c9ef8cba2e"
+    },
+    {
+      "path": "Assets/Resources/Audio/card6.ogg.meta",
+      "sizeBytes": 485,
+      "sha256": "672ba7b21ed22eda77027bc9a01ec5a99b6b108f7c091b9498d8fe549975281b"
+    },
+    {
+      "path": "Assets/Resources/Audio/click.wav",
+      "sizeBytes": 11694,
+      "sha256": "59fabd99d987e8f23ab124c8276af1d1636aa43fc7ce3b8330fb6a69510064c8"
+    },
+    {
+      "path": "Assets/Resources/Audio/click.wav.meta",
+      "sizeBytes": 485,
+      "sha256": "896bf11325653f27e0cf780ab75508d98ead2d4d9250de2beb223830ac8db227"
+    },
+    {
+      "path": "Assets/Resources/Audio/kaboot.wav",
+      "sizeBytes": 246830,
+      "sha256": "24a90c4550f62c790acdcf9d753c6c22ef6949053a72251f6d4a12ff4235d1c8"
+    },
+    {
+      "path": "Assets/Resources/Audio/kaboot.wav.meta",
+      "sizeBytes": 485,
+      "sha256": "d58cf153cb7f6b9c21545fae3625caaf0e9684b37f06a8527e7819060dc62a9b"
+    },
+    {
+      "path": "Assets/Resources/Audio/lose-game.wav",
+      "sizeBytes": 299054,
+      "sha256": "6a5854053b652815775bd695baa48b4142393a95cbeaa56b8796a5818337a12c"
+    },
+    {
+      "path": "Assets/Resources/Audio/lose-game.wav.meta",
+      "sizeBytes": 485,
+      "sha256": "a76cd208ae67c2b1f8732b86c1f13ef75c9bce5e6c43011f48eaed99bf08ce4d"
+    },
+    {
+      "path": "Assets/Resources/Audio/lose-round.wav",
+      "sizeBytes": 185646,
+      "sha256": "bd897a4f33d7340f7e0dc429a926a97507420ba73421df278bd8eb64f44b54ff"
+    },
+    {
+      "path": "Assets/Resources/Audio/lose-round.wav.meta",
+      "sizeBytes": 485,
+      "sha256": "9c0b5b196aea9b49a830a472ed06c33e140c7883d1828ef1f1a7041da40bc6e9"
+    },
+    {
+      "path": "Assets/Resources/Audio/main-theme.wav",
+      "sizeBytes": 392750,
+      "sha256": "a49a655b8031e734b08356fbc6c85dcb6351e669fb6080878aae1f588d589cab"
+    },
+    {
+      "path": "Assets/Resources/Audio/main-theme.wav.meta",
+      "sizeBytes": 485,
+      "sha256": "e5cd2a6be957c0c3f800cb03ed001336b1926241099fd526d1ca82c9aa94bc45"
+    },
+    {
+      "path": "Assets/Resources/Audio/play-now.wav",
+      "sizeBytes": 240302,
+      "sha256": "37327023e360fcd0087ef82ac7d0de1f52f0c6674a483fd2f81acf246e96fe44"
+    },
+    {
+      "path": "Assets/Resources/Audio/play-now.wav.meta",
+      "sizeBytes": 485,
+      "sha256": "a37e1013e0aa056685b590871ce3e4813fdee5e489fa622f74fa957f00a4e58b"
+    },
+    {
+      "path": "Assets/Resources/Audio/win-game.wav",
+      "sizeBytes": 513198,
+      "sha256": "e483b8ef3f8ab21819634ee8b04fa876e2d5569a332dceb2ea57fac15850d9f6"
+    },
+    {
+      "path": "Assets/Resources/Audio/win-game.wav.meta",
+      "sizeBytes": 485,
+      "sha256": "d5a62d529ce640b71aeaf7b3ffaf0c3e96d1b8392a3099cba6aefbcf32e02df0"
+    },
+    {
+      "path": "Assets/Resources/Audio/win-round.wav",
+      "sizeBytes": 238126,
+      "sha256": "11cecc89955b66d079a5cefb75f145d431ea98e12827b2cbf9bc9f7258829f33"
+    },
+    {
+      "path": "Assets/Resources/Audio/win-round.wav.meta",
+      "sizeBytes": 485,
+      "sha256": "5dedeb5905a0da0edfa46f8f6c603723ceb1790eaa7c1ffe2e6a407a6d85351e"
+    },
+    {
+      "path": "Assets/Resources/Audio/your-turn.ogg",
+      "sizeBytes": 13201,
+      "sha256": "69ab5dfe6335ddb06a6f0cf0c4421f3deca281efd5fd87090f7cab10d0a8df55"
+    },
+    {
+      "path": "Assets/Resources/Audio/your-turn.ogg.meta",
+      "sizeBytes": 485,
+      "sha256": "17e911fc650ea2b136306c93c271394a74e93f092f38d87ae3cfa390da1d3803"
+    },
+    {
+      "path": "Assets/Resources/Audio.meta",
+      "sizeBytes": 172,
+      "sha256": "abc5ff59127ac07ec8d6525f6a536c9041bb9c997ddf3f9969e275cc67b67278"
+    },
+    {
+      "path": "Assets/Resources/Fonts/HacenLiner.ttf",
+      "sizeBytes": 98796,
+      "sha256": "bc838589fe351794add7fcdcb19e94cb0c442abb899ff4f036a798aee41a8c5a"
+    },
+    {
+      "path": "Assets/Resources/Fonts/HacenLiner.ttf.meta",
+      "sizeBytes": 483,
+      "sha256": "c4bb72c0360488d345bf30f35883ce349b2f162b5d085cd7e16cb1f7159268f6"
+    },
+    {
+      "path": "Assets/Resources/Fonts/Sukar.ttf",
+      "sizeBytes": 46832,
+      "sha256": "8ba6f537137509ef4736c31cb3f8898f6386e94908d0cab67455f2ba1f3158d3"
+    },
+    {
+      "path": "Assets/Resources/Fonts/Sukar.ttf.meta",
+      "sizeBytes": 470,
+      "sha256": "322f9b672e2de962218b706bf846ec413b8db486e0539323246013381c2887f5"
+    },
+    {
+      "path": "Assets/Resources/Fonts.meta",
+      "sizeBytes": 172,
+      "sha256": "e1cca6efc65cdcca44a8d22057664e7975c2689d24271e32b782d72c34180866"
+    },
+    {
+      "path": "Assets/Resources.meta",
+      "sizeBytes": 172,
+      "sha256": "f1206b905ccda97108e95520d97c1ce9ef5bffbf7157a4fe7ef35d1c5284dc00"
+    },
+    {
+      "path": "Assets/Scenes/Main.unity",
+      "sizeBytes": 7124,
+      "sha256": "7336fd89786cec4aaa75d6bcbdf8840895c15d698e42ad5d83e91cd3b2c7d770"
+    },
+    {
+      "path": "Assets/Scenes/Main.unity.meta",
+      "sizeBytes": 155,
+      "sha256": "5d0e5d224f4e4baf613cc9130940380e692fc0283d663028e1cd9bfe8698d44a"
+    },
+    {
+      "path": "Assets/Scenes.meta",
+      "sizeBytes": 172,
+      "sha256": "836ce6d24ccb878ba069e676b6577e42374de2d1318b5468ad2f74b021121e8f"
+    },
+    {
+      "path": "Assets/Scripts/Baloot/BalootEngine.cs",
+      "sizeBytes": 48103,
+      "sha256": "baaae7143fef70ee2f6a3a4bf001da48fc1b50240f2ad188ed18ee4e266fc346"
+    },
+    {
+      "path": "Assets/Scripts/Baloot/BalootEngine.cs.meta",
+      "sizeBytes": 59,
+      "sha256": "844e65d54989cb617a265942550f0d1af2acfddcc918fbc47143ea326d58738d"
+    },
+    {
+      "path": "Assets/Scripts/Baloot.meta",
+      "sizeBytes": 172,
+      "sha256": "7c0c3ef5e0c419f66a65bb5b6e88ad7a24c59efafb8e3d84a229ef1e54db47f0"
+    },
+    {
+      "path": "Assets/Scripts/KammelnaGame.cs",
+      "sizeBytes": 56598,
+      "sha256": "a8643b350c9c4adf03c9763da0d4692b7f948bfb634ebd4f7b499e5419dcd1a7"
+    },
+    {
+      "path": "Assets/Scripts/KammelnaGame.cs.meta",
+      "sizeBytes": 59,
+      "sha256": "a6a1a741c7ffc1fccee3c6f493c678bbb37c47bdf1efca7f7d144ea18e0e3ed4"
+    },
+    {
+      "path": "Assets/Scripts/UI/ArabicText.cs",
+      "sizeBytes": 19071,
+      "sha256": "ac41454122bdac24efaaef79e7e4f63d5cfc66696e4c608936f58d5d3c4404ad"
+    },
+    {
+      "path": "Assets/Scripts/UI/ArabicText.cs.meta",
+      "sizeBytes": 59,
+      "sha256": "a7998befdea005ba8b91c12e1c7081e06a13912cbc82486c4d46cf4477d38b7f"
+    },
+    {
+      "path": "Assets/Scripts/UI/SoundManager.cs",
+      "sizeBytes": 3886,
+      "sha256": "0e0e2d421b1d091f727ce2e1b3989cac118ce1198c8f8672e9db66a28e22898e"
+    },
+    {
+      "path": "Assets/Scripts/UI/SoundManager.cs.meta",
+      "sizeBytes": 59,
+      "sha256": "3fc7c16810bc9c332797669f548cca2a3b38800896b0d49448aa8c193302c841"
+    },
+    {
+      "path": "Assets/Scripts/UI/UiKit.cs",
+      "sizeBytes": 20714,
+      "sha256": "1fb0fd5c6f37ca926914a114efe03198b63206a3d6ae1cd6a8d27a9cd32b0c48"
+    },
+    {
+      "path": "Assets/Scripts/UI/UiKit.cs.meta",
+      "sizeBytes": 59,
+      "sha256": "9861599eb3ceec5f777a11bfb9bde981cfdd97c53ab356cda9432a152d0a31c2"
+    },
+    {
+      "path": "Assets/Scripts/UI.meta",
+      "sizeBytes": 172,
+      "sha256": "5597ad377c512bfd4422aee937010493ba6cbbf8eb35da31ab3c97b5f3bea27c"
+    },
+    {
+      "path": "Assets/Scripts.meta",
+      "sizeBytes": 172,
+      "sha256": "efb7a3c08ff420f96157d3cee427c5ccd6296d9ab2c7505a1b30ae12d8d0ba0a"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/index.html",
+      "sizeBytes": 13386,
+      "sha256": "e416446a6cc1bfd519559e0cb6546c86e45095eb556095732267b40b0182ae78"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/index.html.meta",
+      "sizeBytes": 155,
+      "sha256": "680d9a07ee54625b2fc4b65ff52e252198a2ae5b2d7c6f52668e8ee6bb9d0a60"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna.meta",
+      "sizeBytes": 172,
+      "sha256": "4a27dfb4e20b24df558c2d2a7bcc4899445d3f9498ee6e2b793df584f7eca415"
+    },
+    {
+      "path": "Assets/WebGLTemplates.meta",
+      "sizeBytes": 172,
+      "sha256": "15b25981e33d526a21d560025128219396a6b2fe934c5b668e3e080e61700e01"
+    },
+    {
+      "path": "BuildReports/http-check.json",
+      "sizeBytes": 848,
+      "sha256": "84198156a57f58de06b5231dd90295517fc66bceb6c321d9a346bd1d3e47d2ca"
+    },
+    {
+      "path": "BuildReports/web-check.json",
+      "sizeBytes": 5799,
+      "sha256": "8ae53d1960e8e131434a925c963c4ea2f0800bf575ebde4abf39084ee4edd573"
+    },
+    {
+      "path": "Builds/WebGL/Build/WebGL.data",
+      "sizeBytes": 8435441,
+      "sha256": "a8b31968f2e76e662a90717626031494340423d1f643369ac8bbba7021854e1b"
+    },
+    {
+      "path": "Builds/WebGL/Build/WebGL.framework.js",
+      "sizeBytes": 421556,
+      "sha256": "686353fadd2176513b59321f22fb539c0824fe64ef1d7866f90dd400bcd6411b"
+    },
+    {
+      "path": "Builds/WebGL/Build/WebGL.loader.js",
+      "sizeBytes": 26982,
+      "sha256": "8b76944081ba7619a65a55d2bf4c2be60f3805126adabbf570583cbd2427d953"
+    },
+    {
+      "path": "Builds/WebGL/Build/WebGL.wasm",
+      "sizeBytes": 30010986,
+      "sha256": "c53df8771b9723e121af4f5c824d69a40e8542447f238420ded35bedc9ed8835"
+    },
+    {
+      "path": "Builds/WebGL/index.html",
+      "sizeBytes": 13188,
+      "sha256": "3b0124734fff012c5a90ca88cd8d4a7f80d43ff6e5f8ad14a637de416174c09c"
+    },
+    {
+      "path": "CHANGES.md",
+      "sizeBytes": 2541,
+      "sha256": "3be81ef7582aaa4aa5470db1a5bdafbfa24355a6a4e7fda5818486f17b39c476"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "sizeBytes": 1646,
+      "sha256": "5f64bfc491605886640470c6453028e8a8e9051b0ac28df77f291c4f64b50e53"
+    },
+    {
+      "path": "Packages/packages-lock.json",
+      "sizeBytes": 7669,
+      "sha256": "2372bc9d2836eedf57af6f70d00080d59830676cf96e8f33c2efb8ee2bb691d8"
+    },
+    {
+      "path": "ProjectSettings/AudioManager.asset",
+      "sizeBytes": 523,
+      "sha256": "9543c41dbfc7d3951217c4dd9481ed026eb8e529b85ecf4463969a0fea747729"
+    },
+    {
+      "path": "ProjectSettings/ClusterInputManager.asset",
+      "sizeBytes": 114,
+      "sha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623"
+    },
+    {
+      "path": "ProjectSettings/DynamicsManager.asset",
+      "sizeBytes": 1553,
+      "sha256": "cb2aaed73306e32df3e8200c74fa0efda690d3c6f68dff45dfeeeb5739128a1d"
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "sizeBytes": 280,
+      "sha256": "1f4974979ec966ff077d8ef4672acc3d06aec755d4191413e52aa83cf6d621c1"
+    },
+    {
+      "path": "ProjectSettings/EditorSettings.asset",
+      "sizeBytes": 1603,
+      "sha256": "4a87c54b3541c7bd242aad68c3fc28661083db1117ec56149694ee592156415e"
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "sizeBytes": 2433,
+      "sha256": "40de98f4d46d02fb08e268ad3a722a00eed7289f4ef6d2e759984b1b4a85d2af"
+    },
+    {
+      "path": "ProjectSettings/InputManager.asset",
+      "sizeBytes": 5816,
+      "sha256": "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300"
+    },
+    {
+      "path": "ProjectSettings/MemorySettings.asset",
+      "sizeBytes": 1192,
+      "sha256": "1e8379a461b10ae09f3f696911088c16875d63e87ed5f2d95df9e1892703f9fd"
+    },
+    {
+      "path": "ProjectSettings/MultiplayerManager.asset",
+      "sizeBytes": 232,
+      "sha256": "ce4075d7a7dd8ac7ffe55de2427692c63f90dae398208bd80cec0f27cbe09f4b"
+    },
+    {
+      "path": "ProjectSettings/NavMeshAreas.asset",
+      "sizeBytes": 1361,
+      "sha256": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658"
+    },
+    {
+      "path": "ProjectSettings/Physics2DSettings.asset",
+      "sizeBytes": 1862,
+      "sha256": "1cfc0c8fbceec604fd7cd2a06c04ff05dddee6335b75c92b0f5715ad80ba9490"
+    },
+    {
+      "path": "ProjectSettings/PresetManager.asset",
+      "sizeBytes": 146,
+      "sha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c"
+    },
+    {
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "sizeBytes": 20466,
+      "sha256": "5bf0ccb5ab110566880c6684ccc7154b67171c354b5d63bf41e9f19c6769b034"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "sizeBytes": 83,
+      "sha256": "12fd5a6a7d4ca0ead22613ac6bf2e8128342b55088881946bb7bc530358dd5e7"
+    },
+    {
+      "path": "ProjectSettings/QualitySettings.asset",
+      "sizeBytes": 9802,
+      "sha256": "f1f893b1be47ad2442f58338dd7c860dc1986bb317e2f5bb31084454ffabbf4c"
+    },
+    {
+      "path": "ProjectSettings/SceneTemplateSettings.json",
+      "sizeBytes": 3535,
+      "sha256": "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a"
+    },
+    {
+      "path": "ProjectSettings/TagManager.asset",
+      "sizeBytes": 411,
+      "sha256": "da4b5eefc927f8b91bcf9e56a186d2b852f49d9cbe91d466638d26c79d6a83ce"
+    },
+    {
+      "path": "ProjectSettings/TimeManager.asset",
+      "sizeBytes": 305,
+      "sha256": "3396f52fdc16d445024e01d7a2d99db6f0a37569d1d73c0302e9ffb857d90287"
+    },
+    {
+      "path": "ProjectSettings/UnityConnectSettings.asset",
+      "sizeBytes": 1063,
+      "sha256": "11251dae0356b6f43dd2c67bb511f6b7ecda4e5de425186bba3297e6f3dc1c6f"
+    },
+    {
+      "path": "ProjectSettings/VFXManager.asset",
+      "sizeBytes": 525,
+      "sha256": "2973a6af930e142f62cde00076beda8a3cc3a66d9bfcde7a58ba7d4be2251c26"
+    },
+    {
+      "path": "ProjectSettings/VersionControlSettings.asset",
+      "sizeBytes": 172,
+      "sha256": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b"
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 7415,
+      "sha256": "1c30c85afff3b612e335e708dd61c2690c817b322e5562f5a7a1ded8f69fa5d4"
+    },
+    {
+      "path": "RecoveryReports/audio-provenance.json",
+      "sizeBytes": 2867,
+      "sha256": "0e4eb4864e9bfaedaeb963b86bce53a41ffb2dd8831d7546eb1bddc506d85746"
+    },
+    {
+      "path": "RecoveryReports/gameplay-provenance.md",
+      "sizeBytes": 11033,
+      "sha256": "141e6e56be3ad08f62354168f56029577f9fe7ec2d7a54f8e9eda1571e52a064"
+    },
+    {
+      "path": "RecoveryReports/native-verification.json",
+      "sizeBytes": 3011,
+      "sha256": "8a0b726695a9c22aaecf81de7309857fe0e5b2918487e79afbd7cfd3cb0ce063"
+    },
+    {
+      "path": "RecoveryReports/recovery-audit.md",
+      "sizeBytes": 8867,
+      "sha256": "b1a54176c54b4aa69306686da06aa9a224d5e5042466a59ca1d8c9aee916103b"
+    },
+    {
+      "path": "RecoveryReports/ui-assets.json",
+      "sizeBytes": 3925,
+      "sha256": "594caa8bdfe09bb7330bfb7d9823b5e5fe488052534c65827f90adc6fc28765a"
+    },
+    {
+      "path": "RecoveryReports/ui-provenance.md",
+      "sizeBytes": 8914,
+      "sha256": "0a7a1dd5e7e3321396bbd9661fdfac6c336d7a4ec9f1ff74aef834907ae1decc"
+    },
+    {
+      "path": "Start-WebGL.cmd",
+      "sizeBytes": 389,
+      "sha256": "a9906c3d87fceaf161ed76a9ff8050a673986066f59424dd5649c6a814d4c2c8"
+    },
+    {
+      "path": "tools/BUILD_WEBGL.md",
+      "sizeBytes": 3762,
+      "sha256": "0f85f88a7318e4769e8d3bab452789ed1756a722bb6c03a30dc59861975d4392"
+    },
+    {
+      "path": "tools/build-webgl.ps1",
+      "sizeBytes": 3721,
+      "sha256": "1db08cd488510e152b1a8519c036ea60ed316d958751a5f888e1ee5f212aad33"
+    },
+    {
+      "path": "tools/check-webgl.mjs",
+      "sizeBytes": 18137,
+      "sha256": "06a2dcd82aeb3e1413f8615be3d2a7da240829578c24fcd5d83229668aa3446f"
+    },
+    {
+      "path": "tools/recover-ui-assets.py",
+      "sizeBytes": 6389,
+      "sha256": "d1fb52fa869116a8e1fcedf0a74844208d2e49180dbff21d8316f197a78bdec1"
+    },
+    {
+      "path": "tools/serve-webgl.py",
+      "sizeBytes": 2014,
+      "sha256": "7c6974a4e0b256c238525a5639fd7ae3069d9be273258391e1a2039199fc986d"
+    },
+    {
+      "path": "tools/update-web-shell.py",
+      "sizeBytes": 1716,
+      "sha256": "2a1dd1e63147c197c19f5b4eb232a91c3f039745c609b3c4fd551b1b0fb613be"
+    },
+    {
+      "path": "tools/verify-original.py",
+      "sizeBytes": 5940,
+      "sha256": "422f731a296d28cabd09b4a429256b307f7cac83bc1574e1b57d29e18840ab61"
+    }
+  ]
+}

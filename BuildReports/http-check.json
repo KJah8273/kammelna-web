@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "scope": "Local HTTP headers and file access, not browser gameplay",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "type": "text/html",
+      "size": "13188",
+      "cache": "no-cache"
+    },
+    {
+      "path": "/Build/WebGL.wasm",
+      "status": 200,
+      "type": "application/wasm",
+      "size": "30010986",
+      "cache": "no-cache"
+    },
+    {
+      "path": "/Build/WebGL.data",
+      "status": 200,
+      "type": "application/octet-stream",
+      "size": "8435441",
+      "cache": "no-cache"
+    },
+    {
+      "path": "/Build/WebGL.loader.js",
+      "status": 200,
+      "type": "text/javascript; charset=utf-8",
+      "size": "26982",
+      "cache": "no-cache"
+    },
+    {
+      "path": "/missing.data",
+      "status": 404
+    },
+    {
+      "path": "/Build/",
+      "status": 404
+    }
+  ]
+}

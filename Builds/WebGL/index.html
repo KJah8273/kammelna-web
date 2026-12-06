@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120b07">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>كملنا — بلوت | إعادة بناء WebGL</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #120b07; color: #f3e2bd; }
+    body { overscroll-behavior: none; }
+    #game-shell {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: radial-gradient(ellipse at 50% 20%, #302014, #120b07 65%, #080503);
+    }
+    #unity-canvas { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; outline: none; touch-action: none; background: #120b07; }
+    #loading, #error-panel {
+      position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px; padding: max(24px, env(safe-area-inset-top)) 24px;
+      background: radial-gradient(circle at 50% 28%, #3b2718, #1a100a 48%, #0b0603);
+      text-align: center; overflow: auto;
+    }
+    .logo { width: min(48vw, 240px); aspect-ratio: 1; display: grid; place-items: center; flex-shrink: 0;
+      border: 2px solid #bd913f; border-radius: 50%; color: #efc35c; background: #28190e;
+      box-shadow: 0 0 60px #eebe4e1f, inset 0 0 40px #0006; font-size: clamp(34px, 9vw, 66px); font-weight: 700; }
+    h1, h2, p { margin: 0; }
+    h1, h2 { font-size: clamp(20px, 4vw, 28px); }
+    .subtitle { color: #d6c39c; font-size: 17px; }
+    .note { max-width: 520px; color: #c7b596; font-size: 14px; line-height: 1.8; }
+    .progress { direction: ltr; width: min(74vw, 380px); height: 8px; overflow: hidden; border-radius: 99px; background: #f3e2bd24; }
+    #progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #a97b2f, #efc35c, #fff0c4); transition: width .18s ease; }
+    #progress-value { direction: ltr; font-variant-numeric: tabular-nums; font-size: 14px; color: #e4c77f; }
+    button { min-height: 44px; padding: 10px 22px; border: 1px solid #b89553; border-radius: 10px;
+      background: #eac576; color: #291b0d; font-family: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+    button:hover { background: #ffdf94; }
+    button:focus-visible { outline: 3px solid #fff4d8; outline-offset: 3px; }
+    #fullscreen { position: fixed; z-index: 5; top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left));
+      width: 44px; padding: 8px; color: #f3e2bd; background: #28190ed9; font-size: 24px; }
+    #error-panel { z-index: 30; }
+    #error-panel h2 { color: #ffc8b3; }
+    details { width: min(100%, 700px); text-align: start; font-size: 13px; color: #d2bfa1; }
+    summary { cursor: pointer; padding: 10px 0; }
+    pre { max-height: 28vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; direction: ltr; }
+    noscript { position: fixed; inset: 0; z-index: 100; padding: 40px; background: #120b07; }
+    @media (max-height: 540px) { #loading { gap: 10px; } .logo { width: 100px; font-size: 32px; } }
+    @media (prefers-reduced-motion: reduce) { #progress-fill { transition: none; } }
+  </style>
+</head>
+<body data-state="boot">
+  <main id="game-shell">
+    <canvas id="unity-canvas" width=1080 height=1920 tabindex="0" aria-label="لعبة بلوت كملنا">يتطلب تشغيل اللعبة متصفحاً يدعم WebGL 2 وWebAssembly.</canvas>
+  </main>
+  <button id="fullscreen" hidden type="button" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+  <section id="loading" aria-label="تحميل اللعبة" aria-busy="true">
+    <div class="logo" aria-hidden="true">كملنا</div>
+    <h1>بلوت</h1>
+    <p class="subtitle">إعادة بناء محلية</p>
+    <div id="progress" class="progress" role="progressbar" aria-label="تحميل اللعبة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+    <output id="progress-value" aria-hidden="true">0%</output>
+    <p id="loading-status" class="note" role="status">جارٍ تحميل اللعبة…</p>
+    <p class="note">يمكن متابعة اللعب دون اتصال بعد التحميل. قد تحتاج إعادة فتح الصفحة إلى الإنترنت.</p>
+    <button id="slow-retry" type="button" hidden>إعادة التحميل</button>
+  </section>
+  <section id="error-panel" hidden role="alert" aria-labelledby="error-title">
+    <h2 id="error-title">تعذر تشغيل اللعبة</h2>
+    <p id="error-message" class="note"></p>
+    <button id="retry" type="button">حاول مجدداً</button>
+    <details><summary>تفاصيل الخطأ</summary><pre id="error-details"></pre></details>
+  </section>
+  <noscript>فعّل JavaScript في المتصفح لتشغيل اللعبة.</noscript>
+  <script>
+    (function () {
+      "use strict";
+      var canvas = document.getElementById("unity-canvas");
+      var loading = document.getElementById("loading");
+      var status = document.getElementById("loading-status");
+      var progressBar = document.getElementById("progress");
+      var fill = document.getElementById("progress-fill");
+      var percentLabel = document.getElementById("progress-value");
+      var errorPanel = document.getElementById("error-panel");
+      var fullscreen = document.getElementById("fullscreen");
+      var slowRetry = document.getElementById("slow-retry");
+      var loaderTimer;
+      var progressTimer;
+      var lastProgressAt = Date.now();
+      var highestProgress = 0;
+      var failed = false;
+      window.kammelnaStatus = { phase: "boot", progress: 0, shellVersion: "2026-12-06.1" };
+
+      function clearTimers() { clearTimeout(loaderTimer); clearInterval(progressTimer); }
+      function fail(message, details) {
+        if (failed) return;
+        failed = true;
+        clearTimers();
+        window.kammelnaStatus.phase = "error";
+        document.body.dataset.state = "error";
+        loading.hidden = true;
+        loading.setAttribute("aria-busy", "false");
+        fullscreen.hidden = true;
+        document.getElementById("error-message").textContent = message;
+        document.getElementById("error-details").textContent = String(details || message);
+        errorPanel.hidden = false;
+        document.getElementById("retry").focus();
+      }
+      function restart() { window.location.reload(); }
+      document.getElementById("retry").addEventListener("click", restart);
+      slowRetry.addEventListener("click", restart);
+      canvas.addEventListener("pointerdown", function () { canvas.focus({ preventScroll: true }); }, { passive: true });
+      canvas.addEventListener("webglcontextlost", function () {
+        fail("توقف عرض اللعبة. أغلق التطبيقات الثقيلة ثم أعد المحاولة.", "The WebGL graphics context was lost. Reload to restart the player.");
+      });
+
+      if (window.location.protocol === "file:") {
+        fail("افتح اللعبة من خادم ويب أو رابط الموقع. فتح ملف HTML مباشرة لا يشغّل هذه النسخة.",
+          "Serve the Builds/WebGL folder over HTTP(S). On Windows, use Start-WebGL.cmd from the project folder.");
+        return;
+      }
+      if (typeof WebAssembly !== "object" || typeof WebAssembly.instantiate !== "function") {
+        fail("هذا المتصفح لا يدعم WebAssembly. جرّب إصداراً حديثاً من Safari أو Chrome أو Edge.");
+        return;
+      }
+      var probe = document.createElement("canvas");
+      var gl;
+      try { gl = probe.getContext("webgl2", { failIfMajorPerformanceCaveat: false }); } catch (_) { gl = null; }
+      if (!gl) {
+        fail("لم يتوفر WebGL 2. حدّث المتصفح وتأكد من تشغيل تسريع الرسومات.");
+        return;
+      }
+      var lose = gl.getExtension("WEBGL_lose_context");
+      if (lose) lose.loseContext();
+      gl = null;
+      probe = null;
+
+      var buildUrl = "Build";
+      // Bound render resolution on high-DPI tablets while keeping Unity's CSS-size synchronization.
+      var pixelBudget = 2500000;
+      var area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
+      var renderScale = Math.max(0.5, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(pixelBudget / area)));
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/WebGL.data",
+        frameworkUrl: buildUrl + "/WebGL.framework.js",
+        codeUrl: buildUrl + "/WebGL.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Kammelna Local Reconstruction",
+        productName: "Kammelna Baloot",
+        productVersion: "3.10.1-reconstruction",
+        devicePixelRatio: renderScale,
+        showBanner: function (message, type) {
+          if (type === "error") fail("تعذر تشغيل اللعبة. تحقق من الاتصال ثم أعد المحاولة.", message);
+          else console.warn(message);
+        }
+      };
+
+      function reportProgress(value) {
+        if (failed) return;
+        value = Number(value);
+        if (!Number.isFinite(value)) return;
+        value = Math.max(highestProgress, Math.min(1, Math.max(0, value)));
+        if (value > highestProgress) { lastProgressAt = Date.now(); slowRetry.hidden = true; }
+        highestProgress = value;
+        var percent = Math.round(value * 100);
+        fill.style.width = percent + "%";
+        percentLabel.textContent = percent + "%";
+        progressBar.setAttribute("aria-valuenow", String(percent));
+        window.kammelnaStatus.progress = percent;
+        status.textContent = value >= 0.9 ? "جارٍ تجهيز الطاولة…" : "جارٍ تحميل ملفات اللعبة…";
+      }
+
+      function startPlayer() {
+        clearTimeout(loaderTimer);
+        if (failed) return;
+        if (typeof window.createUnityInstance !== "function") {
+          fail("ملف تشغيل اللعبة غير مكتمل. أعد تحميل الصفحة.", "The loader loaded without createUnityInstance.");
+          return;
+        }
+        window.kammelnaStatus.phase = "loading";
+        document.body.dataset.state = "loading";
+        lastProgressAt = Date.now();
+        progressTimer = setInterval(function () {
+          if (document.hidden || failed) return;
+          if (Date.now() - lastProgressAt > 45000) {
+            status.textContent = "التحميل يستغرق وقتاً أطول. يمكنك الانتظار أو إعادة التحميل.";
+            slowRetry.hidden = false;
+          }
+        }, 5000);
+        Promise.resolve().then(function () {
+          return window.createUnityInstance(canvas, config, reportProgress);
+        }).then(function (instance) {
+          if (failed) { if (instance && instance.Quit) instance.Quit(); return; }
+          clearTimers();
+          reportProgress(1);
+          window.kammelnaUnity = instance;
+          window.kammelnaStatus.phase = "ready";
+          document.body.dataset.state = "ready";
+          loading.hidden = true;
+          loading.setAttribute("aria-busy", "false");
+          if (document.fullscreenEnabled && document.documentElement.requestFullscreen) fullscreen.hidden = false;
+        }).catch(function (error) {
+          fail("لم يكتمل تشغيل اللعبة. تحقق من الاتصال وأغلق التبويبات الثقيلة ثم أعد المحاولة.", error && error.message ? error.message : error);
+        });
+      }
+
+      fullscreen.addEventListener("click", function () {
+        var action = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+        if (action && action.catch) action.catch(function () { fullscreen.hidden = true; });
+      });
+      document.addEventListener("fullscreenchange", function () {
+        fullscreen.setAttribute("aria-label", document.fullscreenElement ? "الخروج من ملء الشاشة" : "ملء الشاشة");
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) lastProgressAt = Date.now();
+      });
+      var loader = document.createElement("script");
+      loader.src = buildUrl + "/WebGL.loader.js";
+      loader.onload = startPlayer;
+      loader.onerror = function () {
+        fail("تعذر تنزيل ملف تشغيل اللعبة. تحقق من الاتصال وحاول مجدداً.", "Could not load " + loader.src);
+      };
+      loaderTimer = setTimeout(function () {
+        fail("لم يصل ملف تشغيل اللعبة. تحقق من اتصالك ثم أعد المحاولة.", "Unity loader timed out after 30 seconds.");
+      }, 30000);
+      document.body.appendChild(loader);
+    }());
+  </script>
+</body>
+</html>

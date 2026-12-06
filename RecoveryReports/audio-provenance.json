@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "method": "Compare full WAV files, permitting differences only in RIFF size and data chunk size fields; independently compare all bytes after the data chunk header",
+  "clips": [
+    {
+      "resource": "Audio/click",
+      "source": "recovery/export-pristine/ExportedProject/Assets/Sounds/Effects/Generics/click.wav",
+      "matchingAudioPayload": true,
+      "onlyRiffAndDataLengthFieldsDiffer": true,
+      "payloadSha256": "09793305982c54f8837bc92b4afd4c162a64f7f55d880df33c6373dc7117e31b"
+    },
+    {
+      "resource": "Audio/kaboot",
+      "source": "recovery/export-pristine/ExportedProject/Assets/Sounds/Effects/Winning Sounds/kaboot.wav",
+      "matchingAudioPayload": true,
+      "onlyRiffAndDataLengthFieldsDiffer": true,
+      "payloadSha256": "f0ab8115273c074f752513de0a7f3c75337caec40702eab3e578d59ecfe2164c"
+    },
+    {
+      "resource": "Audio/lose-game",
+      "source": "recovery/export-pristine/ExportedProject/Assets/Sounds/Effects/Losing Sounds/losing game.wav",
+      "matchingAudioPayload": true,
+      "onlyRiffAndDataLengthFieldsDiffer": true,
+      "payloadSha256": "bb1107e9911981aa223ea9ec57b123c7b77e400a1c3e0c2bace80b8f98ad8540"
+    },
+    {
+      "resource": "Audio/lose-round",
+      "source": "recovery/export-pristine/ExportedProject/Assets/Sounds/Effects/Losing Sounds/losing round.wav",
+      "matchingAudioPayload": true,
+      "onlyRiffAndDataLengthFieldsDiffer": true,
+      "payloadSha256": "8f14c0bb5546f3e978009ca702b29ffca2cef7455ab2358ed320f443040ab558"
+    },
+    {
+      "resource": "Audio/main-theme",
+      "source": "recovery/export-pristine/ExportedProject/Assets/Sounds/Music/Main theme.wav",
+      "matchingAudioPayload": true,
+      "onlyRiffAndDataLengthFieldsDiffer": true,
+      "payloadSha256": "0e5bdd298eacbe1cf855140ef40e00f7f7846c6903d7d71eda18e068ef6f0e24"
+    },
+    {
+      "resource": "Audio/play-now",
+      "source": "recovery/export-pristine/ExportedProject/Assets/Sounds/Effects/Generics/Play_Now_Cards.wav",
+      "matchingAudioPayload": true,
+      "onlyRiffAndDataLengthFieldsDiffer": true,
+      "payloadSha256": "042b5bdf27d9b89822ffe39527c9d5e7597bc7d573575411455797fa2997ec9d"
+    },
+    {
+      "resource": "Audio/win-game",
+      "source": "recovery/export-pristine/ExportedProject/Assets/Sounds/Effects/Winning Sounds/winning game.wav",
+      "matchingAudioPayload": true,
+      "onlyRiffAndDataLengthFieldsDiffer": true,
+      "payloadSha256": "381ccccc7c80f8ed6091e0651fa603d8b90b9b567a3f9a04a07de1ea590c0817"
+    },
+    {
+      "resource": "Audio/win-round",
+      "source": "recovery/export-pristine/ExportedProject/Assets/Sounds/Effects/Winning Sounds/win round.wav",
+      "matchingAudioPayload": true,
+      "onlyRiffAndDataLengthFieldsDiffer": true,
+      "payloadSha256": "0c3e1a85f1b6e39ff713a0fc22bbb8b0c6b800070d833be4beafef771bbaeb48"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "checkedAtUtc": "2026-12-06T17:44:06.493Z",
+  "nodeVersion": "v24.22.3",
+  "scope": "Supplied WebGL artifact integrity and simulated launcher control flow; no browser rendering or gameplay.",
+  "unityRebuilt": false,
+  "tests": [
+    {
+      "name": "HTML template variables resolved and element IDs unique",
+      "passed": true,
+      "durationMs": 1,
+      "details": {
+        "inlineScripts": 1,
+        "elementIds": 14,
+        "htmlSha256": "3b0124734fff012c5a90ca88cd8d4a7f80d43ff6e5f8ad14a637de416174c09c"
+      }
+    },
+    {
+      "name": "Inline, Unity loader and framework JavaScript parse",
+      "passed": true,
+      "durationMs": 19,
+      "details": {
+        "parsedScripts": 3,
+        "executedUnityLoader": false
+      }
+    },
+    {
+      "name": "All launcher-referenced asset files exist and are nonempty",
+      "passed": true,
+      "durationMs": 162,
+      "details": {
+        "assets": [
+          {
+            "path": "Build/WebGL.loader.js",
+            "sizeBytes": 26982,
+            "sha256": "8b76944081ba7619a65a55d2bf4c2be60f3805126adabbf570583cbd2427d953"
+          },
+          {
+            "path": "Build/WebGL.data",
+            "sizeBytes": 8435441,
+            "sha256": "a8b31968f2e76e662a90717626031494340423d1f643369ac8bbba7021854e1b"
+          },
+          {
+            "path": "Build/WebGL.framework.js",
+            "sizeBytes": 421556,
+            "sha256": "686353fadd2176513b59321f22fb539c0824fe64ef1d7866f90dd400bcd6411b"
+          },
+          {
+            "path": "Build/WebGL.wasm",
+            "sizeBytes": 30010986,
+            "sha256": "c53df8771b9723e121af4f5c824d69a40e8542447f238420ded35bedc9ed8835"
+          }
+        ],
+        "optionalStreamingAssetsDirectory": "StreamingAssets"
+      }
+    },
+    {
+      "name": "Supplied WebAssembly module validates and compiles in Node V8",
+      "passed": true,
+      "durationMs": 167,
+      "details": {
+        "sizeBytes": 30010986,
+        "imports": 491,
+        "exports": 393,
+        "instantiated": false,
+        "note": "This compiles the supplied WASM in V8; it does not rebuild modified Unity C#."
+      }
+    },
+    {
+      "name": "Unity data header and all entry ranges are valid",
+      "passed": true,
+      "durationMs": 10,
+      "details": {
+        "sizeBytes": 8435441,
+        "headerBytes": 270,
+        "entries": [
+          {
+            "name": "data.unity3d",
+            "sizeBytes": 2452865
+          },
+          {
+            "name": "resources.resource",
+            "sizeBytes": 774136
+          },
+          {
+            "name": "RuntimeInitializeOnLoads.json",
+            "sizeBytes": 13
+          },
+          {
+            "name": "ScriptingAssemblies.json",
+            "sizeBytes": 3047
+          },
+          {
+            "name": "boot.config",
+            "sizeBytes": 114
+          },
+          {
+            "name": "Il2CppData/Metadata/global-metadata.dat",
+            "sizeBytes": 3572992
+          },
+          {
+            "name": "Resources/unity default resources",
+            "sizeBytes": 1632004
+          }
+        ]
+      }
+    },
+    {
+      "name": "Missing loader file shows recoverable failure",
+      "passed": true,
+      "durationMs": 2
+    },
+    {
+      "name": "Loaded script without Unity factory fails clearly",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Unavailable WebAssembly is handled before loader injection",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Unavailable WebGL 2 is handled before loader injection",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Throwing graphics probe is handled",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Direct file URL produces hosting guidance",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Rejected Unity initialization is handled",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Synchronous Unity exception is handled",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Progress is clamped, monotonic and ignores nonfinite values",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Loader timeout fires at 30 seconds and ignores late load",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Slow Unity startup offers retry without falsely failing",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Background visibility does not cause a false stall warning",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Successful startup reaches ready and clears timers",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Graphics context loss after startup shows restart UI",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Late Unity success after failure is discarded and quit",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Fatal Unity banner cannot be overwritten by ready state",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Nonfatal Unity banner permits successful startup",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Retry buttons request page reload",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Tablet render scale respects configured pixel budget",
+      "passed": true,
+      "durationMs": 1,
+      "details": {
+        "simulatedCssWidth": 1024,
+        "simulatedCssHeight": 1366,
+        "suppliedRenderScale": 1.336886926581898
+      }
+    },
+    {
+      "name": "Fullscreen control remains hidden when unsupported",
+      "passed": true,
+      "durationMs": 1
+    }
+  ],
+  "passed": 25,
+  "failed": 0,
+  "result": "passed"
+}

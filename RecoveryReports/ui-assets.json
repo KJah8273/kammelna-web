@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "method": "Exact rectangle extraction from recovered atlas pixels; no resizing or recoloring",
+  "originalScene": "recovery/export-pristine/ExportedProject/Assets/Scenes/Phone/03 Game_Baloot.unity",
+  "originalSceneSha256": "0ce563af60ae59bef9081470d8a2ce17bf3b32471871197d0e2b26d00c0ba997",
+  "integration": "Unity source only; rebuild WebGL to include these resources",
+  "icons": [
+    {
+      "resource": "Art/suits/spade",
+      "output": "Assets/Resources/Art/suits/spade.png",
+      "sourceSprite": "recovery/export-pristine/ExportedProject/Assets/Sprite/spade_4.asset",
+      "sourceSpriteSha256": "5fe0b22f7b23ae7d3635b130b86119f2d7df90d48e0b23bbc0b3abca4011bff5",
+      "sourceSpriteGuid": "22e4076605213f3449da6681a0e972a2",
+      "atlas": "recovery/export-pristine/ExportedProject/Assets/Texture2D/sactx-2-2048x4096-ETC2-Multiple Bundles (62)-0e39f217.png",
+      "atlasSha256": "8167276de1ed4b21185f90786b7265df94438d556d7fd72b818fc279314a7eeb",
+      "textureRectLowerLeft": [
+        900,
+        3083,
+        27,
+        27
+      ],
+      "settingsRaw": 67,
+      "pngSha256": "f9a74d90a6c2ad88315851d693fd3e68f81eb86d61da5b5d62ffa12d2a1dcbfe",
+      "rgbaPixelSha256": "8ea3759038677b66843518c11b440194e5d92844a1f654f378a60125ec82f8b4"
+    },
+    {
+      "resource": "Art/suits/heart",
+      "output": "Assets/Resources/Art/suits/heart.png",
+      "sourceSprite": "recovery/export-pristine/ExportedProject/Assets/Sprite/heart_7.asset",
+      "sourceSpriteSha256": "a6b643da288c39aa51ce2dc1f9f35fde65031f91ffaa9fef3e263652c8d7f310",
+      "sourceSpriteGuid": "ceeeed62dad54e142b66663733a63d79",
+      "atlas": "recovery/export-pristine/ExportedProject/Assets/Texture2D/sactx-2-2048x4096-ETC2-Multiple Bundles (62)-0e39f217.png",
+      "atlasSha256": "8167276de1ed4b21185f90786b7265df94438d556d7fd72b818fc279314a7eeb",
+      "textureRectLowerLeft": [
+        1683,
+        1129,
+        31,
+        27
+      ],
+      "settingsRaw": 67,
+      "pngSha256": "a17fcad8fbe5c8f98cf2f5316c5077ca9a9379cab2449be1fea4ab12e8f7eb10",
+      "rgbaPixelSha256": "37301aa598a1184d4a4c07f91487d55e915b3feaed604092f3608711187e713a"
+    },
+    {
+      "resource": "Art/suits/club",
+      "output": "Assets/Resources/Art/suits/club.png",
+      "sourceSprite": "recovery/export-pristine/ExportedProject/Assets/Sprite/club_4.asset",
+      "sourceSpriteSha256": "eb48dde5f30bfca8f8174df212dc16b4188a6bcf032893cb29d5cba7bf1b4860",
+      "sourceSpriteGuid": "cf0195bb286fd734da1c2a52aabecea0",
+      "atlas": "recovery/export-pristine/ExportedProject/Assets/Texture2D/sactx-2-2048x4096-ETC2-Multiple Bundles (62)-0e39f217.png",
+      "atlasSha256": "8167276de1ed4b21185f90786b7265df94438d556d7fd72b818fc279314a7eeb",
+      "textureRectLowerLeft": [
+        1642,
+        1592,
+        27,
+        30
+      ],
+      "settingsRaw": 67,
+      "pngSha256": "5d051971fb3b82487da2695fb3f57756bef43f20486b64b41513b825d21a9549",
+      "rgbaPixelSha256": "954860cc1d6d04f0febe360886b147c2e7a91ca6de4ab865796af74c388462ce"
+    },
+    {
+      "resource": "Art/suits/diamond",
+      "output": "Assets/Resources/Art/suits/diamond.png",
+      "sourceSprite": "recovery/export-pristine/ExportedProject/Assets/Sprite/diamond_4.asset",
+      "sourceSpriteSha256": "de73aba0da705cf72d17a800c08c4b36501815117a7a409dab1d9d240057ef5c",
+      "sourceSpriteGuid": "061fe4528685caa44a49ebd466aac148",
+      "atlas": "recovery/export-pristine/ExportedProject/Assets/Texture2D/sactx-2-2048x4096-ETC2-Multiple Bundles (62)-0e39f217.png",
+      "atlasSha256": "8167276de1ed4b21185f90786b7265df94438d556d7fd72b818fc279314a7eeb",
+      "textureRectLowerLeft": [
+        524,
+        1875,
+        29,
+        29
+      ],
+      "settingsRaw": 67,
+      "pngSha256": "85d7cbfe62fb83a233b5c876d263993b1f98d78199198f62fbf14ae265ca39ce",
+      "rgbaPixelSha256": "c00da0898f4f9c80fbdbb3738a99263836938436ba698277285174ec7a1961b6"
+    }
+  ]
+}

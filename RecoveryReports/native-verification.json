@@ -1,0 +1,161 @@
+{
+  "scope": "Static original native-table and metadata verification; no Android code executed",
+  "package": "com.remalit.kammelna",
+  "version": "3.10.1",
+  "xapk": {
+    "name": "كملنا+-+Kammelna_3.10.1_APKPure.xapk",
+    "sizeBytes": 222792733,
+    "sha256": "ea5a333b2e9752eb930cd0f4e6f3689de10c75309127c2e8cdf6b00a1f2d82aa"
+  },
+  "native": {
+    "source": "config.arm64_v8a.apk:lib/arm64-v8a/libil2cpp.so",
+    "sizeBytes": 131598624,
+    "sha256": "002b22fe359f54b4b8d672a6c60eaae134c94be9b7107214d34b8c93cdade9e2",
+    "architecture": "AArch64 ELF64 little-endian"
+  },
+  "metadata": {
+    "source": "com.remalit.kammelna.apk:assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "sizeBytes": 21777292,
+    "sha256": "3ac202c2b9f48b9b2ddc43cdbb9218234629b7c49016ff49d0bff871d92e3168",
+    "version": 39,
+    "matchesRecoveryMetadata": true
+  },
+  "tables": [
+    {
+      "name": "NormalRank",
+      "virtualAddress": "0x162538c",
+      "fileOffset": "0x162538c",
+      "values": [
+        1,
+        2,
+        3,
+        7,
+        4,
+        5,
+        6,
+        8
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        7,
+        4,
+        5,
+        6,
+        8
+      ],
+      "matches": true
+    },
+    {
+      "name": "HokomRank",
+      "virtualAddress": "0x162530c",
+      "fileOffset": "0x162530c",
+      "values": [
+        9,
+        10,
+        15,
+        13,
+        16,
+        11,
+        12,
+        14
+      ],
+      "expected": [
+        9,
+        10,
+        15,
+        13,
+        16,
+        11,
+        12,
+        14
+      ],
+      "matches": true
+    },
+    {
+      "name": "NormalPoints",
+      "virtualAddress": "0x1625550",
+      "fileOffset": "0x1625550",
+      "values": [
+        10,
+        2,
+        3,
+        4,
+        11
+      ],
+      "expected": [
+        10,
+        2,
+        3,
+        4,
+        11
+      ],
+      "matches": true
+    },
+    {
+      "name": "HokomPoints",
+      "virtualAddress": "0x162534c",
+      "fileOffset": "0x162534c",
+      "values": [
+        0,
+        0,
+        14,
+        10,
+        20,
+        3,
+        4,
+        11
+      ],
+      "expected": [
+        0,
+        0,
+        14,
+        10,
+        20,
+        3,
+        4,
+        11
+      ],
+      "matches": true
+    },
+    {
+      "name": "ProjectAbnat",
+      "virtualAddress": "0x15657c0",
+      "fileOffset": "0x15657c0",
+      "values": [
+        20,
+        50,
+        100,
+        400
+      ],
+      "expected": [
+        20,
+        50,
+        100,
+        400
+      ],
+      "matches": true
+    },
+    {
+      "name": "OneBasedSeatTeams",
+      "virtualAddress": "0x1564020",
+      "fileOffset": "0x1564020",
+      "values": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "expected": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "matches": true
+    }
+  ],
+  "passed": true,
+  "limits": "Data-table agreement does not prove recovered C# methods, auction behavior, UI, or complete game equivalence."
+}
