@@ -48,6 +48,55 @@ namespace Kammelna.EditorTools
                     full = Fixture(4); full.game.hand = null;
                     Require(!Valid(full), "A missing hand must not become an empty playable hand");
                 });
+                Run("Real service JSON decodes and round-trips through Unity inline serialization", () =>
+                {
+                    string[] phases = { null, "bidding", "playing", "playing", "roundEnd" };
+                    int[] hands = { 0, 5, 8, 7, 0 };
+                    for (int i = 0; i < WireRoomJson.Length; i++)
+                    {
+                        OnlineRoomView wire = Decode(WireRoomJson[i]);
+                        string serialized = JsonUtility.ToJson(wire);
+                        OnlineRoomView roundTrip = Decode(serialized);
+                        Require(wire.code == roundTrip.code && wire.seat == roundTrip.seat,
+                            "Unity round-trip changed room identity at fixture " + i);
+                        if (i == 0)
+                        {
+                            Require(wire.game == null && roundTrip.game == null,
+                                "A waiting room's absent game became a fabricated game");
+                            continue;
+                        }
+                        Require(wire.game.phase == phases[i] && wire.game.hand.Length == hands[i],
+                            "Service fixture did not retain its phase/private hand at index " + i);
+                        Require(roundTrip.game.version == wire.game.version && roundTrip.game.hand.Length == hands[i],
+                            "Unity round-trip changed the service game at fixture " + i);
+                        Require((wire.game.lastTrick == null) == (roundTrip.game.lastTrick == null) &&
+                            (wire.game.contract == null) == (roundTrip.game.contract == null) &&
+                            (wire.game.result == null) == (roundTrip.game.result == null),
+                            "An absent optional object changed meaning at fixture " + i);
+                        if (i < 3) Require(wire.game.lastTrick == null && wire.game.result == null,
+                            "A new deal must not invent a previous trick or round result");
+                        else Require(wire.game.lastTrick.cards.Length == 4 && wire.game.lastTrick.number == (i == 3 ? 1 : 8),
+                            "An actual completed trick was discarded");
+                        if (i == 1) Require(wire.game.contract == null, "Initial bidding must have no contract");
+                        if (i == 4) Require(wire.game.result != null && wire.game.result.points.Length == 2,
+                            "A completed round lost its score");
+                    }
+                    OnlineRoomView fixture = Decode(JsonUtility.ToJson(Fixture(21)));
+                    Require(fixture.game.version == 21 && fixture.game.lastTrick == null && fixture.game.result == null,
+                        "Default optional objects produced by JsonUtility were not restored to absence");
+                });
+                Run("Decoder rejects nonempty malformed optional objects", () =>
+                {
+                    OnlineRoomView invalid = Fixture(7);
+                    invalid.game.lastTrick = new OnlineLastTrick { number = 1, cards = new OnlineTrickCard[0] };
+                    RequireDecodeRejected(JsonUtility.ToJson(invalid), "A numbered trick with no cards was erased");
+                    invalid = Fixture(7); invalid.game.tricksDone = 1;
+                    invalid.game.lastTrick = new OnlineLastTrick { cards = new OnlineTrickCard[0] };
+                    RequireDecodeRejected(JsonUtility.ToJson(invalid), "A missing trick after play was erased");
+                    invalid = Fixture(7);
+                    invalid.game.lastTrick = new OnlineLastTrick { cards = new[] { new OnlineTrickCard { seat = 0, card = "d7" } } };
+                    RequireDecodeRejected(JsonUtility.ToJson(invalid), "A partially populated trick was erased");
+                });
                 Run("Malformed nested table data is rejected before rendering", () =>
                 {
                     OnlineRoomView broken = Fixture(4);
@@ -139,8 +188,13 @@ namespace Kammelna.EditorTools
                 {
                     OnlineRoomView newer = Fixture(12);
                     Set(game, "_onlineActive", true); Set(game, "_onlineRoom", newer);
-                    game.ApplyOnlineState(JsonUtility.ToJson(Fixture(11)));
+                    Set(game, "_onlinePending", true); Set(game, "_onlineError", "");
+                    string olderJson = JsonUtility.ToJson(Fixture(11));
+                    Require(Decode(olderJson).game.version == 11, "The stale fixture must be a valid decoded view");
+                    game.ApplyOnlineState(olderJson);
                     Require(ReferenceEquals(Get(game, "_onlineRoom"), newer), "Older response replaced current room");
+                    Require((bool)Get(game, "_onlinePending") && (string)Get(game, "_onlineError") == "",
+                        "The stale update was rejected as malformed instead of preserving the in-flight request");
                 });
                 Run("Malformed JSON preserves the current table and its saved game", () =>
                 {
@@ -229,6 +283,22 @@ namespace Kammelna.EditorTools
             if (_failures > 0) throw new Exception("Online presentation regressions failed: " + _failures);
             Debug.Log("KAMMELNA_ONLINE_PRESENTATION_TESTS_OK checks=" + Results.Count);
         }
+        // Exact public-room JSON from the actual service in an isolated test store.
+        // Covers waiting, bidding, pre-trick play, a completed trick and round end.
+        // Do not construct these wire fixtures with JsonUtility.ToJson.
+        private static readonly string[] WireRoomJson = {
+            // waiting
+            @"{""code"":""M8P4H4G4W6QF"",""name"":""طاولة اختبار المفسر"",""gameType"":""baloot"",""visibility"":""public"",""locked"":false,""hostId"":""fixture-player-0"",""status"":""waiting"",""seat"":0,""matchId"":null,""players"":[{""id"":""fixture-player-0"",""name"":""لاعب تجريبي 1"",""bot"":false,""seat"":0,""online"":true},{""id"":""fixture-player-1"",""name"":""لاعب تجريبي 2"",""bot"":false,""seat"":1,""online"":true},{""id"":""fixture-player-2"",""name"":""لاعب تجريبي 3"",""bot"":false,""seat"":2,""online"":true},{""id"":""fixture-player-3"",""name"":""لاعب تجريبي 4"",""bot"":false,""seat"":3,""online"":true}],""game"":null,""chat"":[],""turnDeadline"":0,""rankingEligible"":false,""unrankedReason"":null,""autoMoves"":[],""serverTime"":1796587200000}",
+            // initial-bidding
+            @"{""code"":""M8P4H4G4W6QF"",""name"":""طاولة اختبار المفسر"",""gameType"":""baloot"",""visibility"":""public"",""locked"":false,""hostId"":""fixture-player-0"",""status"":""playing"",""seat"":0,""matchId"":""XUVWUQD8RPIJ"",""players"":[{""id"":""fixture-player-0"",""name"":""لاعب تجريبي 1"",""bot"":false,""seat"":0,""online"":true},{""id"":""fixture-player-1"",""name"":""لاعب تجريبي 2"",""bot"":false,""seat"":1,""online"":true},{""id"":""fixture-player-2"",""name"":""لاعب تجريبي 3"",""bot"":false,""seat"":2,""online"":true},{""id"":""fixture-player-3"",""name"":""لاعب تجريبي 4"",""bot"":false,""seat"":3,""online"":true}],""game"":{""version"":1,""phase"":""bidding"",""score"":[0,0],""target"":152,""winner"":-1,""dealer"":3,""turn"":0,""handNumber"":1,""bidRound"":1,""upcard"":""d9"",""contract"":null,""hand"":[""dk"",""dq"",""s10"",""s8"",""s7""],""counts"":[5,5,5,5],""bids"":[],""trick"":[],""lastTrick"":null,""tricksDone"":0,""trickCounts"":[0,0],""declared"":[false,false,false,false],""meldWinner"":-1,""melds"":[[],[],[],[]],""balootAnnounced"":false,""balootSeat"":-1,""result"":null,""history"":[],""event"":{""seat"":-1,""text"":""توزيعة 1"",""type"":""deal"",""id"":1},""log"":[{""seat"":-1,""text"":""توزيعة 1"",""type"":""deal"",""id"":1}],""actions"":[{""id"":""1:pass"",""kind"":""pass"",""label"":""بس""},{""id"":""1:sun"",""kind"":""sun"",""label"":""صن""},{""id"":""1:hokm:d"",""kind"":""hokm"",""label"":""حكم ♦"",""suit"":""d""}]},""chat"":[],""turnDeadline"":1796587260000,""rankingEligible"":true,""unrankedReason"":null,""autoMoves"":[],""serverTime"":1796587200000}",
+            // contract-playing-before-trick
+            @"{""code"":""M8P4H4G4W6QF"",""name"":""طاولة اختبار المفسر"",""gameType"":""baloot"",""visibility"":""public"",""locked"":false,""hostId"":""fixture-player-0"",""status"":""playing"",""seat"":0,""matchId"":""XUVWUQD8RPIJ"",""players"":[{""id"":""fixture-player-0"",""name"":""لاعب تجريبي 1"",""bot"":false,""seat"":0,""online"":true},{""id"":""fixture-player-1"",""name"":""لاعب تجريبي 2"",""bot"":false,""seat"":1,""online"":true},{""id"":""fixture-player-2"",""name"":""لاعب تجريبي 3"",""bot"":false,""seat"":2,""online"":true},{""id"":""fixture-player-3"",""name"":""لاعب تجريبي 4"",""bot"":false,""seat"":3,""online"":true}],""game"":{""version"":2,""phase"":""playing"",""score"":[0,0],""target"":152,""winner"":-1,""dealer"":3,""turn"":0,""handNumber"":1,""bidRound"":1,""upcard"":""d9"",""contract"":{""mode"":""sun"",""suit"":"""",""buyer"":0,""receiver"":0,""ashkal"":false,""multiplier"":1,""closed"":false,""doubler"":-1},""hand"":[""dk"",""dq"",""d9"",""h10"",""s10"",""sq"",""s8"",""s7""],""counts"":[8,8,8,8],""bids"":[{""seat"":0,""text"":""صن""}],""trick"":[],""lastTrick"":null,""tricksDone"":0,""trickCounts"":[0,0],""declared"":[false,false,false,false],""meldWinner"":-1,""melds"":[[],[],[],[]],""balootAnnounced"":false,""balootSeat"":-1,""result"":null,""history"":[],""event"":{""seat"":0,""text"":""صن"",""type"":""contract"",""id"":2},""log"":[{""seat"":-1,""text"":""توزيعة 1"",""type"":""deal"",""id"":1},{""seat"":0,""text"":""صن"",""type"":""bid"",""id"":2},{""seat"":0,""text"":""صن"",""type"":""contract"",""id"":2}],""actions"":[{""id"":""2:card:dk"",""kind"":""card"",""label"":""dk"",""card"":""dk""},{""id"":""2:card:dq"",""kind"":""card"",""label"":""dq"",""card"":""dq""},{""id"":""2:card:d9"",""kind"":""card"",""label"":""d9"",""card"":""d9""},{""id"":""2:card:h10"",""kind"":""card"",""label"":""h10"",""card"":""h10""},{""id"":""2:card:s10"",""kind"":""card"",""label"":""s10"",""card"":""s10""},{""id"":""2:card:sq"",""kind"":""card"",""label"":""sq"",""card"":""sq""},{""id"":""2:card:s8"",""kind"":""card"",""label"":""s8"",""card"":""s8""},{""id"":""2:card:s7"",""kind"":""card"",""label"":""s7"",""card"":""s7""}]},""chat"":[],""turnDeadline"":1796587260000,""rankingEligible"":true,""unrankedReason"":null,""autoMoves"":[],""serverTime"":1796587200000}",
+            // completed-first-trick
+            @"{""code"":""M8P4H4G4W6QF"",""name"":""طاولة اختبار المفسر"",""gameType"":""baloot"",""visibility"":""public"",""locked"":false,""hostId"":""fixture-player-0"",""status"":""playing"",""seat"":0,""matchId"":""XUVWUQD8RPIJ"",""players"":[{""id"":""fixture-player-0"",""name"":""لاعب تجريبي 1"",""bot"":false,""seat"":0,""online"":true},{""id"":""fixture-player-1"",""name"":""لاعب تجريبي 2"",""bot"":false,""seat"":1,""online"":true},{""id"":""fixture-player-2"",""name"":""لاعب تجريبي 3"",""bot"":false,""seat"":2,""online"":true},{""id"":""fixture-player-3"",""name"":""لاعب تجريبي 4"",""bot"":false,""seat"":3,""online"":true}],""game"":{""version"":6,""phase"":""playing"",""score"":[0,0],""target"":152,""winner"":-1,""dealer"":3,""turn"":3,""handNumber"":1,""bidRound"":1,""upcard"":""d9"",""contract"":{""mode"":""sun"",""suit"":"""",""buyer"":0,""receiver"":0,""ashkal"":false,""multiplier"":1,""closed"":false,""doubler"":-1},""hand"":[""dq"",""d9"",""h10"",""s10"",""sq"",""s8"",""s7""],""counts"":[7,7,7,7],""bids"":[{""seat"":0,""text"":""صن""}],""trick"":[],""lastTrick"":{""cards"":[{""seat"":0,""card"":""dk"",""eika"":false},{""seat"":1,""card"":""c10"",""eika"":false},{""seat"":2,""card"":""d10"",""eika"":false},{""seat"":3,""card"":""da"",""eika"":false}],""winner"":3,""points"":35,""number"":1},""tricksDone"":1,""trickCounts"":[0,1],""declared"":[false,false,false,false],""meldWinner"":-1,""melds"":[[],[],[],[]],""balootAnnounced"":false,""balootSeat"":-1,""result"":null,""history"":[],""event"":{""seat"":3,""text"":"""",""type"":""card"",""id"":6},""log"":[{""seat"":-1,""text"":""توزيعة 1"",""type"":""deal"",""id"":1},{""seat"":0,""text"":""صن"",""type"":""bid"",""id"":2},{""seat"":0,""text"":""صن"",""type"":""contract"",""id"":2},{""seat"":0,""text"":"""",""type"":""card"",""id"":3},{""seat"":1,""text"":"""",""type"":""card"",""id"":4},{""seat"":2,""text"":"""",""type"":""card"",""id"":5},{""seat"":3,""text"":"""",""type"":""card"",""id"":6}],""actions"":[]},""chat"":[],""turnDeadline"":1796587260300,""rankingEligible"":true,""unrankedReason"":null,""autoMoves"":[],""serverTime"":1796587200400}",
+            // round-end
+            @"{""code"":""M8P4H4G4W6QF"",""name"":""طاولة اختبار المفسر"",""gameType"":""baloot"",""visibility"":""public"",""locked"":false,""hostId"":""fixture-player-0"",""status"":""playing"",""seat"":0,""matchId"":""XUVWUQD8RPIJ"",""players"":[{""id"":""fixture-player-0"",""name"":""لاعب تجريبي 1"",""bot"":false,""seat"":0,""online"":true},{""id"":""fixture-player-1"",""name"":""لاعب تجريبي 2"",""bot"":false,""seat"":1,""online"":true},{""id"":""fixture-player-2"",""name"":""لاعب تجريبي 3"",""bot"":false,""seat"":2,""online"":true},{""id"":""fixture-player-3"",""name"":""لاعب تجريبي 4"",""bot"":false,""seat"":3,""online"":true}],""game"":{""version"":34,""phase"":""roundEnd"",""score"":[0,26],""target"":152,""winner"":-1,""dealer"":3,""turn"":0,""handNumber"":1,""bidRound"":1,""upcard"":""d9"",""contract"":{""mode"":""sun"",""suit"":"""",""buyer"":0,""receiver"":0,""ashkal"":false,""multiplier"":1,""closed"":false,""doubler"":-1},""hand"":[],""counts"":[0,0,0,0],""bids"":[{""seat"":0,""text"":""صن""}],""trick"":[],""lastTrick"":{""cards"":[{""seat"":1,""card"":""sk"",""eika"":false},{""seat"":2,""card"":""sa"",""eika"":false},{""seat"":3,""card"":""s9"",""eika"":false},{""seat"":0,""card"":""s7"",""eika"":false}],""winner"":2,""points"":25,""number"":8},""tricksDone"":8,""trickCounts"":[2,6],""declared"":[false,false,false,false],""meldWinner"":-1,""melds"":[[],[],[],[]],""balootAnnounced"":false,""balootSeat"":-1,""result"":{""points"":[0,26],""raw"":[52,78],""meld"":[0,0],""bel"":[0,0],""reason"":""خسارة المشتري"",""wins"":1,""success"":false,""contract"":{""mode"":""sun"",""suit"":"""",""buyer"":0,""receiver"":0,""ashkal"":false,""multiplier"":1,""closed"":false,""doubler"":-1},""number"":1},""history"":[{""points"":[0,26],""raw"":[52,78],""meld"":[0,0],""bel"":[0,0],""reason"":""خسارة المشتري"",""wins"":1,""success"":false,""contract"":{""mode"":""sun"",""suit"":"""",""buyer"":0,""receiver"":0,""ashkal"":false,""multiplier"":1,""closed"":false,""doubler"":-1},""number"":1,""score"":[0,26]}],""event"":{""seat"":-1,""text"":""خسارة المشتري"",""type"":""score"",""id"":34},""log"":[{""seat"":-1,""text"":""توزيعة 1"",""type"":""deal"",""id"":1},{""seat"":0,""text"":""صن"",""type"":""bid"",""id"":2},{""seat"":0,""text"":""صن"",""type"":""contract"",""id"":2},{""seat"":0,""text"":"""",""type"":""card"",""id"":3},{""seat"":1,""text"":"""",""type"":""card"",""id"":4},{""seat"":2,""text"":"""",""type"":""card"",""id"":5},{""seat"":3,""text"":"""",""type"":""card"",""id"":6},{""seat"":3,""text"":"""",""type"":""card"",""id"":7},{""seat"":0,""text"":"""",""type"":""card"",""id"":8},{""seat"":1,""text"":"""",""type"":""card"",""id"":9},{""seat"":2,""text"":"""",""type"":""card"",""id"":10},{""seat"":3,""text"":"""",""type"":""card"",""id"":11},{""seat"":0,""text"":"""",""type"":""card"",""id"":12},{""seat"":1,""text"":"""",""type"":""card"",""id"":13},{""seat"":2,""text"":"""",""type"":""card"",""id"":14},{""seat"":1,""text"":"""",""type"":""card"",""id"":15},{""seat"":2,""text"":"""",""type"":""card"",""id"":16},{""seat"":3,""text"":"""",""type"":""card"",""id"":17},{""seat"":0,""text"":"""",""type"":""card"",""id"":18},{""seat"":1,""text"":"""",""type"":""card"",""id"":19},{""seat"":2,""text"":"""",""type"":""card"",""id"":20},{""seat"":3,""text"":"""",""type"":""card"",""id"":21},{""seat"":0,""text"":"""",""type"":""card"",""id"":22},{""seat"":2,""text"":"""",""type"":""card"",""id"":23},{""seat"":3,""text"":"""",""type"":""card"",""id"":24},{""seat"":0,""text"":"""",""type"":""card"",""id"":25},{""seat"":1,""text"":"""",""type"":""card"",""id"":26},{""seat"":1,""text"":"""",""type"":""card"",""id"":27},{""seat"":2,""text"":"""",""type"":""card"",""id"":28},{""seat"":3,""text"":"""",""type"":""card"",""id"":29},{""seat"":0,""text"":"""",""type"":""card"",""id"":30},{""seat"":1,""text"":"""",""type"":""card"",""id"":31},{""seat"":2,""text"":"""",""type"":""card"",""id"":32},{""seat"":3,""text"":"""",""type"":""card"",""id"":33},{""seat"":0,""text"":"""",""type"":""card"",""id"":34},{""seat"":-1,""text"":""خسارة المشتري"",""type"":""score"",""id"":34}],""actions"":[{""id"":""34:next"",""kind"":""next"",""label"":""التوزيعة التالية""}]},""chat"":[],""turnDeadline"":1796587263100,""rankingEligible"":true,""unrankedReason"":null,""autoMoves"":[],""serverTime"":1796587203200}",
+        };
+
         private static OnlineRoomView Fixture(int version)
         {
             return new OnlineRoomView {
@@ -247,8 +317,18 @@ namespace Kammelna.EditorTools
             };
         }
         private static bool Valid(OnlineRoomView view) => (bool)Call(null, "ValidOnlineRoom", view);
-        private static object Call(object target, string method, params object[] args) =>
-            typeof(KammelnaGame).GetMethod(method, Methods).Invoke(target, args);
+        private static OnlineRoomView Decode(string json) => (OnlineRoomView)Call(null, "DecodeOnlineRoom", json);
+        private static void RequireDecodeRejected(string json, string message)
+        {
+            try { Decode(json); }
+            catch (ArgumentException) { return; }
+            throw new Exception(message);
+        }
+        private static object Call(object target, string method, params object[] args)
+        {
+            try { return typeof(KammelnaGame).GetMethod(method, Methods).Invoke(target, args); }
+            catch (TargetInvocationException error) { throw error.InnerException ?? error; }
+        }
         private static object Get(object target, string field) => typeof(KammelnaGame).GetField(field, Fields).GetValue(target);
         private static void Set(object target, string field, object value) => typeof(KammelnaGame).GetField(field, Fields).SetValue(target, value);
         private static void Restore(string key, bool existed, string value)

@@ -99,10 +99,7 @@ namespace Kammelna
             OnlineRoomView room;
             try
             {
-                if (string.IsNullOrEmpty(json) || json.Length > 131072)
-                    throw new ArgumentException("Room view is empty or too large.");
-                room = JsonUtility.FromJson<OnlineRoomView>(json);
-                if (!ValidOnlineRoom(room)) throw new ArgumentException("Unsupported room view.");
+                room = DecodeOnlineRoom(json);
             }
             catch (Exception ex)
             {
@@ -213,6 +210,64 @@ namespace Kammelna
             string id = PlayerPrefs.GetString(WallpaperKey, "classic");
             if (Array.IndexOf(WallpaperIds, id) < 0) id = "classic";
             return Art("Art/Wallpapers/" + id) ?? Art("Art/game-bg");
+        }
+
+        private static OnlineRoomView DecodeOnlineRoom(string json)
+        {
+            if (string.IsNullOrEmpty(json) || json.Length > 131072)
+                throw new ArgumentException("Room view is empty or too large.");
+            OnlineRoomView room = JsonUtility.FromJson<OnlineRoomView>(json);
+            NormalizeAbsentOnlineObjects(room);
+            if (!ValidOnlineRoom(room))
+                throw new ArgumentException("Unsupported room view: " + OnlineViewShape(room));
+            return room;
+        }
+
+        // JsonUtility uses Unity's inline serializer: null custom-class fields
+        // can become objects containing only type defaults. Restore only exact
+        // absent-value shapes; partially populated/malformed objects still fail
+        // validation. SerializeReference is intentionally not used because the
+        // server sends ordinary JSON, not Unity's managed-reference schema.
+        private static void NormalizeAbsentOnlineObjects(OnlineRoomView room)
+        {
+            OnlineGameView g = room == null ? null : room.game;
+            if (g == null) return;
+            OnlineLastTrick t = g.lastTrick;
+            if (t != null && g.tricksDone == 0 && t.number == 0 && t.winner == 0 && t.points == 0 && EmptyOnlineArray(t.cards))
+                g.lastTrick = null;
+            OnlineContract c = g.contract;
+            if (c != null && string.IsNullOrEmpty(c.mode) && string.IsNullOrEmpty(c.suit) &&
+                c.buyer == 0 && c.receiver == 0 && c.multiplier == 0 && c.doubler == 0 && !c.ashkal && !c.closed)
+                g.contract = null;
+            OnlineRoundResult r = g.result;
+            if (r != null && r.number == 0 && r.wins == 0 && !r.success && string.IsNullOrEmpty(r.reason) &&
+                EmptyOnlineArray(r.points) && EmptyOnlineArray(r.raw) && EmptyOnlineArray(r.meld) && EmptyOnlineArray(r.bel))
+                g.result = null;
+            OnlineEventView e = g.@event;
+            if (e != null && e.id == 0 && e.seat == 0 && string.IsNullOrEmpty(e.text) && string.IsNullOrEmpty(e.type))
+                g.@event = null;
+            if (room.status == "waiting" && g.version == 0 && g.target == 0 && g.winner == 0 && g.dealer == 0 &&
+                g.turn == 0 && g.handNumber == 0 && g.bidRound == 0 && g.tricksDone == 0 &&
+                string.IsNullOrEmpty(g.phase) && string.IsNullOrEmpty(g.upcard) && EmptyOnlineArray(g.hand) &&
+                EmptyOnlineArray(g.counts) && EmptyOnlineArray(g.trickCounts) && EmptyOnlineArray(g.score) &&
+                EmptyOnlineArray(g.bids) && EmptyOnlineArray(g.trick) && EmptyOnlineArray(g.actions) &&
+                g.lastTrick == null && g.contract == null && g.result == null && g.@event == null)
+                room.game = null;
+        }
+
+        private static bool EmptyOnlineArray(Array value) => value == null || value.Length == 0;
+
+        private static string OnlineViewShape(OnlineRoomView room)
+        {
+            if (room == null) return "room=null";
+            OnlineGameView g = room.game;
+            if (g == null) return "game=null; players=" + (room.players == null ? -1 : room.players.Length);
+            return "phase=" + g.phase + "; version=" + g.version + "; seat=" + room.seat +
+                "; hand=" + (g.hand == null ? -1 : g.hand.Length) +
+                "; counts=" + (g.counts == null ? -1 : g.counts.Length) +
+                "; actions=" + (g.actions == null ? -1 : g.actions.Length) +
+                "; lastTrick=" + (g.lastTrick == null ? "null" : g.lastTrick.number + "/" +
+                (g.lastTrick.cards == null ? -1 : g.lastTrick.cards.Length));
         }
 
         private static bool ValidOnlineRoom(OnlineRoomView room)
