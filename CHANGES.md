@@ -2,6 +2,18 @@
 
 This is a development checkpoint prepared on 2026-12-06.
 
+## Published and tested on GitHub Pages
+
+- Uploaded the Unity project, recovery reports, and existing compiled player to
+  `KJah8273/kammelna-web`; all 224 initial files matched the prepared Git tree.
+- Added automatic Pages publication with checksum-verified WASM restoration and
+  the existing 25-check validation gate. The first deployment succeeded.
+- Tested the live game in desktop Brave: startup, bidding and human card input,
+  bot progression, a completed Hokom round, score display, and the next deal.
+- Verified that a saved match survives a page reload and can be resumed.
+- Recorded the exact scope and remaining limitations in
+  `BuildReports/live-smoke-test.md`.
+
 ## Present in the included browser page
 
 - Missing or timed-out loader errors, startup failures and lost graphics contexts
@@ -46,5 +58,7 @@ The four compiled Unity artifacts are byte-for-byte unchanged from the upload.
 
 The 25 passing web checks are static/package and simulated-launcher checks.
 The local HTTP test checks responses and MIME types. Neither is a rendering or
-gameplay test. No Unity/C# tests were executed or new Unity player produced here.
-Rebuild and test actual play before treating the source changes as integrated.
+gameplay test. A separate live desktop Brave smoke test now covers actual play
+of the supplied player. No Unity/C# tests were executed or new Unity player
+produced here. Rebuild and test actual play before treating the source changes
+as integrated.

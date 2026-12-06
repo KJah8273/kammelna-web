@@ -15,9 +15,15 @@ compiled player. Only their hosting HTML has been updated. The C# fixes and new
 suit icons require a full Unity rebuild before they appear in the browser.**
 
 No new Unity player was compiled in this environment. Unity and a standalone
-C# compiler were unavailable. **Live browser gameplay verification is pending.**
+C# compiler were unavailable. **The supplied player is now deployed and has
+passed a live desktop Brave smoke test**, including a completed Hokom round,
+round scoring, the next deal, and save/resume across a page reload.
 A physical iPad play test has not been completed. The current scope is a local
 Baloot reconstruction; the complete original Android client has not been restored.
+
+The successful [Pages deployment](https://github.com/KJah8273/kammelna-web/actions/runs/47683342529)
+published commit `65812faa09eac8aed772e998e87bc1ffbe2cbcfa`.
+See [the live test record](BuildReports/live-smoke-test.md) for observations and limits.
 
 ## Automatic GitHub Pages deployment
 
@@ -120,12 +126,16 @@ an online match server; offline reopening of the page is not guaranteed.
 | Local HTTP server | Correct MIME types and expected missing-file responses | HTTP serving, not browser gameplay |
 | Python helpers | Syntax checked; native verifier and icon recovery executed | Relevant local tools |
 | New Unity gameplay/UI tests | Added and source-reviewed, not executed here | Unity rebuild required |
-| Hosted browser gameplay | Pending live smoke test | Separate from static checks and source compilation |
+| GitHub Pages deployment | Successful; supplied artifacts validated in CI | Publishes the existing player, not a Unity source rebuild |
+| Hosted browser gameplay | Passed desktop Brave smoke test: startup, bidding, play, Hokom round result, next deal | One round; not a full match or complete rule-parity test |
+| Hosted save/resume | Saved match remained available after page reload and resumed | Observed in desktop Brave |
 | Physical iPad gameplay | Not tested | Target-device validation remains required |
 
 `BuildReports/web-check.json` explicitly records that the supplied WASM was
 validated and compiled by Node/V8 without instantiation. This is **not** a
 Unity source compilation or a gameplay test.
+The separate `BuildReports/live-smoke-test.md` records actual browser interaction
+with the published player on 2026-12-06.
 
 ## Original recovery evidence
 
@@ -166,8 +176,8 @@ After a full Unity build, use its generated HTML and manifest together.
 
 ## Remaining work
 
-Complete the live browser smoke test, then rebuild the updated Unity source and
-play a complete match in a desktop browser and on the target iPad. Then restore and validate
+Rebuild the updated Unity source and play a complete match in a desktop browser
+and on the target iPad. Then restore and validate
 the original advanced auction, open/closed Hokom/Ekkah rules, declaration
 resolution and original bot orchestration.
 
