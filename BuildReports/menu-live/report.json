@@ -1,0 +1,815 @@
+{
+  "startedAtUtc": "2026-12-06T18:48:11.970Z",
+  "scope": "Real Chromium initialization, lobby interactions, Unity button bridge, and saved-game resume. No complete round, full-match correctness, or physical iPad verification.",
+  "passed": true,
+  "buildRoot": "/home/runner/work/kammelna-web/kammelna-web/Builds/WebGL",
+  "viewport": {
+    "width": 709,
+    "height": 1536
+  },
+  "chromiumSandbox": true,
+  "browserDownloaded": false,
+  "softwareRendererFallbackUsed": false,
+  "launchAttempts": [
+    {
+      "explicitSwiftShader": false,
+      "args": [
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--enable-webgl"
+      ],
+      "graphics": {
+        "webgl2": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "name": "Installed Chrome creates WebGL2 with sandbox enabled",
+      "passed": true,
+      "durationMs": 14590
+    },
+    {
+      "name": "Real Unity player initializes and original-art lobby becomes playable",
+      "passed": true,
+      "durationMs": 2081,
+      "detail": {
+        "phase": "ready",
+        "error": "",
+        "unity": true
+      }
+    },
+    {
+      "name": "Play dispatches real Play Button.Press and opens the Unity table",
+      "passed": true,
+      "durationMs": 3089,
+      "detail": {
+        "width": 709,
+        "height": 1536
+      }
+    },
+    {
+      "name": "Home saves the game and restores the new lobby",
+      "passed": true,
+      "durationMs": 973
+    },
+    {
+      "name": "Resume dispatches real Resume Button.Press in the same session",
+      "passed": true,
+      "durationMs": 2935
+    },
+    {
+      "name": "Local profile edit survives a full page reload with saved game",
+      "passed": true,
+      "durationMs": 3460
+    },
+    {
+      "name": "Resume after reload restores an actual Unity save",
+      "passed": true,
+      "durationMs": 3642
+    },
+    {
+      "name": "Rules dialog opens and closes; final lobby resets guest label",
+      "passed": true,
+      "durationMs": 1026
+    },
+    {
+      "name": "Missing WebGL2 keeps menu usable and Play explains its persistent failure",
+      "passed": true,
+      "durationMs": 1050,
+      "detail": {
+        "reason": "لم يتوفر WebGL 2. حدّث المتصفح وتأكد من تشغيل تسريع الرسومات.",
+        "retryReloadedPage": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-lobby-portrait.png",
+      "bytes": 622079,
+      "sha256": "ed82911adcc0605e9f9cf6f5dbc15f0b64fc6a1318a9174de38bd3ff92a1f9df",
+      "canvasOnly": false
+    },
+    {
+      "file": "02-game-start.png",
+      "bytes": 314062,
+      "sha256": "85d6188198c02e1bebfe1d81f391b2a33101393d3e25d01acd3a58396378766f",
+      "canvasOnly": false
+    },
+    {
+      "file": "03-game-canvas.png",
+      "bytes": 335314,
+      "sha256": "b85767782b81d38ff4fa6c25a0407ae07e8324763c3f00848a27ca4d8cc59d39",
+      "canvasOnly": true
+    },
+    {
+      "file": "04-resumed-game.png",
+      "bytes": 335290,
+      "sha256": "44e5067b14d61dbe5a1517b102a57ec7630213204833f070f7b2ec0324681d49",
+      "canvasOnly": false
+    },
+    {
+      "file": "05-game-after-reload.png",
+      "bytes": 272499,
+      "sha256": "b6c116e52ebe4b3f08bcc42671c29b338ab01acf77cb5b699f8bc4d022c0d393",
+      "canvasOnly": false
+    },
+    {
+      "file": "06-rules-dialog.png",
+      "bytes": 308033,
+      "sha256": "2caea861de00394d8331ab838c7347cae7ccd77aff85df42173da7e8b0b2a46c",
+      "canvasOnly": false
+    },
+    {
+      "file": "07-lobby-final.png",
+      "bytes": 622763,
+      "sha256": "3a15129cdc08640f325fb35698c9cdf9c5db196c7b280e96a8b3d7583ddafee9",
+      "canvasOnly": false
+    },
+    {
+      "file": "08-graphics-unavailable-dialog.png",
+      "bytes": 309996,
+      "sha256": "36df222f7e56fc07ebf144039b2594fcdc7b81404a69f8f17b340d02d493962b",
+      "canvasOnly": false
+    }
+  ],
+  "commands": [
+    {
+      "label": "new game",
+      "commands": [
+        {
+          "target": "Play Button",
+          "method": "Press",
+          "at": "2026-12-06T18:48:29.073Z"
+        }
+      ]
+    },
+    {
+      "label": "home",
+      "commands": [
+        {
+          "target": "Play Button",
+          "method": "Press",
+          "at": "2026-12-06T18:48:29.073Z"
+        },
+        {
+          "target": "Kammelna Application",
+          "method": "ReturnToMenu",
+          "at": "2026-12-06T18:48:32.333Z"
+        }
+      ]
+    },
+    {
+      "label": "same-session resume",
+      "commands": [
+        {
+          "target": "Play Button",
+          "method": "Press",
+          "at": "2026-12-06T18:48:29.073Z"
+        },
+        {
+          "target": "Kammelna Application",
+          "method": "ReturnToMenu",
+          "at": "2026-12-06T18:48:32.333Z"
+        },
+        {
+          "target": "Resume Button",
+          "method": "Press",
+          "at": "2026-12-06T18:48:33.139Z"
+        }
+      ]
+    },
+    {
+      "label": "after-reload resume",
+      "commands": [
+        {
+          "target": "Resume Button",
+          "method": "Press",
+          "at": "2026-12-06T18:48:39.520Z"
+        }
+      ]
+    }
+  ],
+  "console": [
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[UnityMemory] Configuration Parameters - Can be set up in boot.config\n",
+      "at": "2026-12-06T18:48:28.233Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-allocator-temp-initial-block-size-main=262144\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-allocator-temp-initial-block-size-worker=262144\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-audio-worker=65536\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-background-worker=32768\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-granularity=16\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-bucket-count=8\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-block-size=4194304\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-block-count=1\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-main-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-thread-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-gfx-main-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-gfx-thread-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-cache-allocator-block-size=4194304\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-typetree-allocator-block-size=2097152\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-granularity=16\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-bucket-count=8\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-block-size=4194304\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-block-count=1\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-editor-allocator-block-size=1048576\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-main=4194304\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-block-size=2097152\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-block-size-background=1048576\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"\n",
+      "at": "2026-12-06T18:48:28.235Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Initialized fallback backend.\n",
+      "at": "2026-12-06T18:48:28.382Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Id: 0xdecafbad\n",
+      "at": "2026-12-06T18:48:28.382Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Loading player data from data.unity3d\n",
+      "at": "2026-12-06T18:48:28.383Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Initialize engine version: 6000.3.8f1 (1c7db571dde0)\n",
+      "at": "2026-12-06T18:48:28.388Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Creating WebGL 2.0 context.",
+      "at": "2026-12-06T18:48:28.389Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Renderer: WebKit WebGL\n",
+      "at": "2026-12-06T18:48:28.407Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Vendor:   WebKit\n",
+      "at": "2026-12-06T18:48:28.407Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))\n",
+      "at": "2026-12-06T18:48:28.408Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "GLES:     3\n",
+      "at": "2026-12-06T18:48:28.408Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": " EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear OVR_multiview2 WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_com\n",
+      "at": "2026-12-06T18:48:28.408Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "pression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_OVR_multiview2 GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_shader_pixel_local_storage GL_WEBGL_stencil_texturing\n",
+      "at": "2026-12-06T18:48:28.408Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1\n",
+      "at": "2026-12-06T18:48:28.416Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Selected backend.\n",
+      "at": "2026-12-06T18:48:28.461Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Name: PhysX\n",
+      "at": "2026-12-06T18:48:28.462Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Id: 0xf2b8ea05\n",
+      "at": "2026-12-06T18:48:28.462Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] SDK Version: 4.1.2\n",
+      "at": "2026-12-06T18:48:28.462Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Integration Version: 1.0.0\n",
+      "at": "2026-12-06T18:48:28.462Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Threading Mode: Single-Threaded\n",
+      "at": "2026-12-06T18:48:28.462Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Input Manager initialize...\n",
+      "at": "2026-12-06T18:48:28.475Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "UnloadTime: 0.599999 ms\n",
+      "at": "2026-12-06T18:48:28.543Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Audio context resumed after 0.160 seconds.",
+      "at": "2026-12-06T18:48:28.599Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[UnityCache] 'http://127.0.0.1:41549/Build/WebGL.data' successfully downloaded and stored in the browser cache",
+      "at": "2026-12-06T18:48:28.764Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet.",
+      "at": "2026-12-06T18:48:29.117Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet.",
+      "at": "2026-12-06T18:48:29.120Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet.",
+      "at": "2026-12-06T18:48:29.120Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "warning",
+      "text": "Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior.",
+      "at": "2026-12-06T18:48:29.145Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[UnityCache] 'http://127.0.0.1:41549/Build/WebGL.data' successfully downloaded and stored in the browser cache",
+      "at": "2026-12-06T18:48:38.961Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[UnityMemory] Configuration Parameters - Can be set up in boot.config\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-allocator-temp-initial-block-size-main=262144\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-allocator-temp-initial-block-size-worker=262144\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-audio-worker=65536\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-background-worker=32768\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-granularity=16\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-bucket-count=8\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-block-size=4194304\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-block-count=1\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-main-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:39.016Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-thread-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:39.018Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-gfx-main-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:39.018Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-gfx-thread-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:39.018Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-cache-allocator-block-size=4194304\"\n",
+      "at": "2026-12-06T18:48:39.018Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-typetree-allocator-block-size=2097152\"\n",
+      "at": "2026-12-06T18:48:39.019Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-granularity=16\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-bucket-count=8\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-block-size=4194304\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-block-count=1\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-allocator-block-size=16777216\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-editor-allocator-block-size=1048576\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-main=4194304\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-block-size=2097152\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-block-size-background=1048576\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"\n",
+      "at": "2026-12-06T18:48:39.020Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Initialized fallback backend.\n",
+      "at": "2026-12-06T18:48:39.042Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Id: 0xdecafbad\n",
+      "at": "2026-12-06T18:48:39.042Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Loading player data from data.unity3d\n",
+      "at": "2026-12-06T18:48:39.042Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Initialize engine version: 6000.3.8f1 (1c7db571dde0)\n",
+      "at": "2026-12-06T18:48:39.043Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Creating WebGL 2.0 context.",
+      "at": "2026-12-06T18:48:39.044Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Renderer: WebKit WebGL\n",
+      "at": "2026-12-06T18:48:39.093Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Vendor:   WebKit\n",
+      "at": "2026-12-06T18:48:39.094Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))\n",
+      "at": "2026-12-06T18:48:39.094Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "GLES:     3\n",
+      "at": "2026-12-06T18:48:39.094Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": " EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear OVR_multiview2 WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_com\n",
+      "at": "2026-12-06T18:48:39.094Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "pression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_OVR_multiview2 GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_shader_pixel_local_storage GL_WEBGL_stencil_texturing\n",
+      "at": "2026-12-06T18:48:39.094Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1\n",
+      "at": "2026-12-06T18:48:39.096Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Selected backend.\n",
+      "at": "2026-12-06T18:48:39.118Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Name: PhysX\n",
+      "at": "2026-12-06T18:48:39.119Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Id: 0xf2b8ea05\n",
+      "at": "2026-12-06T18:48:39.119Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] SDK Version: 4.1.2\n",
+      "at": "2026-12-06T18:48:39.119Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Integration Version: 1.0.0\n",
+      "at": "2026-12-06T18:48:39.119Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "[Physics::Module] Threading Mode: Single-Threaded\n",
+      "at": "2026-12-06T18:48:39.119Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Input Manager initialize...\n",
+      "at": "2026-12-06T18:48:39.127Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "UnloadTime: 0.000000 ms\n",
+      "at": "2026-12-06T18:48:39.180Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Audio context resumed after 0.099 seconds.",
+      "at": "2026-12-06T18:48:39.199Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet.",
+      "at": "2026-12-06T18:48:39.523Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet.",
+      "at": "2026-12-06T18:48:39.524Z"
+    },
+    {
+      "scenario": "runtime",
+      "type": "warning",
+      "text": "Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior.",
+      "at": "2026-12-06T18:48:42.486Z"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "baseUrl": "http://127.0.0.1:41549/",
+  "browserVersion": "158.0.8127.88",
+  "chromePath": "/usr/bin/google-chrome",
+  "graphics": {
+    "webgl2": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "finishedAtUtc": "2026-12-06T18:48:45.320Z"
+}

@@ -46,7 +46,11 @@ let mainContext;
 let failureContext;
 
 const digest = value => crypto.createHash("sha256").update(value).digest("hex");
-const fatalUnity = /SendMessage: object .+ (?:not found!|does not have receiver for function)|Failed to execute SendMessage|\b(?:NullReferenceException|MissingMethodException|TypeInitializationException|StackOverflowException)\b|abort\("|RuntimeError:|memory access out of bounds/i;
+const fatalUnity = /SendMessage: object .+ (?:not found!|does not have receiver for function)|Failed to execute SendMessage|abort\("|RuntimeError:|memory access out of bounds/i;
+// Managed failures include arbitrary framework/game exception types. Require an
+// actual type token followed by ':' or a line end, rather than benign messages
+// about exception support, exception handling, or caught-exception counters.
+const managedException = /\b(?:[A-Za-z_][A-Za-z0-9_]*\.)*(?:[A-Za-z_][A-Za-z0-9_]*)?Exception(?=\s*:|\s*(?:$|\n))/;
 
 async function step(name, operation) {
   const started = Date.now();
@@ -140,7 +144,8 @@ function observe(target, scenario) {
 }
 
 function assertNoRuntimeErrors() {
-  const failures = report.console.filter(item => item.scenario === "runtime" && fatalUnity.test(item.text));
+  const failures = report.console.filter(item => item.scenario === "runtime" &&
+    (fatalUnity.test(item.text) || managedException.test(item.text)));
   assert.deepEqual(failures, [], "Unity reported a missing SendMessage receiver or a runtime exception.");
   assert.deepEqual(report.pageErrors.filter(item => item.scenario === "runtime"), [], "Browser JavaScript threw an exception.");
   assert.deepEqual(report.httpErrors.filter(item => item.scenario === "runtime"), [], "A runtime asset returned an HTTP error.");
@@ -329,6 +334,9 @@ async function main() {
       return { reason, retryReloadedPage: true };
     });
 
+    // The original runtime page stays open while the failure-path scenario runs.
+    // Catch errors emitted later than the earlier interaction-specific checks.
+    assertNoRuntimeErrors();
     report.passed = true;
   } catch (error) {
     report.error = error.stack || error.message;

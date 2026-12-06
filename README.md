@@ -7,12 +7,15 @@
 ## Current status
 
 This repository continues the supplied Unity project using the original 3.10.1
-XAPK and recovery files. It contains updated Unity source, recovered suit icons,
-an improved browser page, reproducible recovery tools and verification reports.
+XAPK and recovery files. It now includes an interactive browser main menu based
+on the supplied screenshot, using original artwork recovered from the phone
+menu scene and sprite atlases. The package contains **48 recovered PNGs and three
+original font files**, with their source references and hashes.
 
 **The included `.wasm`, `.data`, loader and framework are the previously supplied
-compiled player. Only their hosting HTML has been updated. The C# fixes and new
-suit icons require a full Unity rebuild before they appear in the browser.**
+compiled player. The new main menu is HTML/CSS/JavaScript above the Unity canvas;
+it connects to the existing player's real buttons. The pending C# fixes, in-game
+layout changes and new suit icons still require a full Unity rebuild.**
 
 No new Unity player was compiled in this environment. Unity and a standalone
 C# compiler were unavailable. **The supplied player is now deployed and has
@@ -21,9 +24,37 @@ round scoring, the next deal, and save/resume across a page reload.
 A physical iPad play test has not been completed. The current scope is a local
 Baloot reconstruction; the complete original Android client has not been restored.
 
-The successful [Pages deployment](https://github.com/KJah8273/kammelna-web/actions/runs/47683342529)
-published commit `65812faa09eac8aed772e998e87bc1ffbe2cbcfa`.
-See [the live test record](BuildReports/live-smoke-test.md) for observations and limits.
+The new menu also passed a separate **nine-step real Chromium integration test**:
+initialization, Play, Home, Resume, resume after reload, local profile persistence,
+rules and the unavailable-WebGL fallback. The successful
+[menu verification and Pages run](https://github.com/KJah8273/kammelna-web/actions/runs/47687441846)
+tested commit `18205ec`, using Chrome 158.0.8127.88 with its sandbox enabled.
+See [the menu test record](BuildReports/menu-smoke-test.md) and the earlier
+[desktop gameplay test](BuildReports/live-smoke-test.md) for their distinct scopes.
+
+## Recovered main menu
+
+The header, logo, selector, profile artwork, cards, rug, circular green Play
+button, side buttons and bottom navigation use recovered game sprites. Arabic
+text uses the original HacenLiner and Sukar fonts. The portrait menu scales from
+the supplied 709 × 1536 reference, with safe-area handling and touch controls.
+
+Play opens the actual local Unity game. Returning home saves it; Resume uses the
+player's existing saved-game callback. More contains sound, rules, information,
+local name editing and access to an older save through the native Unity menu.
+The guest name belongs only to this browser interface and does not create or
+modify a Kammelna account.
+
+Online rooms, friends, rankings, purchases and tournaments are unavailable; their
+controls explain that limitation. There are no fabricated notification counts or
+tournament dates. If WebGL2 cannot start, the menu remains viewable and Play
+shows the actual failure reason instead of pretending the game is still loading.
+
+The specific wooden tournament advertisement and silver lettering in the photo
+were not found in the supplied recovery. That area uses an original brown panel
+and readable text. The in-game table retains the supplied Unity build's existing
+layout. See [menu provenance](RecoveryReports/menu-provenance.md) for the exact
+asset sources, implementation boundary and remaining visual gaps.
 
 ## Automatic GitHub Pages deployment
 
@@ -38,7 +69,9 @@ uncompressed file; no special compression headers or player changes are required
 The local Python launcher performs the same restoration automatically.
 
 The deployment currently uses the **supplied existing compiled player plus the
-updated hosting shell**. GitHub Actions does not compile Unity C# in this workflow.
+updated shell and recovered-art browser menu**. GitHub Actions validates the
+artifacts and bridge, then runs the real Chrome menu integration test before
+publishing. It does not compile Unity C# in this workflow.
 The gameplay, Arabic UI, and recovered-icon source updates require a licensed
 Unity rebuild. After a new build, `python tools/prepare-webgl.py --pack` refreshes
 the stored WebAssembly file and its checksum. Committing the generated WebGL files
@@ -113,6 +146,9 @@ an online match server; offline reopening of the page is not guaranteed.
 - Improve loader errors, retry controls, slow-loading feedback, safe-area layout
   and rendering resolution on high-DPI tablets.
 - Add a build gate, reproducible checks and explicit provenance documentation.
+- Add the recovered-art browser menu and its existing-player bridge, including
+  local profile editing, save/resume navigation and graphics-failure recovery.
+  These browser changes are available without recompiling Unity.
 
 ## What was actually verified
 
@@ -122,20 +158,23 @@ an online match server; offline reopening of the page is not guaranteed.
 | Six original native tables | All match the port's rank/points/declaration/team data | Data verification, not full algorithm parity |
 | Recovered suit icons | Four original scene-to-sprite-to-atlas mappings verified | Source assets; require Unity rebuild |
 | Audio provenance | Seven exact OGG matches, eight WAVs with exact audio payloads | WAV header length fields were repaired earlier |
-| Browser artifact and launcher checks | 25 passed, zero failed | Static integrity and simulated launcher control flow |
+| Browser artifact and launcher checks | 26 passed, zero failed | Static integrity and simulated launcher control flow |
+| Main-menu artwork | 48 PNGs and three fonts mapped in the asset manifest | Original atlas crops/fonts; new HTML layout and event handlers |
 | Local HTTP server | Correct MIME types and expected missing-file responses | HTTP serving, not browser gameplay |
 | Python helpers | Syntax checked; native verifier and icon recovery executed | Relevant local tools |
 | New Unity gameplay/UI tests | Added and source-reviewed, not executed here | Unity rebuild required |
 | GitHub Pages deployment | Successful; supplied artifacts validated in CI | Publishes the existing player, not a Unity source rebuild |
 | Hosted browser gameplay | Passed desktop Brave smoke test: startup, bidding, play, Hokom round result, next deal | One round; not a full match or complete rule-parity test |
 | Hosted save/resume | Saved match remained available after page reload and resumed | Observed in desktop Brave |
+| New-menu integration | Nine steps passed in real Chrome 158, with zero captured console errors or page exceptions | Play/Home/Resume, reload persistence, rules, and a simulated missing-WebGL2 case; sandbox enabled |
 | Physical iPad gameplay | Not tested | Target-device validation remains required |
 
 `BuildReports/web-check.json` explicitly records that the supplied WASM was
 validated and compiled by Node/V8 without instantiation. This is **not** a
 Unity source compilation or a gameplay test.
 The separate `BuildReports/live-smoke-test.md` records actual browser interaction
-with the published player on 2026-12-06.
+with the earlier published player on 2026-12-06. `BuildReports/menu-smoke-test.md`
+records the later main-menu integration test; it does not claim a complete match.
 
 ## Original recovery evidence
 
@@ -157,6 +196,7 @@ Read:
 - `RecoveryReports/gameplay-provenance.md` — method-level evidence and reconstructed behavior.
 - `RecoveryReports/native-verification.json` — exact original identities and native tables.
 - `RecoveryReports/ui-provenance.md` and `ui-assets.json` — original graphics and remaining layout gaps.
+- `RecoveryReports/menu-provenance.md` — new browser menu, original assets and remaining banner gap.
 - `RecoveryReports/audio-provenance.json` — sound payload comparisons.
 
 ## Reproduce the available checks
@@ -170,9 +210,16 @@ python tools/verify-original.py PATH_TO_ORIGINAL.xapk --recovery PATH_TO_RECOVER
 python tools/recover-ui-assets.py PATH_TO_RECOVERY.zip
 ```
 
-`tools/update-web-shell.py` updates only the hosting HTML for the existing
-uncompressed artifact names. It cannot compile C# or update Unity assets.
+`tools/update-web-shell.py` updates the hosting HTML for the existing uncompressed
+artifact names and copies the template's `Menu` directory into `Builds/WebGL/Menu`.
+It cannot compile C#, modify the player binaries or rebuild Unity assets.
 After a full Unity build, use its generated HTML and manifest together.
+
+`tools/check-menu-live.cjs` serves the built files on loopback and tests them using
+an already installed Chrome browser and `playwright-core`. It downloads no
+browser and keeps the Chromium sandbox enabled. Set `CHROME_BIN` and
+`PLAYWRIGHT_MODULE` to their installed locations; the Pages workflow provides
+the exact invocation and preserves the JSON report and screenshots as an artifact.
 
 ## Remaining work
 
@@ -181,6 +228,8 @@ and on the target iPad. Then restore and validate
 the original advanced auction, open/closed Hokom/Ekkah rules, declaration
 resolution and original bot orchestration.
 
-The current UI remains a portrait 1080×1920 stage. The recovered original
+The current in-game Unity UI remains a portrait 1080×1920 stage. The recovered original
 tablet scene uses a wider 2560×1920 layout and has not been reinstated. The
-recovery reports deliberately separate this gap from the restored artwork.
+browser main-menu update does not alter that game-table layout. Recovering the
+missing tournament banner and matching the original in-game screens remain
+separate visual tasks.
