@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#120b07">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>كملنا — بلوت | إعادة بناء WebGL</title>
+  <link rel="stylesheet" href="Menu/menu.css?v=20261206.2">
   <style>
     :root { color-scheme: dark; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
     * { box-sizing: border-box; }
@@ -72,6 +73,8 @@
     <details><summary>تفاصيل الخطأ</summary><pre id="error-details"></pre></details>
   </section>
   <noscript>فعّل JavaScript في المتصفح لتشغيل اللعبة.</noscript>
+  <script src="Menu/menu.js?v=20261206.2"></script>
+  <script src="Menu/bridge.js?v=20261206.2"></script>
   <script>
     (function () {
       "use strict";
@@ -89,12 +92,17 @@
       var lastProgressAt = Date.now();
       var highestProgress = 0;
       var failed = false;
-      window.kammelnaStatus = { phase: "boot", progress: 0, shellVersion: "2026-12-06.1" };
+      window.kammelnaStatus = { phase: "boot", progress: 0, shellVersion: "2026-12-06.2" };
+      if (window.KammelnaBridge && window.KammelnaLobby) {
+        window.KammelnaBridge.mount();
+        loading.hidden = true;
+      }
 
       function clearTimers() { clearTimeout(loaderTimer); clearInterval(progressTimer); }
       function fail(message, details) {
         if (failed) return;
         failed = true;
+        if (window.KammelnaBridge && window.KammelnaBridge.fail) window.KammelnaBridge.fail();
         clearTimers();
         window.kammelnaStatus.phase = "error";
         document.body.dataset.state = "error";
@@ -140,6 +148,12 @@
       var pixelBudget = 2500000;
       var area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
       var renderScale = Math.max(0.5, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(pixelBudget / area)));
+      function runtimeLog(level, values) {
+        var message = Array.prototype.map.call(values, String).join(" ");
+        if (window.KammelnaBridge && window.KammelnaBridge.observeLog) window.KammelnaBridge.observeLog(message);
+        var logger = console[level] || console.warn;
+        logger.call(console, message);
+      }
       var config = {
         arguments: [],
         dataUrl: buildUrl + "/WebGL.data",
@@ -150,6 +164,8 @@
         productName: "Kammelna Baloot",
         productVersion: "3.10.1-reconstruction",
         devicePixelRatio: renderScale,
+        print: function () { runtimeLog("log", arguments); },
+        printErr: function () { runtimeLog("error", arguments); },
         showBanner: function (message, type) {
           if (type === "error") fail("تعذر تشغيل اللعبة. تحقق من الاتصال ثم أعد المحاولة.", message);
           else console.warn(message);
@@ -195,6 +211,9 @@
           clearTimers();
           reportProgress(1);
           window.kammelnaUnity = instance;
+          if (window.KammelnaBridge) Promise.resolve(window.KammelnaBridge.connect(instance)).catch(function (error) {
+            fail("تعذر تجهيز قائمة اللعبة. أعد المحاولة.", error && error.message ? error.message : error);
+          });
           window.kammelnaStatus.phase = "ready";
           document.body.dataset.state = "ready";
           loading.hidden = true;

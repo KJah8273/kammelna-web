@@ -1,0 +1,341 @@
+@font-face {
+  font-family: "KammelnaLobbyText";
+  src: url("assets/HacenLiner.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KammelnaLobbyDisplay";
+  src: url("assets/Sukar.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+#kammelna-lobby {
+  --kl-ink: #533719;
+  --kl-cream: #f4e8cb;
+  --kl-muted: #ab8b63;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  direction: rtl;
+  color: var(--kl-ink);
+  font-family: "KammelnaLobbyText", Tahoma, Arial, sans-serif;
+  background: #d5bf96 url("assets/menu-background.png") center / cover no-repeat;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  isolation: isolate;
+}
+#kammelna-lobby[hidden], #kammelna-lobby [hidden] { display: none !important; }
+#kammelna-lobby *, #kammelna-lobby *::before, #kammelna-lobby *::after { box-sizing: border-box; }
+#kammelna-lobby .kl-viewport {
+  position: absolute;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+}
+#kammelna-lobby .kl-stage {
+  position: absolute;
+  width: 709px;
+  height: 1536px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--kl-scale, .5));
+  background: url("assets/menu-background.png") center / 100% 100% no-repeat;
+  transform-origin: center;
+}
+#kammelna-lobby button, #kammelna-lobby input {
+  font: inherit;
+  color: inherit;
+}
+#kammelna-lobby button {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: transparent;
+  line-height: 1.35;
+  touch-action: manipulation;
+}
+#kammelna-lobby button:focus-visible { outline: 4px solid #fff8de; outline-offset: 4px; }
+#kammelna-lobby button:active { filter: brightness(.94); }
+#kammelna-lobby img { display: block; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+#kammelna-lobby .kl-header {
+  position: absolute;
+  top: 109px;
+  left: 48px;
+  width: 613px;
+  height: 121px;
+  display: grid;
+  grid-template-columns: 94px 94px 182px 94px 94px;
+  gap: 14px;
+  direction: ltr;
+  align-items: center;
+  z-index: 3;
+}
+#kammelna-lobby .kl-header-button {
+  position: relative;
+  width: 94px;
+  height: 109px;
+  isolation: isolate;
+  background: transparent;
+  color: #666560;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 13px 0 11px;
+  font-size: 21px;
+  font-weight: 700;
+  direction: rtl;
+}
+#kammelna-lobby .kl-header-button::before {
+  content: ""; position: absolute; left: -19px; top: -15px; width: 132px; height: 154px;
+  background: url("assets/header-button.png") center / 100% 100% no-repeat;
+  pointer-events: none; z-index: -1;
+}
+#kammelna-lobby .kl-header-button img { width: 53px; height: 53px; margin: auto 0 0; }
+#kammelna-lobby .kl-header-button[data-action="friends"] img { width: 58px; }
+#kammelna-lobby .kl-header-button[data-action="notifications"] img { width: 52px; height: 50px; }
+#kammelna-lobby .kl-header-button[data-action="more"] img { width: 53px; height: 20px; margin-bottom: 15px; }
+#kammelna-lobby .kl-logo { width: 191px; height: 122px; margin-left: -5px; }
+#kammelna-lobby .kl-game-selector {
+  position: absolute;
+  top: 255px;
+  left: 218px;
+  width: 273px;
+  height: 71px;
+  z-index: 4;
+  isolation: isolate;
+  font-size: 27px;
+  font-weight: 700;
+  padding: 0 26px 2px 43px;
+}
+#kammelna-lobby .kl-game-selector::before {
+  content: ""; position: absolute; left: -27px; top: -26px; width: 327px; height: 124px;
+  background: url("assets/game-selector.png") center / 100% 100% no-repeat; pointer-events: none; z-index: -1;
+}
+#kammelna-lobby .kl-game-selector img { position: absolute; left: 25px; top: 30px; width: 17px; height: 11px; }
+#kammelna-lobby .kl-cards-decoration { position: absolute; left: 34px; top: 262px; width: 177px; height: 158px; z-index: 1; }
+#kammelna-lobby .kl-rug-decoration { position: absolute; left: 501px; top: 270px; width: 192px; height: 165px; z-index: 1; }
+#kammelna-lobby .kl-profile-shadow {
+  position: absolute; left: 27px; top: 311px; width: 655px; height: 459px;
+  background: #917c5c80; border-radius: 54px 54px 0 0; z-index: 0;
+}
+#kammelna-lobby .kl-profile {
+  position: absolute; left: 30px; top: 360px; width: 649px; height: 451px;
+  z-index: 2; isolation: isolate;
+}
+#kammelna-lobby .kl-profile::before {
+  content: ""; position: absolute; left: -47px; top: -22px; width: 744px; height: 522px;
+  background: url("assets/profile-panel.png") 0 0 / 100% 100% no-repeat; z-index: -1; pointer-events: none;
+}
+#kammelna-lobby .kl-player-name {
+  position: absolute; top: 0; left: 214px; width: 220px; height: 51px;
+  background: url("assets/name-notch.png") center / 100% 100% no-repeat;
+  font-size: 29px; font-weight: 700; color: #575653;
+  padding: 0 12px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#kammelna-lobby .kl-avatar {
+  position: absolute; top: 76px; left: 238px; width: 174px; height: 174px;
+  border-radius: 50%; background: url("assets/avatar-ring.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px #977f5940);
+}
+#kammelna-lobby .kl-avatar-face {
+  position: absolute; left: 9px; top: 10px; width: 156px; height: 156px; border-radius: 50%;
+}
+#kammelna-lobby .kl-avatar-cards {
+  position: absolute; left: 362px; top: 175px; width: 61px; height: 72px;
+  pointer-events: none; transform: rotate(13deg);
+}
+#kammelna-lobby .kl-avatar-cards img { position: absolute; width: 44px; height: 65px; filter: drop-shadow(0 2px 3px #5c4b3290); }
+#kammelna-lobby .kl-avatar-cards img:first-child { left: 9px; top: 4px; transform: rotate(10deg); }
+#kammelna-lobby .kl-avatar-cards img:last-child { left: 0; top: 0; }
+#kammelna-lobby .kl-rank {
+  position: absolute; top: 223px; left: 240px; width: 166px; height: 50px;
+  display: grid; place-items: center;
+  isolation: isolate;
+  font-size: 29px; font-weight: 700; color: #51472a;
+}
+#kammelna-lobby .kl-rank::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: solid transparent; border-width: 12px 17px;
+  border-image: url("assets/rank-plate.png") 64 80 64 80 fill / 12px 17px stretch;
+}
+#kammelna-lobby .kl-subscribe {
+  position: absolute; top: 29px; left: 44px; width: 146px; height: 49px;
+  border-radius: 28px; background: url("assets/subscribe-button.png") center / 100% 100% no-repeat;
+  border: 4px solid #655036; font-size: 24px; font-weight: 700;
+  box-shadow: 0 3px 5px #77521b44;
+}
+#kammelna-lobby .kl-subscribe-status {
+  position: absolute; top: 84px; left: 29px; width: 177px; height: 47px;
+  background: url("assets/subscribe-status.png") center / 100% 100% no-repeat;
+  color: #fff; font-size: 25px; font-weight: 700; padding-left: 34px;
+}
+#kammelna-lobby .kl-subscribe-status img { position: absolute; left: 5px; top: 3px; width: 40px; height: 40px; }
+#kammelna-lobby .kl-reward {
+  position: absolute; top: 29px; left: 459px; width: 149px; height: 49px;
+  background: url("assets/reward-button.png") center / 100% 100% no-repeat;
+  color: #c41400; font-size: 27px; font-weight: 700; text-align: left; padding-left: 24px;
+}
+#kammelna-lobby .kl-reward img { position: absolute; right: -14px; top: -3px; width: 75px; height: 64px; }
+#kammelna-lobby .kl-stat {
+  position: absolute; width: 178px; height: 49px;
+  background: url("assets/stat-panel.png") center / 100% 100% no-repeat;
+  display: flex; align-items: center; justify-content: flex-start; gap: 5px;
+  padding: 1px 21px 0 14px; font-size: 28px; font-weight: 700; direction: rtl;
+}
+#kammelna-lobby .kl-stat img { width: 34px; height: 34px; }
+#kammelna-lobby .kl-stat b { line-height: 1; font-weight: 700; }
+#kammelna-lobby .kl-stat-heart { left: 29px; top: 149px; }
+#kammelna-lobby .kl-stat-heart img { width: 35px; height: 30px; }
+#kammelna-lobby .kl-stat-achievement { left: 29px; top: 215px; }
+#kammelna-lobby .kl-stat-achievement img { width: 31px; height: 31px; }
+#kammelna-lobby .kl-stat-gold { left: 442px; top: 84px; }
+#kammelna-lobby .kl-stat-gold img { width: 40px; height: 25px; }
+#kammelna-lobby .kl-stat-points { left: 442px; top: 149px; color: #936135; }
+#kammelna-lobby .kl-stat-rank { left: 442px; top: 215px; color: #e6d778; }
+#kammelna-lobby .kl-add-gold { position: absolute; left: 435px; top: 80px; width: 52px; height: 52px; z-index: 1; }
+#kammelna-lobby .kl-add-gold img { width: 100%; height: 100%; }
+#kammelna-lobby .kl-controls-background {
+  position: absolute; left: -15px; top: 651px; width: 739px; height: 886px;
+  background: url("assets/controls-panel.png") center / 100% 100% no-repeat; z-index: 3; pointer-events: none;
+}
+#kammelna-lobby .kl-play-recess { position: absolute; left: 142px; top: 631px; width: 425px; height: 425px; z-index: 4; }
+#kammelna-lobby .kl-play {
+  position: absolute; left: 174px; top: 696px; width: 362px; height: 368px; z-index: 5;
+  background: url("assets/play-green.png") center / 100% 100% no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  color: #3c6906; font-size: 61px; font-weight: 700; white-space: nowrap;
+  padding-bottom: 70px; text-shadow: 0 1px 0 #adf04735;
+}
+#kammelna-lobby .kl-play::after {
+  content: ""; position: absolute; left: 169px; top: 214px; width: 23px; height: 23px;
+  border-radius: 50%; background: linear-gradient(#ffe797, #ffb84e);
+  box-shadow: 0 3px 5px #43650070;
+}
+#kammelna-lobby .kl-play[aria-busy="true"]::after { animation: kl-breath 1s ease-in-out infinite alternate; }
+#kammelna-lobby .kl-play:active { transform: translateY(2px); }
+#kammelna-lobby .kl-side-button {
+  position: absolute; width: 128px; height: 130px; z-index: 5; isolation: isolate;
+  font-size: 29px; font-weight: 700; color: #555652;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 9px 4px;
+}
+#kammelna-lobby .kl-side-button::before {
+  content: ""; position: absolute; left: -36px; top: -34px; width: 200px; height: 202px;
+  background: url("assets/side-button.png") center / 100% 100% no-repeat; z-index: -1; pointer-events: none;
+}
+#kammelna-lobby .kl-voice { left: 46px; top: 743px; font-size: 20px; gap: 5px; }
+#kammelna-lobby .kl-voice img { width: 54px; height: 54px; }
+#kammelna-lobby .kl-create-room { left: 46px; top: 878px; }
+#kammelna-lobby .kl-friendly { left: 545px; top: 743px; }
+#kammelna-lobby .kl-rooms { left: 545px; top: 878px; }
+#kammelna-lobby .kl-play-status {
+  position: absolute; left: 184px; top: 1004px; width: 341px; height: 43px;
+  margin: 0; color: #fff2d0; font-size: 21px; text-align: center; z-index: 6;
+  display: grid; place-items: center; text-shadow: 0 2px 3px #34210a80;
+}
+#kammelna-lobby .kl-resume {
+  position: absolute; left: 255px; top: 1018px; width: 200px; height: 42px; z-index: 6;
+  border: 1px solid #d6bf9566; border-radius: 24px; background: #4d321d75;
+  color: #fff4d9; font-size: 21px;
+}
+#kammelna-lobby .kl-tournament-tabs {
+  position: absolute; left: 181px; top: 1069px; width: 348px; height: 72px;
+  border: 7px solid #775738; border-bottom: 0; border-radius: 36px 36px 0 0;
+  display: flex; overflow: hidden; direction: rtl; z-index: 5;
+  background: #775738; box-shadow: 0 -2px 5px #4d331d60;
+}
+#kammelna-lobby .kl-tournament-tab { flex: 1; height: 50px; color: #f7efe2; font-size: 25px; font-weight: 700; }
+#kammelna-lobby .kl-tournament-tab[aria-selected="true"] { color: #63401f; background: #fff; }
+#kammelna-lobby .kl-tournament {
+  position: absolute; left: 54px; top: 1124px; width: 601px; height: 166px; z-index: 6;
+  border: 9px solid #6c543b; border-radius: 53px; overflow: hidden;
+  box-shadow: 0 0 0 3px #b19c77, 0 5px 18px #39260f50, inset 0 1px 6px #f7db9b70;
+  /* The screenshot's remotely supplied wood advertisement and silver title
+     were not found in the recovery. Use the original brown panel until recovered. */
+  background: #694226 url("assets/controls-panel.png") center 80% / 100% 400% no-repeat;
+  color: #fff7df; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#kammelna-lobby .kl-tournament-title { width: 340px; height: 79px; object-fit: contain; }
+#kammelna-lobby .kl-tournament-title-fallback {
+  font-family: "KammelnaLobbyDisplay", "KammelnaLobbyText", sans-serif;
+  font-size: 52px; line-height: 1.2; color: #fbf5ed; font-weight: 700;
+  text-shadow: 1px 3px 0 #564032, 0 0 2px #fff;
+}
+#kammelna-lobby .kl-tournament-note {
+  margin-top: 5px; padding: 3px 22px 4px; border: 1px solid #b2947059; border-radius: 18px;
+  color: #f7eee2; background: #4b2f1b5c; font-size: 21px;
+}
+#kammelna-lobby .kl-nav-background {
+  position: absolute; left: -6px; top: 1312px; width: 721px; height: 204px; z-index: 6;
+  background: url("assets/nav-panel.png") center / 100% 100% no-repeat; pointer-events: none;
+}
+#kammelna-lobby .kl-bottom-nav {
+  position: absolute; left: 34px; top: 1344px; width: 641px; height: 131px; z-index: 7;
+  display: grid; grid-template-columns: repeat(5, 1fr); direction: ltr; align-items: center;
+}
+#kammelna-lobby .kl-nav-button {
+  height: 111px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; font-size: 23px; font-weight: 700; color: #bca383; direction: rtl; padding-top: 11px;
+}
+#kammelna-lobby .kl-nav-button img { width: 56px; height: 55px; }
+#kammelna-lobby .kl-nav-button[data-action="leagues"] img { width: 51px; height: 56px; }
+#kammelna-lobby .kl-nav-home {
+  height: 131px; width: 131px; padding-top: 2px; color: #63441f;
+  background: url("assets/nav-selected.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px #372617b0);
+}
+#kammelna-lobby .kl-nav-home img { width: 59px; height: 59px; }
+#kammelna-lobby .kl-mode-note {
+  position: absolute; left: 100px; top: 1490px; width: 509px; margin: 0;
+  text-align: center; font-size: 17px; color: #c9b79c; z-index: 7;
+}
+#kammelna-lobby .kl-dialog-layer {
+  position: absolute; inset: 0; z-index: 50; display: grid; place-items: center;
+  padding: max(22px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  background: #24170c9c; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+#kammelna-lobby .kl-dialog {
+  position: relative; width: min(100%, 420px); max-height: 88%; overflow: auto;
+  border: 2px solid #b59a6b; border-radius: 25px; padding: 30px 25px 24px;
+  background: linear-gradient(#fff5df, #e9d7b2); color: #594123;
+  box-shadow: 0 15px 65px #160d0a80; text-align: center; font-size: 18px;
+  -webkit-user-select: text; user-select: text; line-height: 1.7;
+}
+#kammelna-lobby .kl-dialog h2 { font-family: "KammelnaLobbyDisplay", "KammelnaLobbyText", sans-serif; font-size: 29px; line-height: 1.4; margin: 4px 20px 18px; }
+#kammelna-lobby .kl-dialog p { margin: 0 0 16px; }
+#kammelna-lobby .kl-dialog-close {
+  position: absolute; left: 10px; top: 10px; width: 42px; height: 42px;
+  border-radius: 50%; color: #856642; font-size: 28px; line-height: 1;
+}
+#kammelna-lobby .kl-dialog-close:hover { background: #b3936030; }
+#kammelna-lobby .kl-dialog-actions { display: flex; gap: 10px; margin-top: 22px; }
+#kammelna-lobby .kl-dialog-action {
+  flex: 1; min-height: 46px; border-radius: 14px; border: 1px solid #a18452;
+  background: linear-gradient(#fff9eb, #dfc79e); padding: 9px 15px; font-size: 18px;
+}
+#kammelna-lobby .kl-dialog-action-primary { background: linear-gradient(#88cd28, #65a613); border-color: #578b22; color: #213d0a; }
+#kammelna-lobby .kl-dialog-list { display: grid; gap: 10px; }
+#kammelna-lobby .kl-dialog-list button { min-height: 48px; background: #fff8e8a0; border: 1px solid #c6ab7a; border-radius: 13px; padding: 9px 13px; }
+#kammelna-lobby .kl-profile-label { display: block; text-align: right; margin-bottom: 7px; }
+#kammelna-lobby .kl-profile-input {
+  width: 100%; min-height: 50px; border: 1px solid #a98d5f; border-radius: 12px;
+  background: #fffaf0; color: #47321c; padding: 9px 13px; font-size: 21px;
+  outline-offset: 3px; direction: auto; -webkit-user-select: text; user-select: text;
+}
+#kammelna-lobby .kl-dialog .kl-small-note { font-size: 14px; color: #8b704a; margin: 12px 0 0; }
+#kammelna-lobby .kl-rules { text-align: right; padding-right: 24px; margin: 0; }
+#kammelna-lobby .kl-rules li { margin-bottom: 8px; }
+#kammelna-lobby .kl-profile-error { color: #a33114; font-size: 15px; min-height: 22px; margin: 8px 0 0; }
+@keyframes kl-breath { to { opacity: .4; transform: scale(.8); } }
+@media (prefers-reduced-motion: reduce) {
+  #kammelna-lobby *, #kammelna-lobby *::before, #kammelna-lobby *::after { animation: none !important; }
+}

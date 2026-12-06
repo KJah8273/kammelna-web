@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply only the HTML shell to the supplied uncompressed WebGL artifact set.
+"""Apply the HTML shell and recovered-art menu to the WebGL artifact set.
 
 This does NOT compile C#, rebuild Unity assets, or modify the WASM player.
 Unity uses the same template when a full build is performed.
@@ -7,6 +7,7 @@ Unity uses the same template when a full build is performed.
 from pathlib import Path
 import json
 import re
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 template = (ROOT / "Assets/WebGLTemplates/Kammelna/index.html").read_text(encoding="utf-8")
@@ -29,4 +30,8 @@ if "{{{" in template or re.search(r"^#(?:if|endif)", template, re.M):
     raise SystemExit("Unresolved template directive. Use a full Unity build for a different artifact configuration.")
 target = ROOT / "Builds/WebGL/index.html"
 target.write_text(template, encoding="utf-8", newline="\n")
-print(f"Updated {target.relative_to(ROOT)}; compiled WASM and C# behavior are unchanged.")
+menu_source = ROOT / "Assets/WebGLTemplates/Kammelna/Menu"
+if menu_source.is_dir():
+    shutil.copytree(menu_source, target.parent / "Menu", dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("*.meta", "__pycache__", "*.pyc"))
+print(f"Updated {target.relative_to(ROOT)} and browser menu assets; compiled WASM and C# behavior are unchanged.")

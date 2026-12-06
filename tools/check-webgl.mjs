@@ -160,12 +160,34 @@ await check('HTML template variables resolved and element IDs unique', () => {
   return { inlineScripts: inlineScripts.length, elementIds: ids.length, htmlSha256: digest(html) };
 });
 
-await check('Inline, Unity loader and framework JavaScript parse', async () => {
+await check('Inline, Unity and recovered-menu JavaScript parse', async () => {
   new vm.Script(launcherSource, { filename: 'index.html:inline' });
-  for (const name of ['WebGL.loader.js', 'WebGL.framework.js']) {
-    new vm.Script(await fs.readFile(path.join(buildRoot, 'Build', name), 'utf8'), { filename: name });
+  const scripts = ['Build/WebGL.loader.js', 'Build/WebGL.framework.js', 'Menu/menu.js', 'Menu/bridge.js'];
+  for (const name of scripts) {
+    new vm.Script(await fs.readFile(path.join(buildRoot, name), 'utf8'), { filename: name });
   }
-  return { parsedScripts: inlineScripts.length + 2, executedUnityLoader: false };
+  return { parsedScripts: inlineScripts.length + scripts.length, executedUnityLoader: false };
+});
+
+await check('Recovered menu artwork, fonts and style references are intact', async () => {
+  const menuRoot = path.join(buildRoot, 'Menu');
+  const provenance = JSON.parse(await fs.readFile(path.join(menuRoot, 'assets/provenance.json'), 'utf8'));
+  assert.ok(provenance.assets.length > 0, 'No recovered menu asset provenance');
+  for (const asset of provenance.assets) {
+    const bytes = await fs.readFile(path.join(menuRoot, 'assets', asset.file));
+    assert.equal(digest(bytes), asset.sha256, `Recovered asset mismatch: ${asset.file}`);
+  }
+  const css = await fs.readFile(path.join(menuRoot, 'menu.css'), 'utf8');
+  const menu = await fs.readFile(path.join(menuRoot, 'menu.js'), 'utf8');
+  const refs = new Set([...css.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(match => match[1]));
+  for (const match of menu.matchAll(/asset\("([^"]+)"/g)) refs.add(`assets/${match[1]}`);
+  for (const ref of refs) {
+    assert.ok(!/^\w+:/.test(ref), `Unexpected external menu resource: ${ref}`);
+    const local = path.resolve(menuRoot, ref);
+    assert.ok(!path.relative(menuRoot, local).startsWith('..'), 'Menu resource escapes its directory');
+    assert.ok((await fs.stat(local)).size > 0, `Empty menu resource: ${ref}`);
+  }
+  return { verifiedOriginalAssets: provenance.assets.length, referencedMenuResources: refs.size };
 });
 
 await check('All launcher-referenced asset files exist and are nonempty', async () => {

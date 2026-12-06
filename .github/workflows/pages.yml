@@ -8,6 +8,7 @@ on:
     paths:
       - 'Builds/WebGL/**'
       - 'tools/check-webgl.mjs'
+      - 'tools/check-menu-bridge.mjs'
       - 'tools/prepare-webgl.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -43,6 +44,7 @@ jobs:
         run: |
           python3 tools/prepare-webgl.py
           node tools/check-webgl.mjs Builds/WebGL "$RUNNER_TEMP/web-check.json"
+          node tools/check-menu-bridge.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
