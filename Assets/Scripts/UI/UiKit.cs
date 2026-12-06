@@ -141,6 +141,34 @@ namespace Kammelna
             return panel;
         }
 
+        /// <summary>Uses the recovered sprite and its original nine-slice border.</summary>
+        public static Image ArtPanel(Transform parent, string name, Sprite sprite, Vector2 anchor,
+            Vector2 pivot, Vector2 pos, Vector2 size)
+        {
+            if (sprite == null)
+                return Panel(parent, name, anchor, pivot, pos, size, DeepBrown, 20, false, false);
+            Image panel = Image(parent, name, sprite, Color.white);
+            Place(panel.rectTransform, anchor, pivot, pos, size);
+            panel.raycastTarget = true;
+            return panel;
+        }
+
+        public static Button ArtButton(Transform parent, string name, string label, Sprite sprite,
+            Vector2 anchor, Vector2 pivot, Vector2 pos, Vector2 size, Color foreground,
+            int fontSize, Action onClick, Font font = null)
+        {
+            Button button = Button(parent, name, label, anchor, pivot, pos, size,
+                Color.white, foreground, fontSize, onClick, false, 20, font);
+            if (sprite != null)
+            {
+                Image face = button.targetGraphic as Image;
+                face.sprite = sprite;
+                face.type = sprite.border == Vector4.zero ? UnityEngine.UI.Image.Type.Simple :
+                    UnityEngine.UI.Image.Type.Sliced;
+            }
+            return button;
+        }
+
         public static Text Label(Transform parent, string name, string logicalText, int fontSize, Color color,
             TextAnchor alignment, Vector2 anchor, Vector2 pivot, Vector2 pos, Vector2 size, Font font = null, bool shadow = true)
         {

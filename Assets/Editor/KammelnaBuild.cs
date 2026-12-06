@@ -21,6 +21,8 @@ namespace Kammelna.EditorTools
         public const string ScenePath = "Assets/Scenes/Main.unity";
         public const string BuildPath = "Builds/WebGL";
         public const string ExpectedEditorVersion = "6000.3.8f1";
+        private const string PreparedKey = "Kammelna.WebGL.PreparedForExport";
+        private const string SuppliedPlayerHash = "c53df8771b9723e121af4f5c824d69a40e8542447f238420ded35bedc9ed8835";
 
         [Serializable]
         private sealed class HashedFile
@@ -33,11 +35,13 @@ namespace Kammelna.EditorTools
         [Serializable]
         private sealed class BuildManifest
         {
-            public int schemaVersion = 1;
+            public int schemaVersion = 2;
             public string unityVersion;
             public string builtAtUtc;
             public string target = "WebGL";
-            public string sourceBasis = "Local reconstruction";
+            public string sourceBasis = "Reconstructed client with original artwork";
+            public string buildKind;
+            public int nativeBridgeVersion = 1;
             public string verification = "Editor tests and artifact integrity; browser testing is separate";
             public HashedFile[] sources;
             public HashedFile[] artifacts;
@@ -48,17 +52,45 @@ namespace Kammelna.EditorTools
         {
             KammelnaTests.RunBatch();
             KammelnaUiTests.RunBatch();
+            KammelnaOnlineTests.RunBatch();
             Debug.Log("KAMMELNA_ALL_TESTS_OK");
         }
 
-        [MenuItem("Kammelna/Build WebGL")]
-        public static void BuildWebGL()
+        // UBA Advanced settings > Pre-export method:
+        // Kammelna.EditorTools.KammelnaBuild.CloudBuildPreExport
+        // The documented parameterless signature needs no UnityEngine.CloudBuild package.
+        public static void CloudBuildPreExport()
         {
+            PreparePlayer();
+            Debug.Log("KAMMELNA_CLOUD_PRE_EXPORT_OK");
+        }
+
+        // UBA Advanced settings > Post-export method:
+        // Kammelna.EditorTools.KammelnaBuild.CloudBuildPostExport
+        // UBA supplies the real output directory; never substitute the checked-in old player.
+        public static void CloudBuildPostExport(string exportPath)
+        {
+            FinalizeExport(ExportDirectory(exportPath), "Unity Build Automation");
+            Debug.Log("KAMMELNA_CLOUD_POST_EXPORT_OK " + exportPath);
+        }
+
+        private static void PreparePlayer()
+        {
+            SessionState.SetBool(PreparedKey, false);
             Preflight();
             RunTests();
             CreateBootstrapScene();
             ConfigurePlayer();
             AssetDatabase.SaveAssets();
+            // SessionState survives a domain reload, but not a new Editor process.
+            // Cached files from an earlier cloud job cannot stand in for this gate.
+            SessionState.SetBool(PreparedKey, true);
+        }
+
+        [MenuItem("Kammelna/Build WebGL")]
+        public static void BuildWebGL()
+        {
+            PreparePlayer();
 
             BuildPlayerOptions options = new BuildPlayerOptions
             {
@@ -79,8 +111,7 @@ namespace Kammelna.EditorTools
             if (summary.result != BuildResult.Succeeded)
                 throw new Exception("WebGL build failed: " + summary.result);
 
-            ValidateArtifacts();
-            WriteBuildManifest();
+            FinalizeExport(Path.GetFullPath(BuildPath), "Unity Editor");
             Debug.Log("KAMMELNA_BUILD_OK " + Path.Combine(BuildPath, "index.html"));
         }
 
@@ -97,6 +128,14 @@ namespace Kammelna.EditorTools
                     "For batch mode, launch Unity with -buildTarget WebGL.");
             if (!File.Exists("Assets/WebGLTemplates/Kammelna/index.html"))
                 throw new FileNotFoundException("The Kammelna WebGL template is missing.");
+            foreach (string relative in new[] {
+                "Assets/Plugins/WebGL/KammelnaOnline.jslib",
+                "Assets/WebGLTemplates/Kammelna/Menu/menu.js",
+                "Assets/WebGLTemplates/Kammelna/Menu/bridge.js",
+                "Assets/WebGLTemplates/Kammelna/Menu/online-client.js",
+                "Assets/WebGLTemplates/Kammelna/Menu/online.js"
+            })
+                if (!File.Exists(relative)) throw new FileNotFoundException("Client build input is missing: " + relative);
         }
 
         private static void CreateBootstrapScene()
@@ -134,28 +173,96 @@ namespace Kammelna.EditorTools
             Debug.Log("KAMMELNA_SCENE_SAVED " + ScenePath);
         }
 
-        private static void ValidateArtifacts()
+        private static string ExportDirectory(string exportPath)
         {
-            string[] required = {
-                "index.html", "Build/WebGL.loader.js", "Build/WebGL.framework.js",
-                "Build/WebGL.data", "Build/WebGL.wasm"
-            };
-            foreach (string relative in required)
+            if (string.IsNullOrWhiteSpace(exportPath))
+                throw new ArgumentException("UBA did not supply an export path.");
+            string directory = Path.GetFullPath(exportPath);
+            if (File.Exists(directory) && Path.GetFileName(directory) == "index.html")
+                directory = Path.GetDirectoryName(directory);
+            if (!Directory.Exists(directory) || !File.Exists(Path.Combine(directory, "index.html")))
+                throw new IOException("The supplied WebGL export path has no index.html: " + directory);
+            return directory;
+        }
+
+        private static void FinalizeExport(string outputRoot, string buildKind)
+        {
+            if (!SessionState.GetBool(PreparedKey, false))
+                throw new InvalidOperationException("Run the Kammelna pre-export hook in this Editor session before validating a build.");
+            try
             {
-                string path = Path.Combine(BuildPath, relative);
-                if (!File.Exists(path) || new FileInfo(path).Length == 0)
-                    throw new IOException("WebGL build is missing or has an empty artifact: " + relative);
+                ValidateArtifacts(outputRoot);
+                CopyVerificationReports(outputRoot);
+                WriteBuildManifest(outputRoot, buildKind);
             }
-            using (FileStream stream = File.OpenRead(Path.Combine(BuildPath, "Build/WebGL.wasm")))
+            finally { SessionState.SetBool(PreparedKey, false); }
+        }
+
+        private static string RequireArtifact(string directory, string pattern)
+        {
+            string[] matches = Directory.Exists(directory) ? Directory.GetFiles(directory, pattern) : new string[0];
+            if (matches.Length != 1 || new FileInfo(matches[0]).Length == 0)
+                throw new IOException("Expected exactly one non-empty uncompressed " + pattern + " in " + directory);
+            return matches[0];
+        }
+
+        private static void ValidateArtifacts(string outputRoot)
+        {
+            string indexPath = Path.Combine(outputRoot, "index.html");
+            if (!File.Exists(indexPath)) throw new IOException("The WebGL export is missing index.html.");
+            string directory = Path.Combine(outputRoot, "Build");
+            string loader = RequireArtifact(directory, "*.loader.js");
+            string framework = RequireArtifact(directory, "*.framework.js");
+            string data = RequireArtifact(directory, "*.data");
+            string wasm = RequireArtifact(directory, "*.wasm");
+            using (FileStream stream = File.OpenRead(wasm))
             {
                 byte[] expected = { 0, 97, 115, 109, 1, 0, 0, 0 };
                 foreach (byte value in expected)
                     if (stream.ReadByte() != value)
                         throw new IOException("The generated WebGL.wasm does not have a WebAssembly header.");
             }
-            string index = File.ReadAllText(Path.Combine(BuildPath, "index.html"));
+            string index = File.ReadAllText(indexPath);
             if (index.Contains("{{{"))
                 throw new IOException("The generated index.html still contains unresolved Unity template variables.");
+            // UBA may choose a different artifact stem from the local 'WebGL'.
+            foreach (string artifact in new[] { loader, framework, data, wasm })
+                if (!index.Contains(Path.GetFileName(artifact)))
+                    throw new IOException("The launcher does not reference its exported artifact: " + Path.GetFileName(artifact));
+            if (HashFile(wasm) == SuppliedPlayerHash)
+                throw new IOException("The export still contains the supplied old player, not the rebuilt online-capable client.");
+            string frameworkSource = File.ReadAllText(framework);
+            foreach (string marker in new[] { "KammelnaNativeCapabilities", "onStateApplied", "onViewRejected", "stateAck" })
+                if (!frameworkSource.Contains(marker))
+                    throw new IOException("The native browser bridge is missing from the linked WebGL framework: " + marker);
+            foreach (string relative in new[] { "Menu/menu.js", "Menu/menu.css", "Menu/bridge.js",
+                "Menu/online-client.js", "Menu/online.js", "Menu/online.css" })
+            {
+                string path = Path.Combine(outputRoot, relative);
+                if (!File.Exists(path) || new FileInfo(path).Length == 0)
+                    throw new IOException("The exported lobby is missing: " + relative);
+            }
+        }
+
+        private static void CopyVerificationReports(string outputRoot)
+        {
+            string source = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "BuildReports"));
+            string target = Path.Combine(outputRoot, "BuildReports");
+            Directory.CreateDirectory(target);
+            foreach (string file in new[] { "test-report.json", "test-report.txt", "ui-test-report.txt",
+                "online-presentation-test-report.txt" })
+            {
+                string report = Path.Combine(source, file);
+                if (!File.Exists(report)) throw new IOException("The current Editor verification report is missing: " + file);
+                File.Copy(report, Path.Combine(target, file), true);
+            }
+        }
+
+        private static string HashFile(string path)
+        {
+            using (SHA256 sha = SHA256.Create())
+            using (FileStream stream = File.OpenRead(path))
+                return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
         }
 
         private static HashedFile DescribeFile(string path, string relativeTo)
@@ -163,18 +270,14 @@ namespace Kammelna.EditorTools
             string prefix = Path.GetFullPath(relativeTo).TrimEnd(Path.DirectorySeparatorChar,
                 Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
             string absolute = Path.GetFullPath(path);
-            string hash;
-            using (SHA256 sha = SHA256.Create())
-            using (FileStream stream = File.OpenRead(absolute))
-                hash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
             return new HashedFile {
                 path = absolute.Substring(prefix.Length).Replace('\\', '/'),
                 sizeBytes = new FileInfo(absolute).Length,
-                sha256 = hash
+                sha256 = HashFile(absolute)
             };
         }
 
-        private static void WriteBuildManifest()
+        private static void WriteBuildManifest(string outputRoot, string buildKind)
         {
             string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
             List<HashedFile> sources = new List<HashedFile>();
@@ -186,15 +289,16 @@ namespace Kammelna.EditorTools
                     sources.Add(DescribeFile(path, root));
             }
             List<HashedFile> artifacts = new List<HashedFile>();
-            string manifestPath = Path.GetFullPath(Path.Combine(BuildPath, "build-manifest.json"));
-            string[] outputPaths = Directory.GetFiles(BuildPath, "*", SearchOption.AllDirectories);
+            string manifestPath = Path.GetFullPath(Path.Combine(outputRoot, "build-manifest.json"));
+            string[] outputPaths = Directory.GetFiles(outputRoot, "*", SearchOption.AllDirectories);
             Array.Sort(outputPaths, StringComparer.Ordinal);
             foreach (string path in outputPaths)
                 if (!string.Equals(Path.GetFullPath(path), manifestPath, StringComparison.OrdinalIgnoreCase))
-                    artifacts.Add(DescribeFile(path, BuildPath));
+                    artifacts.Add(DescribeFile(path, outputRoot));
             BuildManifest manifest = new BuildManifest {
                 unityVersion = Application.unityVersion,
                 builtAtUtc = DateTime.UtcNow.ToString("o"),
+                buildKind = buildKind,
                 sources = sources.ToArray(),
                 artifacts = artifacts.ToArray()
             };

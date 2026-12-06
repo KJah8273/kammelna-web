@@ -1,0 +1,251 @@
+#kammelna-online {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  direction: rtl;
+  color: #574025;
+  background: #bda47a url("assets/menu-background.png") center / cover no-repeat;
+  font-family: "KammelnaLobbyText", Tahoma, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#kammelna-online[hidden], #kammelna-online [hidden] { display: none !important; }
+#kammelna-online *, #kammelna-online *::before, #kammelna-online *::after { box-sizing: border-box; }
+#kammelna-online button, #kammelna-online input, #kammelna-online select, #kammelna-online textarea { font: inherit; }
+#kammelna-online button { cursor: pointer; color: inherit; touch-action: manipulation; }
+#kammelna-online button:disabled { cursor: default; opacity: .5; }
+#kammelna-online button:active:not(:disabled) { filter: brightness(.94); }
+#kammelna-online button:focus-visible, #kammelna-online input:focus-visible, #kammelna-online select:focus-visible, #kammelna-online textarea:focus-visible, #kammelna-online [tabindex="0"]:focus-visible { outline: 3px solid #6f8d36; outline-offset: 3px; }
+#kammelna-online img { display: block; pointer-events: none; object-fit: contain; -webkit-user-drag: none; }
+#kammelna-online p { margin: 0 0 14px; }
+#kammelna-online .ko-shell {
+  width: min(100%, 900px);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid #c0a778;
+  border-radius: 25px;
+  background: #ecd7ae url("assets/shop-background.png") center / 420px auto repeat;
+  box-shadow: 0 12px 55px #37220b5c;
+  scrollbar-color: #a98a58 #e5cca1;
+}
+#kammelna-online .ko-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr) 115px;
+  align-items: center;
+  min-height: 102px;
+  padding: 10px 22px 17px;
+  color: #fff2d3;
+  background: #69513a url("assets/room-header.png") center / 100% 140% no-repeat;
+  direction: ltr;
+  box-shadow: 0 3px 9px #46301745;
+}
+#kammelna-online .ko-title { margin: 0; font-size: 31px; line-height: 1.4; font-family: "KammelnaLobbyDisplay", "KammelnaLobbyText", sans-serif; text-align: center; direction: rtl; }
+#kammelna-online .ko-logo { width: 108px; height: 69px; justify-self: end; }
+#kammelna-online .ko-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 9px 17px;
+  border: 1px solid transparent;
+  border-image: url("assets/room-button-white.png") 84 112 90 112 fill / 18px 24px / 6px 8px stretch;
+  background: transparent;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  direction: rtl;
+}
+#kammelna-online .ko-primary {
+  border-image-source: url("assets/room-button-green.png");
+  border-image-slice: 87 102 95 102 fill;
+  border-image-width: 18px 22px;
+  color: #31540c;
+  font-weight: 700;
+}
+#kammelna-online .ko-danger { color: #9c3e28; }
+#kammelna-online .ko-small { min-height: 42px; padding: 7px 12px; font-size: 14px; }
+#kammelna-online .ko-icon { width: 25px; height: 27px; flex: 0 0 25px; }
+#kammelna-online .ko-back { justify-self: start; min-width: 100px; color: #6a5031; font-size: 15px; }
+#kammelna-online .ko-back .ko-icon { width: 22px; height: 24px; flex-basis: 22px; }
+#kammelna-online .ko-connection { margin: 10px 22px 8px; text-align: center; color: #8a6643; font-size: 13px; }
+#kammelna-online .ko-reconnect { display: flex; margin: 0 auto 15px; }
+#kammelna-online .ko-online { color: #5f7f2b; }
+#kammelna-online .ko-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 5px 24px 16px; border-bottom: 1px solid #bc9d653d; }
+#kammelna-online .ko-tab { font-size: 16px; padding: 9px 8px; }
+#kammelna-online .ko-tab[aria-current="page"] { border-image-source: url("assets/room-button-green.png"); border-image-slice: 87 102 95 102 fill; color: #3b5e15; }
+#kammelna-online .ko-content { padding: 23px 28px 30px; }
+#kammelna-online .ko-notice { margin: 14px 26px 0; padding: 10px 15px; border: 1px solid #9eae6c; border-radius: 12px; color: #526c29; background: #edf3d5; font-size: 15px; }
+#kammelna-online .ko-notice-error { color: #93442b; border-color: #c69871; background: #f7e4ce; }
+#kammelna-online .ko-intro { text-align: center; font-size: 23px; margin-bottom: 24px; }
+#kammelna-online .ko-mode-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; margin-bottom: 28px; }
+#kammelna-online .ko-mode-choice {
+  min-height: 245px;
+  padding: 30px 20px;
+  border: 0;
+  border-image: none;
+  background: url("assets/shop-item-panel.png") center / 100% 100% no-repeat;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 27px;
+  font-weight: 700;
+}
+#kammelna-online .ko-mode-choice .ko-icon { width: 76px; height: 78px; flex-basis: 78px; }
+#kammelna-online .ko-mode-choice small { font-weight: 400; font-size: 16px; color: #8c7149; }
+#kammelna-online .ko-actions { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 13px; margin: 9px 0 19px; }
+#kammelna-online .ko-section-title { font-size: 23px; margin: 23px 0 13px; line-height: 1.4; }
+#kammelna-online .ko-empty { padding: 25px 18px; margin: 0; text-align: center; color: #8b714e; background: #fff6dc59; border: 1px dashed #b79b6b; border-radius: 14px; }
+#kammelna-online .ko-active-room { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: #dfe9bd; border: 1px solid #a2b06b; border-radius: 15px; padding: 15px; margin: 14px 0; }
+#kammelna-online .ko-room-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px; }
+#kammelna-online .ko-room-list > .ko-empty { grid-column: 1 / -1; }
+#kammelna-online .ko-room-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid transparent;
+  border-image: url("assets/room-card-panel.png") 64 80 64 80 fill / 22px 26px / 0 stretch;
+}
+#kammelna-online .ko-room-card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+#kammelna-online .ko-room-card h3 { margin: 0 0 4px; font-size: 23px; overflow-wrap: anywhere; }
+#kammelna-online .ko-room-card small { font-size: 13px; color: #8b704c; }
+#kammelna-online .ko-room-lock { width: 27px; height: 33px; flex: 0 0 27px; }
+#kammelna-online .ko-room-occupants { font-size: 15px; color: #7e6542; min-height: 42px; overflow-wrap: anywhere; }
+#kammelna-online .ko-room-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: #96764b; margin: 12px 0 17px; }
+#kammelna-online .ko-room-card > .ko-button { width: 100%; }
+#kammelna-online .ko-form {
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: 22px;
+  border: 1px solid transparent;
+  border-image: url("assets/room-dialog-panel.png") 130 135 140 135 fill / 30px / 2px stretch;
+}
+#kammelna-online .ko-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; min-width: 0; }
+#kammelna-online .ko-field-label { font-size: 18px; font-weight: 700; }
+#kammelna-online .ko-input {
+  width: 100%; min-height: 50px; padding: 11px 15px;
+  border: 1px solid #ae8d5c; border-radius: 12px;
+  color: #513b21; background: #dcc5a0 url("assets/room-password-input.png") center / 100% 100% no-repeat;
+  font-size: 18px; line-height: 1.5; -webkit-user-select: text; user-select: text;
+}
+#kammelna-online .ko-input::placeholder { color: #8c724f; opacity: 1; }
+#kammelna-online select.ko-input { appearance: auto; padding-left: 28px; }
+#kammelna-online input[type="checkbox"] { width: 23px; height: 23px; margin: 0; accent-color: #729b32; flex: 0 0 23px; }
+#kammelna-online .ko-check { display: flex; align-items: center; gap: 11px; min-height: 48px; margin-bottom: 18px; cursor: pointer; }
+#kammelna-online .ko-check .ko-icon { width: 20px; height: 25px; flex-basis: 20px; }
+#kammelna-online .ko-hint { font-size: 14px; color: #886c45; line-height: 1.65; }
+#kammelna-online .ko-form > .ko-button { min-width: 205px; display: flex; margin: 25px auto 7px; }
+#kammelna-online .ko-room-details { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 19px 22px; margin-bottom: 17px; border: 1px solid transparent; border-image: url("assets/room-card-panel.png") 64 80 64 80 fill / 22px 26px stretch; }
+#kammelna-online .ko-room-details > div { flex: 1 1 200px; }
+#kammelna-online .ko-room-details h3 { margin: 0 0 6px; font-size: 27px; overflow-wrap: anywhere; }
+#kammelna-online .ko-room-details p { margin: 0; }
+#kammelna-online .ko-code { font-family: Tahoma, Arial, sans-serif; letter-spacing: 2px; color: #72502b; font-size: 19px; -webkit-user-select: all; user-select: all; }
+#kammelna-online .ko-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 22px 0; }
+#kammelna-online .ko-team { padding: 8px 19px 18px; border: 1px solid transparent; border-image: url("assets/room-create-panel.png") 143 175 243 175 fill / 35px 30px 40px stretch; text-align: center; }
+#kammelna-online .ko-team .ko-section-title { margin: 14px 0 16px; }
+#kammelna-online .ko-seat { min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7px; padding: 12px 0; }
+#kammelna-online .ko-seat + .ko-seat { border-top: 1px solid #ba9c6b55; }
+#kammelna-online .ko-avatar { width: 58px; height: 58px; flex: 0 0 58px; border: 3px solid #f4e6c9; border-radius: 50%; background: #dbc69e; }
+#kammelna-online .ko-seat .ko-avatar { width: 75px; height: 75px; flex-basis: 75px; }
+#kammelna-online .ko-seat-name { overflow-wrap: anywhere; font-size: 19px; }
+#kammelna-online .ko-seat-status { font-size: 13px; color: #8d7655; }
+#kammelna-online .ko-seat-status.ko-online { color: #5d7e2a; }
+#kammelna-online .ko-empty-seat { width: 75px; height: 75px; display: grid; place-items: center; background: url("assets/room-seat-empty.png") center / 100% 100% no-repeat; }
+#kammelna-online .ko-seat-plus { width: 27px; height: 27px; }
+#kammelna-online .ko-ranking-note, #kammelna-online .ko-capability-note { text-align: center; padding: 11px 16px; background: #ddcba670; border: 1px solid #b39c6d70; border-radius: 12px; font-size: 15px; }
+#kammelna-online .ko-own-code { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; padding: 17px; background: #fff4d475; border-radius: 15px; }
+#kammelna-online .ko-inline-form { display: flex; align-items: flex-end; gap: 17px; margin: 22px 0; }
+#kammelna-online .ko-inline-form .ko-field { flex: 1; margin: 0; }
+#kammelna-online .ko-inline-form .ko-button { margin-bottom: 2px; }
+#kammelna-online .ko-person-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 17px; border: 1px solid transparent; border-image: url("assets/room-card-panel.png") 64 80 64 80 fill / 20px 25px stretch; }
+#kammelna-online .ko-person-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
+#kammelna-online .ko-person-copy strong { font-size: 19px; }
+#kammelna-online .ko-person-copy small { color: #8b714b; font-size: 13px; }
+#kammelna-online .ko-person-row .ko-actions { margin: 0; gap: 10px; }
+#kammelna-online .ko-rankings { overflow-x: auto; border: 1px solid #bda16c; border-radius: 15px; background: #fff3d5b3; }
+#kammelna-online .ko-ranking-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 16px; }
+#kammelna-online .ko-ranking-table th { color: #fff2ce; background: #785e3d; padding: 12px 10px; font-weight: 400; }
+#kammelna-online .ko-ranking-table td { border-top: 1px solid #bba07150; padding: 13px 10px; overflow-wrap: anywhere; }
+#kammelna-online .ko-ranking-table td:nth-child(2), #kammelna-online .ko-ranking-table th:nth-child(2) { text-align: right; min-width: 105px; }
+#kammelna-online .ko-ranking-table .ko-you { background: #dce8bc; font-weight: 700; }
+#kammelna-online .ko-chat-tab[aria-pressed="true"] { border-image-source: url("assets/room-button-green.png"); border-image-slice: 87 102 95 102 fill; color: #3b5e15; }
+#kammelna-online .ko-messages { height: clamp(240px, 45dvh, 480px); overflow-y: auto; overscroll-behavior: contain; padding: 13px; border: 1px solid #c0a572; border-radius: 15px; background: #e4d1aa85; scrollbar-color: #a98a58 #e5cca1; }
+#kammelna-online .ko-message { width: fit-content; min-width: 180px; max-width: 88%; border: 1px solid #c8b083; border-radius: 15px 4px 15px 15px; background: #fff3d7; margin: 0 0 13px auto; padding: 11px 13px; }
+#kammelna-online .ko-message-own { margin-right: auto; margin-left: 0; border-radius: 4px 15px 15px 15px; background: #e6eccb; border-color: #b6c392; }
+#kammelna-online .ko-message-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #8b6b40; font-size: 12px; }
+#kammelna-online .ko-message-meta strong { font-size: 14px; overflow-wrap: anywhere; }
+#kammelna-online .ko-message-meta time { margin-right: auto; white-space: nowrap; }
+#kammelna-online .ko-message-meta .ko-button { min-height: 28px; border-image: none; padding: 2px 6px; background: transparent; font-size: 11px; }
+#kammelna-online .ko-message-text { margin: 5px 0 0; font-size: 17px; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+#kammelna-online .ko-chat-form { display: flex; align-items: center; gap: 13px; margin-top: 17px; }
+#kammelna-online .ko-chat-input { resize: vertical; min-height: 69px; max-height: 160px; }
+#kammelna-online .ko-chat-form > .ko-button { min-width: 88px; }
+#kammelna-online .ko-confirm-layer { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; background: #382711a6; padding: 22px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+#kammelna-online .ko-confirm { width: min(100%, 430px); max-height: 90%; overflow: auto; padding: 32px; border: 1px solid transparent; border-image: url("assets/room-dialog-panel.png") 130 135 140 135 fill / 32px / 0 stretch; box-shadow: 0 10px 45px #291b0b66; text-align: center; font-size: 19px; }
+#kammelna-online .ko-confirm .ko-actions { justify-content: center; margin: 23px 0 0; }
+@media (max-width: 620px) {
+  #kammelna-online { padding: max(7px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right)) max(7px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left)); font-size: 16px; }
+  #kammelna-online .ko-shell { border-radius: 19px; }
+  #kammelna-online .ko-header { min-height: 87px; padding: 8px 12px 13px; grid-template-columns: 80px minmax(0, 1fr) 80px; }
+  #kammelna-online .ko-title { font-size: 25px; }
+  #kammelna-online .ko-logo { width: 79px; height: 53px; }
+  #kammelna-online .ko-back { min-width: 0; font-size: 12px; padding: 7px 8px; gap: 4px; }
+  #kammelna-online .ko-back .ko-icon { width: 18px; height: 20px; flex-basis: 18px; }
+  #kammelna-online .ko-content { padding: 18px 16px 23px; }
+  #kammelna-online .ko-tabs { gap: 8px; padding: 5px 15px 13px; }
+  #kammelna-online .ko-tab { flex-direction: column; min-height: 61px; font-size: 12px; padding: 7px 3px; gap: 5px; }
+  #kammelna-online .ko-tab .ko-icon { width: 24px; height: 25px; flex-basis: 25px; }
+  #kammelna-online .ko-notice { margin: 12px 15px 0; padding: 9px 12px; font-size: 14px; }
+  #kammelna-online .ko-mode-choices { gap: 14px; }
+  #kammelna-online .ko-mode-choice { min-height: 227px; padding: 23px 13px; font-size: 22px; gap: 12px; }
+  #kammelna-online .ko-mode-choice .ko-icon { width: 60px; height: 66px; flex-basis: 66px; }
+  #kammelna-online .ko-mode-choice small { font-size: 13px; }
+  #kammelna-online .ko-room-list { grid-template-columns: 1fr; gap: 16px; }
+  #kammelna-online .ko-actions { gap: 11px; }
+  #kammelna-online .ko-actions > .ko-button { font-size: 15px; }
+  #kammelna-online .ko-form { padding: 18px; }
+  #kammelna-online .ko-field-label { font-size: 17px; }
+  #kammelna-online .ko-input { font-size: 16px; }
+  #kammelna-online .ko-room-details { padding: 16px; gap: 11px; }
+  #kammelna-online .ko-room-details > div { flex-basis: 100%; }
+  #kammelna-online .ko-room-details h3 { font-size: 23px; }
+  #kammelna-online .ko-teams { gap: 13px; }
+  #kammelna-online .ko-team { padding: 7px 11px 15px; }
+  #kammelna-online .ko-team .ko-section-title { font-size: 19px; }
+  #kammelna-online .ko-seat-name { font-size: 17px; }
+  #kammelna-online .ko-seat-status { font-size: 11px; }
+  #kammelna-online .ko-person-row { gap: 10px; padding: 14px; flex-wrap: wrap; }
+  #kammelna-online .ko-person-row .ko-avatar { width: 45px; height: 45px; flex-basis: 45px; }
+  #kammelna-online .ko-person-row .ko-actions { flex-basis: 100%; justify-content: flex-end; }
+  #kammelna-online .ko-person-copy strong { font-size: 17px; }
+  #kammelna-online .ko-inline-form { gap: 11px; }
+  #kammelna-online .ko-inline-form .ko-button { padding: 9px 12px; font-size: 15px; }
+  #kammelna-online .ko-own-code { gap: 11px; padding: 13px; }
+  #kammelna-online .ko-code { font-size: 17px; }
+  #kammelna-online .ko-ranking-table { font-size: 14px; }
+  #kammelna-online .ko-ranking-table th, #kammelna-online .ko-ranking-table td { padding: 11px 7px; }
+  #kammelna-online .ko-message { max-width: 96%; padding: 10px; }
+  #kammelna-online .ko-message-text { font-size: 16px; }
+  #kammelna-online .ko-chat-form { gap: 10px; }
+  #kammelna-online .ko-chat-form > .ko-button { min-width: 66px; padding: 9px 12px; }
+}
+@media (max-width: 350px) {
+  #kammelna-online .ko-header { grid-template-columns: 67px minmax(0, 1fr) 67px; }
+  #kammelna-online .ko-logo { width: 65px; }
+  #kammelna-online .ko-title { font-size: 22px; }
+  #kammelna-online .ko-mode-choices { grid-template-columns: 1fr; }
+  #kammelna-online .ko-mode-choice { min-height: 190px; }
+  #kammelna-online .ko-inline-form { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kammelna-online *, #kammelna-online *::before, #kammelna-online *::after { scroll-behavior: auto !important; }
+}

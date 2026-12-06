@@ -12,9 +12,10 @@ namespace Kammelna
     /// This presentation layer, the Arabic shaping helper and the bot policies
     /// are new reconstruction code.  The artwork, fonts, sounds, card tables and
     /// several scoring routines were recovered from the supplied 3.10.1 XAPK.
-    /// No server, account or purchase code is included or contacted.
+    /// Online tables render player-specific Cloud Code views; the browser owns authentication.
+    /// Offline games continue to use the local BalootEngine and their separate saved game.
     /// </summary>
-    public sealed class KammelnaGame : MonoBehaviour
+    public sealed partial class KammelnaGame : MonoBehaviour
     {
         private const string SaveKey = "kammelna.save.v1";
         private const string AppVersion = "3.10.1 · إعادة بناء WebGL";
@@ -69,6 +70,7 @@ namespace Kammelna
             _content = contentTransform != null ? contentTransform.GetComponent<RectTransform>() : _stage;
 
             ShowMenu();
+            NotifyNativeReady();
         }
 
         private static Font LoadFont(string path)
@@ -79,7 +81,7 @@ namespace Kammelna
 
         private void Update()
         {
-            if (_engine != null && _seatRings != null)
+            if ((_engine != null || _onlineActive) && _seatRings != null)
             {
                 _pulseTime += Time.unscaledDeltaTime;
                 float glow = 0.48f + 0.30f * Mathf.Sin(_pulseTime * 3.4f);
@@ -87,9 +89,11 @@ namespace Kammelna
                 {
                     Image ring = _seatRings[seat];
                     if (ring == null) continue;
-                    bool active = (_engine.Phase == BalootEngine.PhaseBidding ||
-                                   _engine.Phase == BalootEngine.PhasePlaying) &&
-                                  _engine.Turn == seat;
+                    bool active = _onlineActive
+                        ? _onlineRoom != null && _onlineRoom.game != null &&
+                          _onlineRoom.game.winner < 0 && _onlineRoom.game.turn == seat
+                        : (_engine.Phase == BalootEngine.PhaseBidding ||
+                           _engine.Phase == BalootEngine.PhasePlaying) && _engine.Turn == seat;
                     Color c = ring.color;
                     c.a = active ? glow : 0.20f;
                     ring.color = c;
@@ -97,6 +101,8 @@ namespace Kammelna
                     ring.rectTransform.localScale = new Vector3(scale, scale, 1f);
                 }
             }
+
+            UpdateOnlineClock();
 
             if (Input.GetMouseButtonDown(0) || Input.touchCount > 0)
                 _sound.ArmMusic();
@@ -129,6 +135,8 @@ namespace Kammelna
         {
             StopBots();
             _dynamic = null;
+            _tableBackground = null;
+            _onlineClockLabel = null;
             _soundButtonLabel = null;
             _seatRings = new Image[4];
             if (_content == null) return;
@@ -139,6 +147,9 @@ namespace Kammelna
         private void ShowMenu()
         {
             ResetView();
+            _onlineActive = false;
+            _onlineRoom = null;
+            _onlinePending = false;
             _engine = null;
             _busy = false;
             _choosingSuit = false;
@@ -311,6 +322,9 @@ namespace Kammelna
         // ------------------------------------------------------------------
         private void StartNewGame()
         {
+            _onlineActive = false;
+            _onlineRoom = null;
+            _onlinePending = false;
             int seed = unchecked((int)DateTime.UtcNow.Ticks) ^ Guid.NewGuid().GetHashCode();
             _engine = new BalootEngine(seed, 0);
             _choosingSuit = false;
@@ -324,6 +338,9 @@ namespace Kammelna
 
         private void ResumeGame(BalootEngine saved)
         {
+            _onlineActive = false;
+            _onlineRoom = null;
+            _onlinePending = false;
             if (saved == null) { ShowMenu(); return; }
             _engine = saved;
             _choosingSuit = false;
@@ -345,7 +362,7 @@ namespace Kammelna
         {
             RectTransform table = UiKit.NewRect(_content, "Table");
             UiKit.Stretch(table);
-            UiKit.FullImage(table, "Game Background", Art("Art/game-bg"), Color.white);
+            _tableBackground = UiKit.FullImage(table, "Game Background", WallpaperSprite(), Color.white);
 
             Image shade = UiKit.FullImage(table, "Table Shade", null,
                 new Color(0.16f, 0.08f, 0.03f, 0.08f));
@@ -380,65 +397,8 @@ namespace Kammelna
 
         private void BuildStatus()
         {
-            Image bar = UiKit.Panel(_dynamic, "Status Bar",
-                new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero,
-                new Vector2(1080f, 270f), new Color(0.13f, 0.072f, 0.032f, 0.945f), 0, false, false);
-
-            UiKit.Button(bar.transform, "Menu", "القائمة",
-                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -18f),
-                new Vector2(154f, 62f), new Color(0.91f, 0.77f, 0.48f, 0.16f), UiKit.Cream,
-                25, ReturnToMenu, false, 16, UiKit.BodyFont);
-
-            Button sound = UiKit.Button(bar.transform, "Sound", "الصوت",
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -18f),
-                new Vector2(154f, 62f), new Color(0.91f, 0.77f, 0.48f, 0.16f), UiKit.Cream,
-                25, ToggleSound, false, 16, UiKit.BodyFont);
-
-            // Opponent team (left in RTL reading, but scores are laid out as two ends).
-            Image opponentChip = UiKit.Panel(bar.transform, "Opponent Score",
-                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -96f),
-                new Vector2(296f, 146f), new Color(0.92f, 0.80f, 0.56f, 0.10f), 18, false, false);
-            UiKit.Label(opponentChip.transform, "Name", "الخصوم", 27, new Color(0.93f, 0.84f, 0.66f, 0.9f),
-                TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -12f), new Vector2(250f, 38f), UiKit.BodyFont, false);
-            UiKit.Label(opponentChip.transform, "Score", _engine.Score(1).ToString(), 56, UiKit.Cream,
-                TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -47f), new Vector2(250f, 84f), UiKit.DisplayFont);
-
-            Image myChip = UiKit.Panel(bar.transform, "My Score",
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -96f),
-                new Vector2(296f, 146f), new Color(0.94f, 0.72f, 0.25f, 0.17f), 18, false, false);
-            UiKit.Label(myChip.transform, "Name", "فريقك", 27, UiKit.Gold,
-                TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -12f), new Vector2(250f, 38f), UiKit.BodyFont, false);
-            UiKit.Label(myChip.transform, "Score", _engine.Score(0).ToString(), 56, UiKit.Gold,
-                TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -47f), new Vector2(250f, 84f), UiKit.DisplayFont);
-
-            string round = "الهدف 152 · الجولة " + Mathf.Max(1, _engine.RoundNumber);
-            UiKit.Label(bar.transform, "Target", round, 29, new Color(0.93f, 0.83f, 0.63f, 0.9f),
-                TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -105f), new Vector2(400f, 44f), UiKit.BodyFont);
-
-            UiKit.Label(bar.transform, "Contract", ContractLine(), 29, UiKit.Gold,
-                TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -157f), new Vector2(420f, 46f), UiKit.DisplayFont);
-
-            Image divider = UiKit.Image(bar.transform, "Divider", UiKit.White(), UiKit.Gold);
-            RectTransform dr = divider.rectTransform;
-            dr.anchorMin = new Vector2(0f, 0f);
-            dr.anchorMax = new Vector2(1f, 0f);
-            dr.pivot = new Vector2(0.5f, 0f);
-            dr.anchoredPosition = Vector2.zero;
-            dr.sizeDelta = new Vector2(0f, 3f);
-
-            // Small sound-state dot on the sound button.
-            if (!_sound.Enabled)
-            {
-                Image dot = UiKit.Image(sound.transform, "Off Dot", UiKit.Circle(), UiKit.Red);
-                UiKit.Place(dot.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f),
-                    new Vector2(-8f, -8f), new Vector2(15f, 15f));
-            }
+            BuildTableHeader(_engine.Score(0), _engine.Score(1), _engine.RoundNumber,
+                BalootEngine.WinningScore, ContractLine(), false);
         }
 
         private string ContractLine()
@@ -484,26 +444,30 @@ namespace Kammelna
                     }
                 }
 
-                Image ring = UiKit.Image(group, "Turn Ring", UiKit.Ring(), UiKit.Gold);
+                Image ring = UiKit.Image(group, "Turn Ring", Art("Art/Table/turn-ring") ?? UiKit.Ring(), Color.white);
                 UiKit.Place(ring.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                     new Vector2(0f, 4f), new Vector2(170f, 170f));
                 _seatRings[seat] = ring;
 
-                Image avatarBack = UiKit.Image(group, "Avatar Back", UiKit.Circle(),
-                    new Color(0.10f, 0.055f, 0.025f, 0.95f));
+                Image avatarBack = UiKit.Image(group, "Avatar Back", Art("Art/Table/avatar-holder") ?? UiKit.Circle(), Color.white);
                 UiKit.Place(avatarBack.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                     new Vector2(0f, 4f), new Vector2(142f, 142f));
 
+                avatarBack.gameObject.AddComponent<Mask>().showMaskGraphic = true;
                 Sprite avatarSprite = Art("Art/avatar" + (seat == 2 ? 1 : seat));
                 if (avatarSprite != null)
                 {
-                    Image avatar = UiKit.Image(group, "Avatar", avatarSprite, Color.white);
+                    Image avatar = UiKit.Image(avatarBack.transform, "Avatar", avatarSprite, Color.white);
                     UiKit.Place(avatar.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                        new Vector2(0f, 4f), new Vector2(132f, 132f));
+                        Vector2.zero, new Vector2(132f, 132f));
                     avatar.preserveAspect = true;
                     avatar.raycastTarget = false;
                 }
 
+                Image nameplate = UiKit.Card(group, "Nameplate", Art("Art/Table/nameplate"),
+                    new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, -12f),
+                    new Vector2(260f, 58f));
+                nameplate.preserveAspect = false;
                 string name = seat == 2 ? "شريكك" : (seat == 1 ? "خصم ١" : "خصم ٢");
                 Color nameColor = _engine.Bidder == seat ? UiKit.Gold : UiKit.Cream;
                 UiKit.Label(group, "Name", name, 28, nameColor, TextAnchor.MiddleCenter,
@@ -627,7 +591,7 @@ namespace Kammelna
 
         private void BuildHand()
         {
-            Image tray = UiKit.Panel(_dynamic, "Hand Tray",
+            Image tray = TablePanel(_dynamic, "Hand Tray",
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 62f),
                 new Vector2(1010f, 284f), new Color(0.10f, 0.055f, 0.025f, 0.58f), 34, false, false);
             tray.rectTransform.SetAsFirstSibling();
@@ -737,7 +701,7 @@ namespace Kammelna
 
             if (_choosingSuit)
             {
-                Image panel = UiKit.Panel(_dynamic, "Suit Panel",
+                Image panel = TablePanel(_dynamic, "Suit Panel",
                     new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -395f),
                     new Vector2(970f, 335f), new Color(0.14f, 0.078f, 0.036f, 0.97f), 26, true, true);
                 PopIn pop = panel.gameObject.AddComponent<PopIn>();
@@ -758,7 +722,7 @@ namespace Kammelna
                 for (int i = 0; i < suits.Count; i++)
                 {
                     int suit = suits[i];
-                    Button b = UiKit.Button(panel.transform, "Suit " + suit, "",
+                    Button b = TableButton(panel.transform, "Suit " + suit, "",
                         new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                         new Vector2(startX + i * (bw + suitGap), 8f), new Vector2(bw, 122f),
                         new Color(0.97f, 0.89f, 0.72f, 1f), UiKit.Brown, 1, () => ChooseSuit(suit),
@@ -774,14 +738,14 @@ namespace Kammelna
                         UiKit.BodyFont, false);
                 }
 
-                UiKit.Button(panel.transform, "Cancel", "رجوع",
+                TableButton(panel.transform, "Cancel", "رجوع",
                     new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 18f),
                     new Vector2(260f, 66f), new Color(0.88f, 0.79f, 0.62f, 0.20f), UiKit.Cream,
                     28, () => { _choosingSuit = false; RefreshAll(); }, false, 16, UiKit.BodyFont);
                 return;
             }
 
-            Image bidPanel = UiKit.Panel(_dynamic, "Bid Panel",
+            Image bidPanel = TablePanel(_dynamic, "Bid Panel",
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -420f),
                 new Vector2(970f, 246f), new Color(0.14f, 0.078f, 0.036f, 0.97f), 26, true, true);
             PopIn appear = bidPanel.gameObject.AddComponent<PopIn>();
@@ -794,10 +758,10 @@ namespace Kammelna
 
             int bidMask = _engine.BidMask();
             List<int> actions = new List<int>();
-            if ((bidMask & 1) != 0) actions.Add(BalootEngine.BidSun);
-            if ((bidMask & 2) != 0) actions.Add(BalootEngine.BidHokom);
-            if ((bidMask & 8) != 0) actions.Add(BalootEngine.BidAshkal);
-            if ((bidMask & 4) != 0) actions.Add(BalootEngine.BidPass);
+            if ((bidMask & (1 << BalootEngine.BidSun)) != 0) actions.Add(BalootEngine.BidSun);
+            if ((bidMask & (1 << BalootEngine.BidHokom)) != 0) actions.Add(BalootEngine.BidHokom);
+            if ((bidMask & (1 << BalootEngine.BidAshkal)) != 0) actions.Add(BalootEngine.BidAshkal);
+            if ((bidMask & (1 << BalootEngine.BidPass)) != 0) actions.Add(BalootEngine.BidPass);
 
             float width = actions.Count >= 4 ? 205f : (actions.Count == 3 ? 240f : 300f);
             float gap = 16f;
@@ -817,7 +781,7 @@ namespace Kammelna
                 string label = action == BalootEngine.BidSun ? "صن" :
                     action == BalootEngine.BidHokom ? "حكم" :
                     action == BalootEngine.BidAshkal ? "أشكال" : "تمرير";
-                UiKit.Button(bidPanel.transform, "Bid " + action, label,
+                TableButton(bidPanel.transform, "Bid " + action, label,
                     new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                     new Vector2(start + i * (width + gap), -24f), new Vector2(width, 100f),
                     bg, fg, 34, () => ChooseAction(action), true, 20, UiKit.DisplayFont);
@@ -834,7 +798,7 @@ namespace Kammelna
                 new Color(0.035f, 0.018f, 0.008f, 0.72f));
             dim.raycastTarget = true;
 
-            Image panel = UiKit.Panel(_dynamic, "Result Panel",
+            Image panel = TablePanel(_dynamic, "Result Panel",
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f),
                 new Vector2(940f, 1240f), new Color(0.12f, 0.068f, 0.032f, 0.985f), 30, true, true);
             PopIn pop = panel.gameObject.AddComponent<PopIn>();
@@ -894,20 +858,20 @@ namespace Kammelna
 
             if (over)
             {
-                UiKit.Button(panel.transform, "Again", "لعبة جديدة", new Vector2(0.5f, 1f),
+                TableButton(panel.transform, "Again", "لعبة جديدة", new Vector2(0.5f, 1f),
                     new Vector2(0.5f, 1f), new Vector2(0f, -790f), new Vector2(620f, 108f),
                     UiKit.Green, UiKit.Cream, 38, StartNewGame, true, 24, UiKit.DisplayFont);
             }
             else
             {
-                UiKit.Button(panel.transform, "Continue", "متابعة", new Vector2(0.5f, 1f),
+                TableButton(panel.transform, "Continue", "متابعة", new Vector2(0.5f, 1f),
                     new Vector2(0.5f, 1f), new Vector2(0f, -790f), new Vector2(620f, 108f),
                     UiKit.Green, UiKit.Cream, 38, ContinueRound, true, 24, UiKit.DisplayFont);
             }
 
-            UiKit.Button(panel.transform, "To Menu", "القائمة", new Vector2(0.5f, 1f),
+            TableButton(panel.transform, "To Menu", "القائمة", new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f), new Vector2(0f, -920f), new Vector2(420f, 80f),
-                new Color(0.90f, 0.81f, 0.65f, 0.18f), UiKit.Cream, 30, ReturnToMenu,
+                new Color(0.90f, 0.81f, 0.65f, 0.18f), UiKit.Cream, 30, OpenTableMenu,
                 false, 20, UiKit.BodyFont);
 
             UiKit.Label(panel.transform, "Footer", "الهدف 152 · إعادة بناء محلية دون اتصال", 20,
@@ -921,7 +885,7 @@ namespace Kammelna
             Color rowColor = highlight
                 ? new Color(0.94f, 0.72f, 0.25f, 0.16f)
                 : new Color(0.92f, 0.80f, 0.56f, 0.08f);
-            Image row = UiKit.Panel(parent, "Score Row " + team,
+            Image row = TablePanel(parent, "Score Row " + team,
                 new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, y),
                 new Vector2(850f, 142f), rowColor, 18, false, false);
 
@@ -999,7 +963,7 @@ namespace Kammelna
         private void KickBots()
         {
             StopBots();
-            if (_engine == null) return;
+            if (_onlineActive || _engine == null) return;
             if (_engine.Phase == BalootEngine.PhaseRoundReview ||
                 _engine.Phase == BalootEngine.PhaseGameOver) return;
             if (_engine.Turn == _engine.HumanSeat &&
@@ -1057,6 +1021,12 @@ namespace Kammelna
 
         private void ReturnToMenu()
         {
+            if (_onlineActive)
+            {
+                LeaveOnlineGame();
+                NotifyOnlineHome();
+                return;
+            }
             SaveGame();
             ShowMenu();
         }
@@ -1066,7 +1036,8 @@ namespace Kammelna
             _sound.Toggle();
             if (_soundButtonLabel != null)
                 UiKit.SetLabel(_soundButtonLabel, _sound.Enabled ? "الصوت: مفعل" : "الصوت: مغلق");
-            if (_dynamic != null && _engine != null) RefreshAll();
+            if (_onlineActive) RefreshOnlineTable();
+            else if (_dynamic != null && _engine != null) RefreshAll();
         }
 
         // ------------------------------------------------------------------
@@ -1074,7 +1045,7 @@ namespace Kammelna
         // ------------------------------------------------------------------
         private void SaveGame()
         {
-            if (_engine == null) return;
+            if (_onlineActive || _engine == null) return;
             try
             {
                 PlayerPrefs.SetString(SaveKey, _engine.SaveToString());
@@ -1140,6 +1111,12 @@ namespace Kammelna
         {
             if (string.IsNullOrEmpty(path)) return null;
             if (_sprites.TryGetValue(path, out Sprite cached)) return cached;
+            Sprite imported = Resources.Load<Sprite>(path);
+            if (imported != null)
+            {
+                _sprites[path] = imported;
+                return imported;
+            }
             Texture2D tex = Resources.Load<Texture2D>(path);
             if (tex == null)
             {

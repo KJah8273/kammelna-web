@@ -1,0 +1,282 @@
+{
+  "source": "Supplied recovery(1).zip, original 3.10.1 assets",
+  "layoutReferences": [
+    "Scenes/Phone/03 Game_Baloot.unity",
+    "Prefabs/Features/Room/Topbars - Controls/(Main Game) Topbar.prefab"
+  ],
+  "sprites": [
+    {
+      "file": "topbar.png",
+      "sprite": "Sprite/darkGrey_gradient_notch_2.asset",
+      "atlas": "Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (26) 1-b0cb838b.png",
+      "textureRect": [
+        2226,
+        0,
+        1080,
+        222
+      ],
+      "border": "x: 50, y: 67, z: 50, w: 15",
+      "sha256": "3b1fbb8952e068f7469ce43a4a87cd74e907cb53d58baf15ef3706215097654c"
+    },
+    {
+      "file": "score.png",
+      "sprite": "Sprite/grey_poked_notch.asset",
+      "atlas": "Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (30)-212ec58f.png",
+      "textureRect": [
+        0,
+        655,
+        1140,
+        648
+      ],
+      "border": "x: 567, y: 440, z: 553, w: 48",
+      "sha256": "cb1a793df4c049f5e0938f853d540f5218508b4b09ab65d21ff9862f456dca39"
+    },
+    {
+      "file": "panel.png",
+      "sprite": "Sprite/darkGrey_gradient_notch.asset",
+      "atlas": "Texture2D/sactx-1-4096x4096-ETC2-Multiple Bundles (6)-192f3b49.png",
+      "textureRect": [
+        2174,
+        897,
+        1080,
+        564
+      ],
+      "border": "x: 72, y: 24, z: 79, w: 525",
+      "sha256": "c07da4b02f94e2d9bbbf0dd74d7e43b233ed13a55abb27d4aefbe3e54bb3d462"
+    },
+    {
+      "file": "tray.png",
+      "sprite": "Sprite/darkGrey_deep_2.asset",
+      "atlas": "Texture2D/sactx-0-2048x2048-ETC2-Multiple Bundles (24) 1-fa4e3e4a.png",
+      "textureRect": [
+        206,
+        1814,
+        105,
+        106
+      ],
+      "border": "x: 15, y: 15, z: 15, w: 15",
+      "sha256": "505e47669d96bb35c145d3641eb35531ccf26bb951714e5c0073fcb8afe451ad"
+    },
+    {
+      "file": "button.png",
+      "sprite": "Sprite/grey_button_2.asset",
+      "atlas": "Texture2D/sactx-1-4096x2048-ETC2-Multiple Bundles (29)-a7958918.png",
+      "textureRect": [
+        927,
+        1840,
+        170,
+        180
+      ],
+      "border": "x: 50, y: 50, z: 50, w: 50",
+      "sha256": "9c966ea4d8db05ef26cb71a27db9b20a86d06f71d8de208320b0727c9b1c4162"
+    },
+    {
+      "file": "nameplate.png",
+      "sprite": "Sprite/darkGrey_notch_2.asset",
+      "atlas": "Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (23) 1-4376e077.png",
+      "textureRect": [
+        2322,
+        1613,
+        297,
+        69
+      ],
+      "border": "x: 28, y: 30, z: 28, w: 6",
+      "sha256": "cbcc41dbc9b4ba5491a15aa98c30f2c9bb8853f6a59ed7d26137ac3f1002d179"
+    },
+    {
+      "file": "bubble.png",
+      "sprite": "Sprite/black_oneCorner_panel.asset",
+      "atlas": "Texture2D/sactx-1-4096x4096-ETC2-Multiple Bundles (6)-192f3b49.png",
+      "textureRect": [
+        0,
+        3747,
+        202,
+        138
+      ],
+      "border": "x: 52, y: 52, z: 47, w: 42",
+      "sha256": "ea0c4e01e77960dc020434c3a4d435b52036f808b883312c1ba7f6eac1c9b0e3"
+    },
+    {
+      "file": "counter.png",
+      "sprite": "Sprite/white_silverBorders_panel_2.asset",
+      "atlas": "Texture2D/sactx-0-1024x1024-ETC2-Multiple Bundles (23)-b5f73a53.png",
+      "textureRect": [
+        764,
+        116,
+        134,
+        73
+      ],
+      "border": "x: 10, y: 10, z: 10, w: 10",
+      "sha256": "a0fa646270ff5ece5dec223eff5558e8ee48b291099e5adf42be4b6de782549e"
+    },
+    {
+      "file": "avatar-frame.png",
+      "sprite": "Sprite/rank_1_circular_rim.asset",
+      "atlas": "Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (23) 1-4376e077.png",
+      "textureRect": [
+        3544,
+        316,
+        192,
+        192
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "7dbc60246ea8f25683e7320a05bf5d5a6dbef7810e88a0c183cf6aeb1e7a8cc8"
+    },
+    {
+      "file": "turn-ring.png",
+      "sprite": "Sprite/ring_yellow_blackBorders.asset",
+      "atlas": "Texture2D/sactx-1-4096x4096-ETC2-Multiple Bundles (6)-192f3b49.png",
+      "textureRect": [
+        535,
+        2874,
+        132,
+        132
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "6288c9fc3926b66c70071ce786f3ae574a53a332a781a15850c5929868c63ab8"
+    },
+    {
+      "file": "avatar-holder.png",
+      "sprite": "Sprite/circle_white_panel_8.asset",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (27) 1-c2f1963a.png",
+      "textureRect": [
+        1441,
+        1705,
+        262,
+        262
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "a017a9da93626f61f2178d35a73906c1f43c40ab9bf2a1d0af0fd389ff1b0ab5"
+    },
+    {
+      "file": "icon-home.png",
+      "sprite": "Sprite/arrow_darkGrey_3.asset",
+      "atlas": "Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (26) 1-b0cb838b.png",
+      "textureRect": [
+        2226,
+        454,
+        43,
+        63
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "70c76bf1920865ec110f0153ca0989ee1fea6981ad82d0a0fc2066ecc6dd4725"
+    },
+    {
+      "file": "icon-sound.png",
+      "sprite": "Sprite/volume_darkGrey.asset",
+      "atlas": "Texture2D/sactx-2-2048x4096-ETC2-Multiple Bundles (62)-0e39f217.png",
+      "textureRect": [
+        1775,
+        249,
+        80,
+        69
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "7885d7f84b8dffe4624b87582cfb9a1b259ede8d6039ce4c54e2396d4d07bab4"
+    },
+    {
+      "file": "icon-chat.png",
+      "sprite": "Sprite/chat_black_2.asset",
+      "atlas": "Texture2D/sactx-0-2048x2048-ETC2-Multiple Bundles (25)-870cc12b.png",
+      "textureRect": [
+        0,
+        1487,
+        69,
+        59
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "395733bef7535f52252159bf6fe73616817e117b6dcfef2ec7b24d689e6605d2"
+    },
+    {
+      "file": "icon-settings.png",
+      "sprite": "Sprite/settings.asset",
+      "atlas": "Texture2D/sactx-0-2048x2048-ETC2-Multiple Bundles (25)-870cc12b.png",
+      "textureRect": [
+        122,
+        1373,
+        81,
+        84
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "303100838002225decc8a2d72fd93801dc59be55937078d4ee63d5825936105c"
+    },
+    {
+      "file": "dealer.png",
+      "sprite": "Sprite/dealer.asset",
+      "atlas": "Texture2D/sactx-1-4096x4096-ETC2-Multiple Bundles (6)-192f3b49.png",
+      "textureRect": [
+        269,
+        3480,
+        32,
+        37
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "9a0498399600c4e30440fdd012efed8e8e884914c8044d474c9185be51c6221c"
+    },
+    {
+      "file": "online-dot.png",
+      "sprite": "Sprite/circle_green_online_indicator.asset",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Multiple Bundles (21) 1-59b19b1f.png",
+      "textureRect": [
+        524,
+        3047,
+        105,
+        105
+      ],
+      "border": "x: 0, y: 0, z: 0, w: 0",
+      "sha256": "528ff744218097150e25a4bebdf4929390b29b919234116a6f7aa277c8f0b76b"
+    },
+    {
+      "file": "result-panel.png",
+      "sprite": "Sprite/darkGrey_gradient_notch_6_0.asset",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Read Write Enabled Sprites (Bundles)-fa87102d_0.png",
+      "textureRect": [
+        0,
+        3670,
+        1024,
+        251
+      ],
+      "border": "x: 64.474075, y: 0, z: 93.86667, w: 227.32076",
+      "sha256": "58fc56ebb1646054c93ec59e54ec233d820a3d90562081b6f850c57f986f3b41"
+    },
+    {
+      "file": "score-row.png",
+      "sprite": "Sprite/white_alpha_notch_3.asset",
+      "atlas": "Texture2D/sactx-1-4096x4096-ETC2-Multiple Bundles (6)-192f3b49.png",
+      "textureRect": [
+        3547,
+        2440,
+        84,
+        72
+      ],
+      "border": "x: 27, y: 32, z: 25, w: 12",
+      "sha256": "75f9f31c8f2274a43c16dbb40cd0aab706d928451d71dc295e0480988756e743"
+    },
+    {
+      "file": "button-confirm.png",
+      "sprite": "Sprite/green_button_8_0.asset",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Read Write Enabled Sprites (Bundles)-fa87102d_0.png",
+      "textureRect": [
+        998,
+        223,
+        899,
+        184
+      ],
+      "border": "x: 80, y: 80, z: 80, w: 80",
+      "sha256": "0f9425f8a7ad1428b414f48a98d06cbaf1c00ffe0d6b732c45b255a102641888"
+    },
+    {
+      "file": "button-cancel.png",
+      "sprite": "Sprite/red_button_5_0.asset",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Read Write Enabled Sprites (Bundles)-fa87102d_0.png",
+      "textureRect": [
+        1204,
+        3103,
+        366,
+        135
+      ],
+      "border": "x: 62.92388, y: 61.923878, z: 63.923897, w: 44.923866",
+      "sha256": "88366523037d99b6419af58308cbd7cf33773154574fabddf530bf12107de229"
+    }
+  ]
+}
