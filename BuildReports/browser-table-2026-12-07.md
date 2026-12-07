@@ -38,6 +38,20 @@ following version `20261207.8` changes that heading to dark brown and limits
 the angled white loss title to finished matches. Gameplay, services and native
 artifacts are unchanged by this contrast correction.
 
+## Publication reliability
+
+The contrast-only release passed its game checks twice in run 47882226503, but
+Pages publication exposed two artifact-discovery failures. The first attempt
+queried the artifact list before the new upload appeared. Retrying that job
+created a second artifact with the same default name, so deployment rejected
+the ambiguous pair.
+
+The workflow now gives each run attempt its own Pages artifact name and uses
+that same name for upload and deployment. A bounded authenticated read waits for
+exactly the newly uploaded artifact ID to be listed before deployment starts.
+The check rejects duplicates, the wrong ID, expired files and empty packages;
+it does not remove previous evidence or relax any game verification gate.
+
 ## Scope
 
 These checks establish the specific browser flows above. They do not establish

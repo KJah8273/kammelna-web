@@ -26,6 +26,8 @@ on:
       - 'tools/build-baloot-browser.py'
       - 'tools/check-table-game.cjs'
       - 'tools/check-interface-preferences.cjs'
+      - 'tools/wait-pages-artifact.py'
+      - 'tools/test-wait-pages-artifact.py'
       - 'server/kammelna-cloud.js'
       - 'server/kammelna-cloud.test.cjs'
       - '.github/workflows/pages.yml'
@@ -38,6 +40,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -49,6 +52,8 @@ jobs:
   deploy:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -68,6 +73,7 @@ jobs:
           python3 tools/prepare-webgl.py
           python3 tools/test-import-cloud-build.py
           python3 tools/test-web-shell-package.py
+          python3 tools/test-wait-pages-artifact.py
           python3 tools/build-baloot-browser.py --check
           node --test tools/check-table-game.cjs
           node --test tools/check-interface-preferences.cjs
@@ -148,10 +154,21 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Upload web files
+        id: pages_artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: Builds/WebGL
+
+      - name: Wait for the uploaded Pages package
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages_artifact.outputs.artifact_id }}
+        run: python3 tools/wait-pages-artifact.py
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
