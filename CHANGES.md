@@ -1,5 +1,24 @@
 # Continuation changes
 
+## 2026-12-07: reference table layout and connection recovery
+
+- Reworked the browser table around the observed gray reference surround,
+  compact session sidebar, larger card fan and recovered bottom tray. The wide
+  layout now includes a 1024 × 768 iPad-sized viewport.
+- Added working tray controls for sound, help/chat, scores and settings. Legal
+  bidding actions and card confirmation take the tray's action slot when needed.
+- Added distinct victory/loss styling, both teams' names and portraits, and
+  cumulative match scores to the result panel. Online turn rings use the real
+  server deadline; practice retains its untimed turns.
+- Recover up to two explicit temporary authentication failures while retaining
+  the saved identity. Expired credentials and uncertain anonymous network
+  failures are still reported without creating a replacement guest.
+- Expanded the real browser gates with exposed card touch regions, desktop and
+  tablet sidebar checks, all five result-panel sizes and narrowly verified
+  authentication recovery. HTTP failures remain recorded in the evidence.
+- This is a browser interface release. It retains the compiled Unity player
+  and its original manifest; it does not claim a new C# or native build.
+
 ## 2026-12-07: rebuilt online player published
 
 - Unity Build Automation #2 compiled source `bfe2691` with 426 passing Editor

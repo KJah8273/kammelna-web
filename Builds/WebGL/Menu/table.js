@@ -350,12 +350,14 @@
     refs.confirmLabel = el("span", ""); refs.confirm.append(refs.confirmLabel, button("العب الورقة", "confirm-card", "kt-primary"), button("إلغاء", "cancel-card", "kt-small"));
     refs.chat = button("دردشة", "chat", "kt-chat", "icon-chat.png");
     refs.sound = button("الصوت", "mute", "kt-sound", "icon-sound.png");
+    refs.tableControls = el("nav", "kt-table-controls"); refs.tableControls.setAttribute("aria-label", "أدوات الطاولة");
+    refs.tableControls.append(refs.chat, refs.sound, button("النتيجة", "scores", "kt-small"), button("إعدادات", "settings", "kt-small", "icon-settings.png"));
     refs.toast = el("p", "kt-toast"); refs.toast.hidden = true; refs.toast.setAttribute("role", "status");
     refs.round = el("section", "kt-round-result"); refs.round.hidden = true; refs.round.setAttribute("aria-label", "نتيجة التوزيعة");
-    board.append(refs.score, refs.contract, refs.turn, refs.actions, refs.hand, refs.handHint, refs.confirm, refs.chat, refs.sound, refs.round);
+    board.append(refs.score, refs.contract, refs.turn, refs.actions, refs.hand, refs.handHint, refs.confirm, refs.tableControls, refs.round);
     var sidebar = el("aside", "kt-sidebar"); sidebar.setAttribute("aria-label", "لوحة الجلسة");
     var sideControls = el("div", "kt-side-controls");
-    sideControls.append(button("الرئيسية", "home", "kt-small", "icon-home.png"), button("مساعدة", "help", "kt-small"), button("الصوت", "mute", "kt-small", "icon-sound.png"), button("إعدادات", "settings", "kt-small", "icon-settings.png"));
+    sideControls.append(button("الرئيسية", "home", "kt-small kt-home", "icon-home.png"), button("مساعدة", "help", "kt-small"), button("الصوت", "mute", "kt-small", "icon-sound.png"), button("إعدادات", "settings", "kt-small", "icon-settings.png"));
     refs.sideMode = el("div", "kt-side-mode"); refs.sideRound = el("span", "kt-side-round");
     var sideScore = button("", "scores", "kt-side-score"); sideScore.replaceChildren();
     refs.sideOurs = el("strong", "", "0"); refs.sideTheirs = el("strong", "", "0");
@@ -581,7 +583,8 @@
   }
   function renderActions() {
     refs.actions.replaceChildren();
-    if (game.phase === "roundEnd" || game.winner >= 0) return;
+    refs.tableControls.hidden = game.phase === "roundEnd" || game.winner >= 0 || !refs.confirm.hidden;
+    if (refs.tableControls.hidden) return;
     list(game.actions).filter(function (action) { return action.kind !== "card" && action.kind !== "eika"; }).forEach(function (action) {
       var node = button(action.label, "move", (action.kind === "pass" || action.kind === "accept" ? "" : "kt-primary") + " kt-bid-action");
       node.dataset.actionId = action.id; node.disabled = pending; refs.actions.appendChild(node);
@@ -591,6 +594,7 @@
     });
     if (pending) refs.actions.appendChild(el("span", "kt-pending", "جارٍ تنفيذ الحركة…"));
     if (prefs.play.sort === false && list(game.hand).length > 1) refs.actions.appendChild(button("ترتيب الورق", "order-hand", "kt-small kt-order-button"));
+    refs.tableControls.hidden = refs.actions.childElementCount > 0;
   }
   function phaseText() {
     if (game.winner >= 0) return game.winner === ownTeam() ? "فاز فريقك بالمباراة!" : "انتهت المباراة · حظاً أوفر";
@@ -605,10 +609,33 @@
     var showResult = game.phase === "roundEnd";
     refs.round.hidden = !showResult;
     if (!showResult) return;
-    var result = game.result || {}, key = JSON.stringify([mode, game.version, pending, localSeat]);
+    var result = game.result || {}, key = JSON.stringify([mode, mode === "practice" ? practiceId : room && room.matchId,
+      game.version, pending, localSeat, prefs.avatarUrl, players.map(function (player) { return player.name; })]);
     if (refs.round.dataset.key === key) return; refs.round.dataset.key = key; refs.round.replaceChildren();
     var won = game.winner >= 0, title = won ? game.winner === ownTeam() ? "مبروك الفوز!" : "حظاً أوفر" : "نتيجة التوزيعة " + game.handNumber;
-    refs.round.append(el("h2", "", title), el("p", "kt-result-reason", result.reason || "انتهت التوزيعة"));
+    var winningTeam = won ? game.winner : result.wins;
+    refs.round.dataset.outcome = winningTeam === ownTeam() ? "win" : winningTeam === 1 - ownTeam() ? "loss" : "draw";
+    refs.round.dataset.finished = String(won);
+    refs.round.setAttribute("aria-label", won ? "نتيجة المباراة" : "نتيجة التوزيعة");
+    refs.round.append(el("h2", "kt-result-banner", title), el("p", "kt-result-reason", result.reason || "انتهت التوزيعة"));
+    if (won) {
+      var teams = el("div", "kt-result-teams");
+      [ownTeam(), 1 - ownTeam()].forEach(function (team) {
+        var panel = el("section", "kt-result-team" + (team === game.winner ? " kt-result-team-winner" : ""));
+        panel.dataset.team = team === ownTeam() ? "us" : "them";
+        panel.setAttribute("aria-label", (team === ownTeam() ? "فريقك" : "الفريق الآخر") + (team === game.winner ? "، الفائز" : ""));
+        panel.appendChild(el("h3", "kt-result-team-title", team === ownTeam() ? "فريقك" : "الفريق الآخر"));
+        var members = el("div", "kt-result-team-players");
+        for (var seat = team; seat < 4; seat += 2) {
+          var member = el("div", "kt-result-player");
+          member.append(img(seat === localSeat ? safeImage(prefs.avatarUrl, asset("avatar-default.png")) : asset("avatar-default.png"), "kt-result-avatar"), el("span", "", person(seat).name));
+          members.appendChild(member);
+        }
+        panel.append(members, el("strong", "kt-result-team-score", game.score[team]));
+        teams.appendChild(panel);
+      });
+      refs.round.appendChild(teams);
+    }
     var rows = el("div", "kt-result-scores");
     rows.append(el("div", "", "لنا  " + (list(result.points)[ownTeam()] || 0)), el("div", "", "لهم  " + (list(result.points)[1 - ownTeam()] || 0)));
     refs.round.append(rows, el("p", "kt-result-total", "المجموع  " + game.score[ownTeam()] + " — " + game.score[1 - ownTeam()]));
@@ -669,8 +696,16 @@
   function updateClock() {
     if (!refs.clock) return;
     refs.clock.hidden = refs.sideClock.hidden = mode !== "online" || !room || !room.turnDeadline || !serverAt || !game || game.winner >= 0;
+    var remaining = refs.clock.hidden ? 0 : Math.max(0, room.turnDeadline - (serverAt + performance.now() - serverObservedAt));
+    refs.seats.forEach(function (seat, position) {
+      var timed = !refs.clock.hidden && game.phase !== "roundEnd" && relativeSeat(game.turn) === position;
+      seat.root.classList.toggle("kt-timed-turn", timed);
+      // Match the service's actual 60-second turn; practice has no deadline.
+      seat.root.style.setProperty("--kt-turn-progress", timed ? String(Math.min(1, remaining / 60000)) : "1");
+      seat.root.classList.toggle("kt-turn-urgent", timed && remaining <= 10000);
+    });
     if (refs.clock.hidden) return;
-    var left = Math.max(0, Math.ceil((room.turnDeadline - (serverAt + performance.now() - serverObservedAt)) / 1000));
+    var left = Math.ceil(remaining / 1000);
     [refs.clock, refs.sideClock].forEach(function (clock) { clock.textContent = left + " ث"; clock.classList.toggle("kt-clock-urgent", left <= 10); });
   }
 
@@ -699,7 +734,7 @@
   function chooseCard(card, eika) {
     var action = legalCardAction(game, card, eika);
     if (!action || pending) return false;
-    if (prefs.play.confirm || eika) { selectedCard = card; chosenEika = eika; renderHand(); return true; }
+    if (prefs.play.confirm || eika) { selectedCard = card; chosenEika = eika; renderHand(); renderActions(); return true; }
     return execute(action.id);
   }
 
@@ -792,7 +827,7 @@
     if (action === "order-hand") return openManualOrder();
     if (action === "order-move") return moveManualCard(node.dataset.orderCard, Number(node.dataset.direction));
     if (action === "confirm-card") { var chosen = legalCardAction(game, selectedCard, chosenEika); if (chosen) return execute(chosen.id); }
-    if (action === "cancel-card") { selectedCard = ""; renderHand(); return; }
+    if (action === "cancel-card") { selectedCard = ""; renderHand(); renderActions(); return; }
     if (action === "next-practice" && mode === "practice" && localGame.phase === "roundEnd" && localGame.winner < 0) {
       var next = engine.publicGame(localGame, localGame.turn).actions.find(function (entry) { return entry.kind === "next"; });
       if (next) { engine.play(localGame, localGame.turn, next.id); savePractice(); refreshPractice(); } return;

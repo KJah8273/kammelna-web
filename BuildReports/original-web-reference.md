@@ -28,6 +28,22 @@ profile, store, room, friends and ranking screenshots.
 - The original archive was opened and showed an empty saved-match state for
   the current reference session.
 
+## Continued in-match inspection
+
+The reference was reopened in the user's Brave browser on 7 December. A friendly
+table was entered, Sun was selected, and its five-card hand completed to eight.
+The review observed the legal-card highlighting and raised selection preview,
+the gray bottom action tray, the self portrait crossing its upper edge, the
+opponent card fans and the exit confirmation. The reference session was then
+closed through its exit control.
+
+At a 1440 × 895 browser viewport, the observed gray sidebar occupied roughly
+x=135–507 and the beige board x=523–1295, with y=20–869. The local eight-card fan
+spanned roughly x=660–1163 above a tray at y=755–869. These are observed desktop
+proportions, not measurements of a physical phone or tablet. The port keeps the
+player's selected recovered wallpaper and card design while adapting those
+proportions to available space.
+
 ## Verification boundary
 
 This review did not finish a reference-site match and therefore does not claim

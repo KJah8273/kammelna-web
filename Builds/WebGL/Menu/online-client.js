@@ -98,10 +98,20 @@
     authPromise = (async function () {
       var token = auth.sessionToken || readSession();
       if (!token && !allowAnonymous) throw serviceError('اختر اللعب عبر الإنترنت للاتصال أولاً.', 'SESSION_REQUIRED', 401);
-      var result = await postJson(AUTH_URL + (token ? 'session-token' : 'anonymous'), token ? { sessionToken: token } : {}, { ProjectId: PROJECT_ID, UnityEnvironment: ENVIRONMENT });
-      if (!result.ok) {
+      var result;
+      // A temporary authentication gateway failure must not strand a new
+      // player before polling can start. Share this bounded retry sequence
+      // through authPromise and retain the exact saved identity throughout.
+      // Do not repeat anonymous creation after an uncertain network timeout.
+      for (var attempt = 0; ; attempt++) {
+        result = await postJson(AUTH_URL + (token ? 'session-token' : 'anonymous'), token ? { sessionToken: token } : {}, { ProjectId: PROJECT_ID, UnityEnvironment: ENVIRONMENT });
+        if (result.ok) break;
         if (result.status === 401 || result.status === 403) throw serviceError('تعذّر استعادة حساب اللعب. يلزم تسجيل الدخول مجدداً.', 'SESSION_EXPIRED', result.status);
-        throw readableError('', result.status, result.retryAfterMs);
+        var error = readableError('', result.status, result.retryAfterMs);
+        var retryable = [429, 500, 502, 503, 504].indexOf(result.status) >= 0;
+        var wait = Math.max(attempt === 0 ? 1000 : 2500, error.retryAfterMs);
+        if (!retryable || attempt >= 2 || wait > 10000) throw error;
+        await new Promise(function (resolve) { setTimeout(resolve, wait); });
       }
       var data = result.data;
       if (typeof data.idToken !== 'string' || typeof data.sessionToken !== 'string' || typeof data.userId !== 'string') throw serviceError('ورد رد غير صالح من خدمة الدخول.', 'INVALID_AUTH_RESPONSE', 502);

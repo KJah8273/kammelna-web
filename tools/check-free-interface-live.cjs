@@ -274,7 +274,7 @@ async function controlBounds(selector, label, minimum = { width: 30, height: 30 
     return element.getClientRects().length && style.visibility !== "hidden" && style.display !== "none";
   }).map(element => {
     const rect = element.getBoundingClientRect();
-    let exposed = null;
+    let exposed = null, touchPatch = null;
     // Fanned cards overlap intentionally. A point must belong to this actual
     // control, not merely to its bounding box or a card painted above it.
     for (const y of [.5, .25, .75, .1, .9]) {
@@ -285,9 +285,26 @@ async function controlBounds(selector, label, minimum = { width: 30, height: 30 
       }
       if (exposed) break;
     }
+    // A single exposed pixel is insufficient for an overlapping card fan.
+    // Require a small contiguous patch sampled at its corners, edges and
+    // center; it must hit this card, not an adjacent card or bottom control.
+    if (element.dataset.card) {
+      const halfWidth = 10, halfHeight = 14;
+      const hitsCard = (x, y) => {
+        const hit = document.elementFromPoint(x, y);
+        return hit && (hit === element || element.contains(hit));
+      };
+      for (let y = rect.top + halfHeight + 2; y <= rect.bottom - halfHeight - 2 && !touchPatch; y += 8) {
+        for (let x = rect.left + halfWidth + 2; x <= rect.right - halfWidth - 2; x += 4) {
+          if ([-halfHeight, 0, halfHeight].every(dy => [-halfWidth, 0, halfWidth].every(dx => hitsCard(x + dx, y + dy)))) {
+            touchPatch = { x, y, width: halfWidth * 2, height: halfHeight * 2 }; exposed = { x, y }; break;
+          }
+        }
+      }
+    }
     return { text: element.getAttribute("aria-label") || element.textContent.trim(), card: element.dataset.card || null,
       action: element.dataset.ktAction || element.dataset.action || null,
-      rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom }, exposed };
+      rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom }, exposed, touchPatch };
   }));
   assert.ok(measured.length, label + ": no visible controls");
   const viewport = page.viewportSize();
@@ -296,6 +313,7 @@ async function controlBounds(selector, label, minimum = { width: 30, height: 30 
     assert.ok(control.rect.width >= minimum.width && control.rect.height >= minimum.height, detail + " is too small");
     assert.ok(control.rect.x >= -1 && control.rect.y >= -1 && control.rect.right <= viewport.width + 1 && control.rect.bottom <= viewport.height + 1, detail + " is clipped by the viewport");
     assert.ok(control.exposed, detail + " has no exposed touch point");
+    if (control.card) assert.ok(control.touchPatch, detail + " has no usable exposed card patch");
   }
   return measured;
 }
@@ -325,7 +343,8 @@ async function verifyResponsiveViewports() {
     { name: "phone-portrait", width: 390, height: 844 },
     { name: "phone-landscape", width: 844, height: 390 },
     { name: "tablet-portrait", width: 768, height: 1024 },
-    { name: "tablet-landscape", width: 1024, height: 768 }
+    { name: "tablet-landscape", width: 1024, height: 768 },
+    { name: "desktop", width: 1440, height: 900 }
   ];
   const measurements = [];
   for (const viewport of viewports) {
@@ -337,16 +356,37 @@ async function verifyResponsiveViewports() {
     const cards = await controlBounds(".kt-hand-card", name + " hand", { width: 44, height: 60 });
     assert.equal(cards.length, 8);
     const header = await controlBounds('.kt-header .kt-button, .kt-sidebar .kt-side-controls .kt-button', name + " table controls");
+    const normalFooter = await page.locator(".kt-table-controls").isVisible();
+    const footer = await controlBounds(normalFooter ? ".kt-table-controls .kt-button" : ".kt-actions .kt-button", name + " bottom controls");
+    if (normalFooter) assert.deepEqual(footer.map(control => control.action).sort(), ["chat", "mute", "scores", "settings"]);
+    const framing = await page.evaluate(() => {
+      const rectOf = selector => {
+        const element = document.querySelector(selector), rect = element.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom,
+          visible: !!element.getClientRects().length && getComputedStyle(element).display !== "none" };
+      };
+      return { stage: rectOf(".kt-stage"), board: rectOf(".kt-board"), sidebar: rectOf(".kt-sidebar"),
+        trayImage: getComputedStyle(document.querySelector(".kt-board"), "::after").backgroundImage };
+    });
+    if (name === "tablet-landscape" || name === "desktop") {
+      assert.ok(framing.sidebar.visible, name + ": landscape table needs its sidebar");
+      assert.ok(framing.sidebar.width >= 180, name + ": sidebar is too narrow for its controls");
+      assert.ok(framing.board.x >= framing.sidebar.right - 1, name + ": sidebar overlaps the playable board");
+      assert.ok(framing.stage.x <= 1 && framing.stage.right >= width - 1 && framing.stage.y <= 1 && framing.stage.bottom >= height - 1,
+        name + ": table stage does not fill the viewport");
+    }
+    assert.match(framing.trayImage, /table\/ui\/tray\.png/, name + ": recovered bottom tray artwork is missing");
     const chosen = cards.find(card => card.card === legalCard.card); assert.ok(chosen?.exposed);
     await page.touchscreen.tap(chosen.exposed.x, chosen.exposed.y);
     await page.locator('[data-kt-action="cancel-card"]').waitFor({ state: "visible" });
     await sameLiveHand(baseline, name + " card selection");
+    assert.equal(await page.locator(".kt-table-controls").isVisible(), false, "Card confirmation must replace the normal bottom controls");
     await controlBounds(".kt-confirm-card button", name + " confirmation");
     await page.locator('[data-kt-action="cancel-card"]').tap();
     await page.locator(".kt-confirm-card").waitFor({ state: "hidden" });
     await shot("viewport-" + name + "-table");
 
-    await page.locator('[data-kt-action="settings"]:visible').tap();
+    await page.locator('.kt-header [data-kt-action="settings"]:visible, .kt-sidebar [data-kt-action="settings"]:visible').tap();
     await page.locator('#kammelna-interface[data-page="settings"]').waitFor({ state: "visible" });
     await noHorizontalOverflow(name + " settings");
     await controlBounds(".ki-header .ki-back", name + " settings back");
@@ -366,7 +406,7 @@ async function verifyResponsiveViewports() {
     await page.locator("#kammelna-table").waitFor({ state: "visible" });
     await sameLiveHand(baseline, name + " settings return");
 
-    await page.locator(".kt-home:visible").tap();
+    await page.locator('[data-kt-action="home"]:visible').tap();
     await page.locator("#kammelna-lobby").waitFor({ state: "visible" });
     await noHorizontalOverflow(name + " lobby");
     const lobbyControls = await controlBounds('.kl-header-button, .kl-nav-button, .kl-play, .kl-resume', name + " lobby controls");
@@ -381,6 +421,8 @@ async function verifyResponsiveViewports() {
     await page.locator("#kammelna-table").waitFor({ state: "visible" });
     await sameLiveHand(baseline, name + " lobby resume");
     measurements.push({ ...viewport, cards: cards.length, minCardWidth: Math.min(...cards.map(card => card.rect.width)), tableButtons: header.length,
+      minExposedCardPatch: { width: 20, height: 28 }, framing,
+      footer: { kind: normalFooter ? "table-controls" : "legal-actions", buttons: footer.length },
       lobbyButtons: lobbyControls.length, settings, wallpaper, touchSelectionCancelled: true, exactHandPreserved: true });
   }
   await page.setViewportSize({ width: 709, height: 1536 });
@@ -392,7 +434,7 @@ async function verifyResponsiveViewports() {
 async function verifyReload() {
   const before = await page.evaluate(() => window.KammelnaTable.getSnapshot());
   assert.equal(before.game.turn, before.seat, "Save comparison waits at a stable human turn");
-  await page.locator(".kt-home:visible").click();
+  await page.locator('[data-kt-action="home"]:visible').click();
   await page.locator("#kammelna-table").waitFor({ state: "hidden" });
   await page.locator("#kammelna-lobby").waitFor({ state: "visible" });
   assert.equal(await page.evaluate(() => window.KammelnaTable.hasSave()), true);
@@ -415,7 +457,7 @@ async function verifyReload() {
 async function completeLocalMatch() {
   const deadline = Date.now() + 7 * 60 * 1000;
   const counts = { playerMoves: 0, cardClicks: 0, confirmedCards: 0, roundAdvances: 0 };
-  let previousVersion = -1, lastProgress = Date.now(), final;
+  let previousVersion = -1, lastProgress = Date.now(), final, normalFooterVerified = false;
   while (Date.now() < deadline) {
     const snapshot = await page.evaluate(() => window.KammelnaTable.getSnapshot());
     assert.ok(snapshot && snapshot.mode === "practice", "The actual local table disappeared");
@@ -436,6 +478,11 @@ async function completeLocalMatch() {
     const action = actions.find(item => item.kind === "sun") || actions.find(item => item.kind === "accept") ||
       actions.find(item => item.kind === "declare") || actions.find(item => item.kind === "card") || actions[0];
     if (action.kind === "card") {
+      if (!normalFooterVerified && await page.locator(".kt-table-controls").isVisible()) {
+        const controls = await controlBounds(".kt-table-controls .kt-button", "Normal footer at a stable player turn");
+        assert.deepEqual(controls.map(control => control.action).sort(), ["chat", "mute", "scores", "settings"]);
+        normalFooterVerified = true;
+      }
       const card = page.locator(`.kt-hand-card[data-card="${action.card}"]`);
       assert.equal(await card.isDisabled(), false); await card.click(); counts.cardClicks++;
       // Confirmation is a real player control; selecting alone must not play.
@@ -450,6 +497,7 @@ async function completeLocalMatch() {
     await page.waitForFunction(version => window.KammelnaTable.getSnapshot()?.game.version > version, game.version, { timeout: 5000 });
   }
   assert.ok(final, "A full local match did not finish within seven minutes");
+  assert.ok(normalFooterVerified, "Normal bottom controls were not reachable during a real human turn");
   assert.ok(counts.cardClicks >= 8, "No complete human hand was exercised");
   assert.equal(counts.confirmedCards, counts.cardClicks);
   assert.ok(final.game.history.length >= 1); assert.ok([0, 1].includes(final.game.winner));
@@ -458,15 +506,55 @@ async function completeLocalMatch() {
   assert.ok(archive.length >= 1); assert.deepEqual(archive[0].score, final.game.score);
   assert.equal(await page.evaluate(() => window.KammelnaTable.hasSave()), false, "A finished match must not show as resumable");
   assert.equal(await page.evaluate(() => window.KammelnaServices.getState().user), null);
+  const resultPresentation = await verifyFinishedResult(final);
   await shot("09-completed-local-match");
-  await page.locator(".kt-home:visible").click();
+  await page.locator('.kt-round-result [data-kt-action="home"]').click();
   await page.locator("#kammelna-lobby").waitFor({ state: "visible" });
   await page.locator('.kl-header-button[data-action="more"]').click();
   await page.locator("#ki-more-menu").getByRole("button", { name: "أرشيف اللعب", exact: true }).click();
   await page.locator('#kammelna-interface[data-page="archive"]').waitFor({ state: "visible" });
   assert.ok((await page.locator(".ki-body").innerText()).includes(String(final.game.score[0])));
   await shot("10-local-match-archive"); await closeInterface(); assertRuntime();
-  return { ...counts, version: final.game.version, winner: final.game.winner, score: final.game.score, completedRounds: final.game.history.length, archivedResults: archive.length };
+  return { ...counts, version: final.game.version, winner: final.game.winner, score: final.game.score, completedRounds: final.game.history.length, archivedResults: archive.length, normalFooterVerified, resultPresentation };
+}
+
+async function verifyFinishedResult(final) {
+  const ownTeam = final.seat % 2, outcome = final.game.winner === ownTeam ? "win" : "loss";
+  const result = page.locator(".kt-round-result");
+  assert.equal(await result.getAttribute("data-outcome"), outcome, "Result colors must follow the actual winning team");
+  assert.equal(await result.getAttribute("data-finished"), "true");
+  assert.equal(await result.locator(".kt-result-banner").isVisible(), true);
+  const teams = await result.locator(".kt-result-team").all();
+  assert.equal(teams.length, 2, "The match result must show both teams");
+  const expectedNames = [];
+  for (const positions of [[0, 2], [1, 3]]) expectedNames.push(await Promise.all(positions.map(position => page.locator(`.kt-seat-${position} .kt-player-name`).innerText())));
+  for (let i = 0; i < teams.length; i++) {
+    const names = await teams[i].locator(".kt-result-team-players .kt-result-player").allTextContents();
+    assert.equal(names.length, 2, "Each result team needs both player names");
+    assert.deepEqual(names.map(name => name.trim()).sort(), expectedNames[i].slice().sort());
+    assert.equal(Number(await teams[i].locator(".kt-result-team-score").innerText()), final.game.score[i === 0 ? ownTeam : 1 - ownTeam],
+      "Team result must show the actual cumulative score");
+  }
+  await page.waitForFunction(() => Array.from(document.querySelectorAll(".kt-result-team img")).every(image => image.complete && image.naturalWidth > 0));
+  const checked = [];
+  for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }, { width: 768, height: 1024 }, { width: 1024, height: 768 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await noHorizontalOverflow("Finished result " + viewport.width + "×" + viewport.height);
+    const bounds = await result.boundingBox(); assert.ok(bounds);
+    assert.ok(bounds.x >= -1 && bounds.y >= -1 && bounds.x + bounds.width <= viewport.width + 1 && bounds.y + bounds.height <= viewport.height + 1,
+      "Finished result leaves the viewport: " + JSON.stringify({ viewport, bounds }));
+    const resultActions = await page.locator(".kt-result-actions .kt-button").all();
+    assert.ok(resultActions.length >= 2, "The finished result needs replay/navigation controls");
+    for (const control of resultActions) {
+      await control.scrollIntoViewIfNeeded();
+      const action = await control.getAttribute("data-kt-action");
+      await controlBounds(`.kt-result-actions [data-kt-action="${action}"]`, "Finished result action " + action);
+    }
+    checked.push(viewport);
+    if (viewport.width === 390 || viewport.width === 844 || viewport.width === 1440) await shot("result-" + viewport.width + "x" + viewport.height);
+  }
+  await page.setViewportSize({ width: 709, height: 1536 });
+  return { outcome, cumulativeScore: final.game.score, namedPlayers: 4, viewports: checked, source: "actual completed local match" };
 }
 
 async function verifyNoWebgl(url) {

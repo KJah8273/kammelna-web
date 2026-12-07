@@ -4,7 +4,10 @@
   --kt-ink: #49331d;
   --kt-gold: #dab465;
   --kt-panel: #f1dfba;
-  --kt-card-width: clamp(46px, 15vw, 98px);
+  --kt-card-width: clamp(52px, 18vw, 126px);
+  --kt-fan-step: 3deg;
+  --kt-fan-rise: .8px;
+  --kt-tray-height: clamp(96px, 12vh, 126px);
   position: fixed;
   inset: 0;
   z-index: 14;
@@ -19,7 +22,7 @@
 .kt-root *, .kt-root *::before, .kt-root *::after { box-sizing: border-box; }
 .kt-root [hidden] { display: none !important; }
 .kt-stage {
-  width: 100%; height: 100%; max-width: 1400px; margin: auto; position: relative;
+  width: 100%; height: 100%; max-width: none; margin: auto; position: relative;
   isolation: isolate; overflow: hidden;
   padding: 0;
 }
@@ -30,20 +33,20 @@
   height: clamp(54px, 7.4vh, 74px); width: 100%; position: absolute; top: env(safe-area-inset-top); left: 0; z-index: 5;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 5px max(8px, env(safe-area-inset-right)) 7px max(8px, env(safe-area-inset-left));
-  background: linear-gradient(#665341e6, #382716f5); border-bottom: 1px solid #c5ab7878;
+  background: linear-gradient(#626362f5, #393a39fa); border-bottom: 1px solid #96968b;
   box-shadow: 0 3px 12px #160c084d;
 }
 .kt-mode { font-size: clamp(12px, 2.5vw, 17px); max-width: 32%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .92; }
 .kt-header-controls { display: flex; gap: 5px; }
 .kt-sidebar { display: none; }
 .kt-root .kt-button {
-  min-height: 44px; border: 1px solid #ae8c52; border-radius: 11px; padding: 8px 15px;
+  min-height: 44px; border: 1px solid #94958b; border-radius: 8px; padding: 8px 15px;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  color: #48321c; font: 600 16px KammelnaLobbyText, Tahoma, Arial, sans-serif;
-  background: linear-gradient(#fffef6, #e8d9b9); box-shadow: inset 0 1px #fff, 0 2px 3px #190f0733;
+  color: #49493f; font: 600 16px KammelnaLobbyText, Tahoma, Arial, sans-serif;
+  background: linear-gradient(#f7f7f0, #cbccc1); box-shadow: inset 0 1px #fff, 0 2px 3px #190f0733;
   cursor: pointer; text-shadow: none; line-height: 1.25; transition: filter .15s, transform .15s;
 }
-.kt-root .kt-button:hover { background: linear-gradient(#fff, #f7e6bd); filter: brightness(1.04); }
+.kt-root .kt-button:hover { background: linear-gradient(#fff, #e4e5db); filter: brightness(1.04); }
 .kt-root .kt-button:active { transform: translateY(1px); }
 .kt-root .kt-button:disabled { cursor: wait; opacity: .65; filter: grayscale(.25); }
 .kt-root button:focus-visible, .kt-root input:focus-visible { outline: 3px solid #f3d488; outline-offset: 4px; }
@@ -54,6 +57,12 @@
 .kt-icon { width: 20px; height: 20px; object-fit: contain; }
 .kt-home .kt-icon { width: 11px; height: 18px; }
 .kt-board { position: absolute; top: calc(clamp(54px, 7.4vh, 74px) + env(safe-area-inset-top)); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); left: env(safe-area-inset-left); z-index: 1; }
+.kt-board::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--kt-tray-height);
+  z-index: 0; pointer-events: none; border-radius: 12px 12px 0 0;
+  background: #414141 url("assets/table/ui/tray.png") center top / 100% 100% no-repeat;
+  box-shadow: 0 -2px 4px #17120c66;
+}
 .kt-root .kt-score {
   position: absolute; top: 1.4%; left: 50%; transform: translateX(-50%); z-index: 4;
   width: clamp(160px, 36vw, 260px); height: clamp(48px, 7vh, 70px); padding: 5px 15px;
@@ -74,7 +83,7 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(12px, 2.8vw, 16px);
 }
 .kt-seat { position: absolute; width: clamp(77px, 18vw, 135px); display: flex; align-items: center; flex-direction: column; z-index: 3; text-align: center; }
-.kt-seat-0 { bottom: 28%; left: 50%; transform: translateX(-50%); }
+.kt-seat-0 { bottom: calc(var(--kt-tray-height) - 42px); left: 54%; transform: translateX(-50%); }
 .kt-seat-1 { top: 39%; right: 2%; }
 .kt-seat-2 { top: 18%; left: 50%; transform: translateX(-50%); }
 .kt-seat-3 { top: 39%; left: 2%; }
@@ -87,15 +96,33 @@
   z-index: 2; pointer-events: none;
   box-shadow: 0 0 13px #bcf16ea8, inset 0 0 8px #f3ffed80; animation: kt-turn-pulse 1.8s ease-in-out infinite;
 }
+@supports (background: conic-gradient(#bce75c, #bce75c)) {
+  .kt-seat-active.kt-timed-turn .kt-portrait::after {
+    border: 0; background: conic-gradient(#c8f66f calc(var(--kt-turn-progress, 1) * 1turn), #211b1866 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    animation: none; box-shadow: none;
+  }
+  .kt-seat-active.kt-timed-turn.kt-turn-urgent .kt-portrait::after {
+    background: conic-gradient(#ef9b53 calc(var(--kt-turn-progress, 1) * 1turn), #211b1866 0);
+  }
+}
 .kt-dealer { position: absolute; width: 19px; height: 23px; bottom: -4px; left: -8px; z-index: 4; object-fit: contain; filter: drop-shadow(0 1px 1px #0008); }
 .kt-player-name {
   margin-top: 5px; max-width: 100%; min-width: 70px; height: 23px; line-height: 21px; padding: 0 10px;
-  border: 1px solid #c6a76a99; border-radius: 8px; color: #fff4da; background: #49351eee;
+  border: 1px solid #a6b5b9; border-radius: 6px; color: #f7f7ed; background: linear-gradient(#768287, #526169);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(12px, 2.8vw, 16px);
   box-shadow: 0 2px 4px #130a0750;
 }
 .kt-player-state { display: block; margin-top: 3px; font-size: clamp(9px, 2.2vw, 12px); color: #f0e5c9; text-shadow: 0 1px 3px #180b02; }
 .kt-seat-partner .kt-player-state { color: #d8f69e; }
+.kt-seat-0 {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: 24px 20px;
+  width: 168px; max-width: 70%; gap: 0 8px; direction: ltr; text-align: right; z-index: 8;
+}
+.kt-seat-0 .kt-portrait { width: 44px; height: 44px; grid-row: 1 / span 2; grid-column: 1; }
+.kt-seat-0 .kt-player-name { grid-column: 2; grid-row: 1; margin: 0; min-width: 0; font-size: 13px; }
+.kt-seat-0 .kt-player-state { grid-column: 2; grid-row: 2; margin: 0; align-self: center; font-size: 10px; }
 .kt-card-count { font: 10px Tahoma, sans-serif; color: #e8d7b4; margin-top: 3px; text-shadow: 0 1px 3px #000; }
 .kt-seat-cards { position: absolute; top: 37px; width: 56px; height: 44px; pointer-events: none; }
 .kt-seat-1 .kt-seat-cards { right: 100%; margin-right: 0; transform: rotate(-11deg); }
@@ -130,21 +157,21 @@
 .kt-side-clock { margin-right: 0; margin-inline-start: 6px; white-space: nowrap; }
 .kt-clock-urgent { background: #962b20; color: #fff; }
 .kt-actions {
-  position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%); width: 96%; max-width: 720px; z-index: 8;
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 96%; max-width: 720px; z-index: 9;
   display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px;
 }
 .kt-root .kt-bid-action { font-size: clamp(16px, 3.7vw, 22px); min-width: 66px; }
 .kt-pending { font-size: 13px; border-radius: 8px; background: #392919e8; padding: 7px 12px; }
 .kt-hand {
-  --count: 8; position: absolute; bottom: 4%; height: calc(var(--kt-card-width) * 1.48);
+  --count: 8; position: absolute; bottom: calc(var(--kt-tray-height) + 8px); height: calc(var(--kt-card-width) * 1.48);
   width: min(94%, 760px); left: 50%; transform: translateX(-50%); direction: ltr; z-index: 7;
   display: flex; justify-content: center; align-items: flex-end;
 }
 .kt-root .kt-hand-card {
   position: relative; width: var(--kt-card-width); height: calc(var(--kt-card-width) * 1.4713); min-height: 0;
   padding: 0; border: none; border-radius: 7px; color: inherit; background: none; flex: 0 0 var(--kt-card-width);
-  margin-left: calc(var(--kt-card-width) * -.25); transform-origin: 50% 120%;
-  transform: translateY(calc((var(--i) - (var(--count) - 1)/2) * (var(--i) - (var(--count) - 1)/2) * .7px)) rotate(calc((var(--i) - (var(--count) - 1)/2) * 1.8deg));
+  margin-left: calc(var(--kt-card-width) * -.46); transform-origin: 50% 120%;
+  transform: translateY(calc((var(--i) - (var(--count) - 1)/2) * (var(--i) - (var(--count) - 1)/2) * var(--kt-fan-rise))) rotate(calc((var(--i) - (var(--count) - 1)/2) * var(--kt-fan-step)));
   filter: drop-shadow(0 4px 4px #1a0d0966); transition: transform .18s, filter .18s;
   cursor: default; outline: none; touch-action: manipulation;
 }
@@ -165,24 +192,54 @@
 .kt-card-shortcut { position: absolute; bottom: 5px; left: 5px; width: 17px; height: 17px; display: none; align-items: center; justify-content: center; font: 10px Tahoma, sans-serif; background: #3a2b18b8; color: #fff; border-radius: 50%; }
 @media (hover: hover) and (pointer: fine) { .kt-card-shortcut { display: flex; } }
 .kt-hand-hint { position: absolute; bottom: .6%; width: 100%; text-align: center; font-size: 11px; margin: 0; color: #f1dfbd; text-shadow: 0 1px 3px #000; }
-.kt-confirm-card { position: absolute; bottom: 23%; left: 50%; transform: translateX(-50%); z-index: 12; display: flex; gap: 6px; align-items: center; width: max-content; max-width: 96%; padding: 8px; border: 1px solid #b48d4f; border-radius: 14px; background: #f1dfb9f7; box-shadow: 0 4px 14px #160c0766; color: #51371c; }
+.kt-confirm-card { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); z-index: 12; display: flex; gap: 6px; align-items: center; width: max-content; max-width: 96%; padding: 6px; border: 1px solid #b7b5a9; border-radius: 9px; background: #e4e1d6f7; box-shadow: 0 3px 9px #160c0766; color: #49483f; }
 .kt-confirm-card > span { font-size: 13px; padding: 0 3px; }
 .kt-root .kt-chat, .kt-root .kt-sound { position: absolute; bottom: 30%; z-index: 6; min-width: 45px; min-height: 43px; font-size: 11px; padding: 6px 9px; }
 .kt-root .kt-chat { right: 3%; }
 .kt-root .kt-sound { left: 3%; }
+.kt-table-controls { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; justify-content: center; gap: 5px; width: 96%; z-index: 9; }
+.kt-root .kt-table-controls .kt-button {
+  position: static; display: inline-flex; min-height: 44px; min-width: 44px; padding: 7px 10px; font-size: 12px;
+  border: 1px solid #85857d; border-radius: 6px; color: #48483f; background: linear-gradient(#f2f2eb, #c7c7bc);
+}
+.kt-table-controls .kt-icon { width: 18px; height: 18px; }
 .kt-muted .kt-sound { opacity: .7; }
 .kt-toast { position: absolute; top: 9%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92%; z-index: 30; padding: 12px 18px; border-radius: 14px; border: 1px solid #c7aa74; color: #443019; background: #fff0d1f5; box-shadow: 0 5px 22px #21160b60; text-align: center; font-size: 14px; line-height: 1.5; margin: 0; }
 .kt-round-result {
-  position: absolute; top: 39%; left: 50%; transform: translate(-50%, -50%); width: min(92%, 460px); z-index: 9;
-  border: 2px solid #d0b27c; border-radius: 22px; padding: 22px 17px 18px;
-  background: linear-gradient(135deg, #fff3d7fa, #e6cfa2fa); color: #50371c;
-  text-align: center; box-shadow: inset 0 0 0 4px #fff5de9c, 0 9px 30px #180d0a7a;
+  position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); width: min(94%, 620px); max-height: 88%; z-index: 10;
+  border: 2px solid #b7b2a5; border-radius: 18px; padding: 20px 17px 18px; overflow-y: auto;
+  background: #414141 url("assets/table/ui/panel.png") center / 100% 100% no-repeat; color: #f0eadc;
+  text-align: center; box-shadow: inset 0 0 0 3px #ffffff16, 0 10px 35px #180d0a9c;
+  overscroll-behavior: contain; scrollbar-width: thin;
 }
-.kt-round-result h2 { font-size: clamp(24px, 5vw, 32px); margin: 0 0 8px; color: #6c4c23; }
-.kt-result-reason { margin: 5px 0 15px; color: #846744; font-size: 15px; }
-.kt-result-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid #c4a879; border-bottom: 1px solid #c4a879; font: 700 23px KammelnaLobbyText, Tahoma, sans-serif; }
-.kt-result-scores > div:first-child { color: #4f7525; }
-.kt-result-total { font-size: 18px; margin: 15px 0; }
+.kt-round-result h2 { font-size: clamp(24px, 5vw, 36px); margin: 0 0 10px; color: #ffe2a2; }
+.kt-round-result .kt-result-banner {
+  margin: -9px -7px 14px; padding: 11px 12px; border: 1px solid #e0c27b; border-radius: 6px;
+  color: #4c3518; text-shadow: 0 1px #fff5d2;
+  background: linear-gradient(100deg, #ba8738, #ffe49e 18%, #f1cc76 50%, #ffe5a4 82%, #bb893b);
+  box-shadow: inset 0 1px #fff0bc, inset 0 -3px #8860253d, 0 3px 6px #0005;
+}
+.kt-round-result[data-outcome="loss"] .kt-result-banner {
+  border-color: #cc8e81; color: #fff1df; text-shadow: 0 1px #6b281e;
+  background: linear-gradient(100deg, #763a33, #b86352 25%, #a24d42 60%, #73372f);
+}
+.kt-round-result[data-outcome="draw"] .kt-result-banner {
+  border-color: #bfc1bc; color: #41413d; text-shadow: 0 1px #fff;
+  background: linear-gradient(100deg, #9a9e9b, #e1e2da 25%, #c6c9c1 65%, #91968f);
+}
+.kt-result-reason { margin: 5px 0 14px; color: #e4dcc9; font-size: 15px; line-height: 1.5; }
+.kt-result-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid #aaa38b66; border-bottom: 1px solid #aaa38b66; font: 700 23px KammelnaLobbyText, Tahoma, sans-serif; }
+.kt-result-scores > div:first-child { color: #d4ecab; }
+.kt-result-total { font-size: 18px; margin: 14px 0; color: #f3e5c1; }
+.kt-result-teams { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 12px 0; }
+.kt-result-team { min-width: 0; padding: 12px 8px; border: 1px solid #918e83; border-radius: 10px; background: linear-gradient(#585956, #30312e); box-shadow: inset 0 1px #ffffff30; }
+.kt-result-team > h3, .kt-result-team > p { margin: 0 0 8px; font-size: 18px; }
+.kt-result-team > strong, .kt-result-team-score { display: block; margin-top: 10px; font: 700 clamp(28px, 6vw, 46px) Tahoma, sans-serif; color: #f7d98d; text-shadow: 0 2px #181815; }
+.kt-result-team-players { display: flex; justify-content: center; gap: 9px; }
+.kt-result-team-players > div { display: flex; flex: 1; flex-direction: column; align-items: center; min-width: 0; gap: 5px; }
+.kt-result-team-players img { display: block; width: clamp(38px, 8vw, 68px); height: clamp(38px, 8vw, 68px); border: 2px solid #c9bb8e; border-radius: 50%; object-fit: cover; background: #e8dfca; box-shadow: 0 2px 4px #1118; }
+.kt-result-team-players span, .kt-result-team-players small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(11px, 2.5vw, 14px); color: #f3eedf; }
+.kt-result-team-winner { border-color: #e7c779; background: linear-gradient(#6d603c, #3e3828); }
 .kt-result-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .kt-result-actions p { font-size: 14px; margin: 4px; }
 .kt-modal-layer { position: absolute; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom)); background: #1a1009b8; backdrop-filter: blur(6px); }
@@ -226,51 +283,47 @@
   .kt-seat-2 .kt-seat-cards { margin-left: -1px; }
 }
 @media (max-aspect-ratio: 1/1) {
-  /* The live turn/timer occupies the footer instead of covering the own seat. */
-  .kt-turn-message { top: auto; bottom: 0; font-size: 13px; padding: 3px 10px; max-width: 94%; }
-  .kt-hand { bottom: 6%; }
-  .kt-hand-hint { display: none; }
+  .kt-turn-message { top: auto; bottom: calc(var(--kt-tray-height) + var(--kt-card-width) * 1.48 + 38px); font-size: 13px; padding: 4px 10px; max-width: 94%; }
+  .kt-hand-hint { bottom: calc(var(--kt-tray-height) + var(--kt-card-width) * 1.48 + 15px); left: 4%; width: 92%; font-size: 10px; z-index: 5; }
+  .kt-seat-0 .kt-bubble { bottom: 8px; top: auto; left: auto; right: calc(100% + 6px); }
 }
 @media (min-aspect-ratio: 1/1) {
-  .kt-root { --kt-card-width: clamp(54px, 8.3vw, 94px); }
+  .kt-root { --kt-card-width: clamp(62px, 10vw, 112px); }
   .kt-header { height: 51px; }
   .kt-board { top: calc(51px + env(safe-area-inset-top)); }
-  .kt-stage { max-width: 1400px; }
+  .kt-stage { max-width: none; }
   .kt-root .kt-score { left: 18%; top: 3%; width: clamp(150px, 21vw, 235px); height: 54px; }
   .kt-contract { left: auto; right: 5%; top: 4%; transform: none; max-width: 30%; }
   .kt-seat-2 { top: 1%; }
   .kt-seat-1 { right: 6%; top: 30%; }
   .kt-seat-3 { left: 6%; top: 30%; }
-  .kt-seat-0 { left: 28%; bottom: 7%; }
-  .kt-seat-0 .kt-portrait { width: 48px; height: 48px; }
-  .kt-seat-0 .kt-player-name { font-size: 12px; height: 21px; line-height: 19px; }
-  .kt-seat-0 .kt-player-state { font-size: 9px; }
   .kt-portrait { width: clamp(48px, 7vw, 78px); height: clamp(48px, 7vw, 78px); }
   .kt-seat { width: clamp(90px, 13vw, 140px); }
-  .kt-center { top: 43%; width: min(21vw, 215px); height: min(21vw, 215px); }
+  .kt-seat-0 { left: 54%; width: 168px; }
+  .kt-seat-0 .kt-portrait { width: 44px; height: 44px; }
+  .kt-center { top: 37%; width: min(21vw, 215px); height: min(21vw, 215px); }
   .kt-upcard-face { width: clamp(53px, 7vw, 83px); }
   .kt-deck-back { width: clamp(51px, 6.8vw, 81px); }
   .kt-played-card { width: clamp(48px, 6.5vw, 77px); left: calc(50% - clamp(48px, 6.5vw, 77px)/2); top: calc(50% - clamp(48px, 6.5vw, 77px)*.7356); }
-  .kt-hand { left: 58%; width: 64%; bottom: 3%; }
-  .kt-actions { bottom: 25%; left: 50%; width: 68%; }
-  .kt-turn-message { top: 59%; font-size: 15px; padding: 4px 13px; }
+  .kt-hand { left: 50%; width: 90%; }
+  .kt-turn-message { top: auto; bottom: calc(var(--kt-tray-height) + var(--kt-card-width) * 1.48 + 38px); font-size: 14px; padding: 4px 13px; }
+  .kt-hand-hint { left: 5%; width: 90%; bottom: calc(var(--kt-tray-height) + var(--kt-card-width) * 1.48 + 15px); font-size: 10px; z-index: 5; }
   .kt-seat-0 .kt-bubble { display: none; }
-  .kt-confirm-card { bottom: 25%; }
-  .kt-root .kt-chat { bottom: 8%; right: 4%; }
-  .kt-root .kt-sound { bottom: 8%; left: 4%; }
-  .kt-hand-hint { left: 26%; width: 64%; bottom: .2%; }
-  .kt-round-result { top: 40%; width: min(50%, 430px); padding: 16px; }
+  .kt-round-result { top: 46%; width: min(90%, 620px); }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
-  .kt-root { --kt-card-width: clamp(54px, 15vh, 66px); }
+  .kt-root { --kt-card-width: clamp(52px, 17vh, 72px); --kt-tray-height: 88px; }
   .kt-header { height: 45px; padding-top: 3px; padding-bottom: 3px; }
   .kt-root .kt-header .kt-button { min-height: 36px; font-size: 11px; padding: 6px 9px; }
   .kt-board { top: calc(45px + env(safe-area-inset-top)); }
+  .kt-board::after { left: 30%; right: 4%; border-radius: 12px 12px 0 0; }
   .kt-root .kt-score { height: 46px; top: 1%; }
   .kt-score-value { font-size: 24px; }
   .kt-portrait { width: 45px; height: 45px; }
-  .kt-seat-0 .kt-portrait { width: 39px; height: 39px; }
-  .kt-seat-0 { left: 24%; }
+  .kt-seat-0 { left: 63%; width: 158px; grid-template-columns: 38px minmax(0, 1fr); grid-template-rows: 22px 16px; bottom: 48px; }
+  .kt-seat-0 .kt-portrait { width: 38px; height: 38px; }
+  .kt-seat-0 .kt-player-name { height: 22px; line-height: 20px; font-size: 12px; }
+  .kt-seat-0 .kt-player-state { font-size: 9px; }
   .kt-seat-2 { top: 1%; }
   .kt-seat-1, .kt-seat-3 { top: 27%; }
   .kt-player-name { font-size: 12px; margin-top: 3px; }
@@ -278,76 +331,91 @@
   .kt-seat-cards { top: 15px; }
   .kt-card-count { display: none; }
   .kt-contract { font-size: 12px; }
-  .kt-center { top: 40%; height: 110px; width: 130px; }
+  .kt-center { left: 34%; top: 41%; height: 110px; width: 130px; }
   .kt-upcard-face { width: 45px; }
   .kt-deck-back { width: 43px; }
   .kt-played-card { width: 40px; left: calc(50% - 20px); top: calc(50% - 29px); }
   .kt-upcard-label { font-size: 10px; top: 85%; }
-  .kt-turn-message { top: 54%; left: 15%; max-width: 27%; width: max-content; font-size: 12px; }
-  .kt-actions { bottom: 34%; left: 58%; width: 65%; gap: 4px; }
-  .kt-root .kt-bid-action { min-height: 35px; font-size: 14px; min-width: 60px; padding: 7px 10px; }
-  .kt-hand { bottom: 2%; }
-  .kt-confirm-card { bottom: 34%; left: 58%; }
-  .kt-root .kt-chat, .kt-root .kt-sound { min-height: 36px; font-size: 10px; }
-  .kt-hand-hint { font-size: 9px; }
-  .kt-round-result { padding: 12px; width: min(53%, 400px); top: 43%; }
-  .kt-round-result h2 { font-size: 23px; }
+  .kt-turn-message { top: 65%; bottom: auto; left: 16%; max-width: 28%; width: max-content; font-size: 12px; }
+  .kt-actions, .kt-table-controls { bottom: 7px; left: 63%; width: 66%; gap: 4px; }
+  .kt-root .kt-bid-action { min-height: 36px; font-size: 14px; min-width: 60px; padding: 7px 10px; }
+  .kt-root .kt-table-controls .kt-button { min-height: 36px; font-size: 11px; padding: 6px 10px; }
+  .kt-hand { left: 63%; width: 66%; }
+  .kt-confirm-card { bottom: 6px; left: 63%; max-width: 66%; padding: 4px; }
+  .kt-confirm-card .kt-button { min-height: 36px; padding: 7px 10px; font-size: 13px; }
+  .kt-confirm-card > span { font-size: 11px; }
+  .kt-hand-hint { left: 3%; width: 27%; bottom: 10%; font-size: 10px; }
+  .kt-round-result { padding: 12px; width: min(90%, 640px); top: 46%; max-height: 88%; }
+  .kt-round-result h2 { font-size: 24px; }
   .kt-result-reason { font-size: 12px; margin-bottom: 8px; }
   .kt-result-scores { font-size: 20px; padding: 6px; }
   .kt-result-total { font-size: 15px; margin: 8px; }
-  .kt-round-result .kt-button { min-height: 34px; font-size: 13px; padding: 6px 10px; }
+  .kt-result-teams { gap: 8px; margin: 8px 0; }
+  .kt-result-team { padding: 8px; }
+  .kt-result-team-players img { width: 42px; height: 42px; }
+  .kt-round-result .kt-result-banner { margin-top: -3px; padding: 8px; }
+  .kt-round-result .kt-button { min-height: 36px; font-size: 13px; padding: 7px 10px; }
 }
-@media (min-width: 1050px) and (min-height: 600px) {
-  .kt-root { background: #d6c6aa; --kt-card-width: clamp(64px, 6.9vw, 99px); }
-  .kt-stage { background: linear-gradient(#c9bda9, #ac9879); }
-  .kt-background { left: 32%; right: 2%; top: 5%; bottom: 5%; width: 66%; height: 90%; border-radius: 28px; overflow: hidden; }
+/* The wide reference uses a gray session panel beside the full-height table.
+   Include 1024px iPads; compact landscape phones keep the top control strip. */
+@media (min-width: 900px) and (min-height: 600px) and (min-aspect-ratio: 1/1) {
+  .kt-root { background: #535353; --kt-card-width: clamp(88px, min(9vw, 14vh), 138px); --kt-fan-step: 4deg; --kt-fan-rise: 1.15px; }
+  .kt-stage { max-width: none; background: #535353; }
+  .kt-background { left: 32%; right: 1.2%; top: 2%; bottom: 2%; width: 66.8%; height: 96%; border-radius: 18px; overflow: hidden; }
   .kt-background img { object-fit: fill; }
-  .kt-table-veil { left: 32%; right: 2%; top: 5%; bottom: 5%; width: 66%; height: 90%; border-radius: 28px; border: 7px solid #f6e5c5; box-shadow: 0 3px 12px #57452e5c; background: linear-gradient(180deg, #1d140b28, #1d140b00 50%, #25170b78); }
+  .kt-table-veil { left: 32%; right: 1.2%; top: 2%; bottom: 2%; width: 66.8%; height: 96%; border-radius: 18px; border: 4px solid #e8dcc4; box-shadow: 0 2px 8px #15151566; background: linear-gradient(180deg, #1d140b15, #1d140b00 50%, #25170b40); }
   .kt-header { display: none; }
-  .kt-board { left: 32%; right: 2%; top: 5%; bottom: 5%; }
+  .kt-board { left: 32%; right: 1.2%; top: 2%; bottom: 2%; }
+  .kt-board::after { left: 16%; right: 16%; bottom: 4px; height: var(--kt-tray-height); border-radius: 12px; }
   .kt-sidebar {
-    position: absolute; left: 2%; top: 5%; bottom: 5%; width: 28.5%; display: flex; flex-direction: column; align-items: stretch;
-    padding: 12px; gap: 12px; border: 2px solid #867763; border-radius: 14px; color: #ece8de;
-    background: linear-gradient(#4e4a43, #34342f); box-shadow: inset 0 1px #a8a394, 0 3px 10px #56453060;
+    position: absolute; left: 1.2%; top: 2%; bottom: 2%; width: 29.6%; display: flex; flex-direction: column; align-items: stretch;
+    padding: 10px; gap: 10px; border: 1px solid #777773; border-radius: 9px; color: #ece8de;
+    background: #393939 url("assets/table/ui/panel.png") center / 100% 100% no-repeat;
+    box-shadow: inset 0 1px #9b9b97, 0 2px 5px #2226;
   }
-  .kt-side-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  .kt-root .kt-side-controls .kt-button { min-width: 0; min-height: 47px; padding: 5px 3px; border-color: #767269; background: linear-gradient(#ecebe2, #bdb9ab); font-size: 11px; display: flex; flex-direction: column; gap: 4px; border-radius: 6px; }
+  .kt-side-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .kt-root .kt-side-controls .kt-button { min-width: 0; min-height: 47px; padding: 5px 3px; border-color: #888780; background: linear-gradient(#f5f5ee, #c7c6bf); font-size: 11px; display: flex; flex-direction: column; gap: 4px; border-radius: 5px; }
   .kt-side-controls .kt-icon { width: 17px; height: 17px; }
-  .kt-side-mode { margin-top: 3px; background: #e9e6d9; color: #575345; font-size: 13px; padding: 9px; border-radius: 6px; text-align: center; }
-  .kt-side-round { display: block; text-align: center; font-size: 12px; color: #c5c1b3; }
-  .kt-root .kt-side-score { width: 100%; display: grid; grid-template-columns: 1fr 1fr; border-radius: 8px; min-height: 94px; padding: 7px; color: #dfdbcf; border: 1px solid #6e6c64; background: #302f2b; box-shadow: inset 0 1px 5px #0005; }
+  .kt-side-mode { margin-top: 1px; background: #deded7; color: #50504a; font-size: 13px; padding: 8px; border-radius: 5px; text-align: center; }
+  .kt-side-round { display: block; text-align: center; font-size: 12px; color: #d5d3c9; }
+  .kt-root .kt-side-score { width: 100%; display: grid; grid-template-columns: 1fr 1fr; border-radius: 7px; min-height: 94px; padding: 7px; color: #dfdbcf; border: 1px solid #77766d; background: #30302e; box-shadow: inset 0 1px 5px #0005; }
   .kt-side-score > span { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .kt-side-score > span:first-child { border-left: 1px solid #757165; }
+  .kt-side-score > span:first-child { border-left: 1px solid #77766c; }
   .kt-side-score small { font-size: 20px; color: #f7f2e5; }
-  .kt-side-score strong { font: 700 29px Tahoma, sans-serif; padding: 4px 13px; border-radius: 5px; background: #d4cfc2; color: #555046; min-width: 62px; box-shadow: inset 0 1px 2px #fff; }
+  .kt-side-score strong { font: 700 29px Tahoma, sans-serif; padding: 4px 13px; border-radius: 5px; background: #dad8cc; color: #515149; min-width: 62px; box-shadow: inset 0 1px 2px #fff; }
   .kt-side-contract { margin: 0; text-align: center; color: #e6d4ab; font-size: 15px; }
-  .kt-side-status { margin: 0; border: 1px solid #6e695d; border-radius: 7px; padding: 9px; background: #22231f50; color: #d8eabd; text-align: center; font-size: 14px; line-height: 1.5; }
-  .kt-side-log { flex: 1; min-height: 0; overflow-y: auto; padding: 5px; border-top: 1px solid #79746755; scrollbar-width: thin; scrollbar-color: #8f8878 #333; }
-  .kt-side-event { font-size: 13px; line-height: 1.7; margin: 6px 0; padding: 7px 9px; border-radius: 7px; background: #ffffff0a; }
+  .kt-side-status { margin: 0; border: 1px solid #73716a; border-radius: 6px; padding: 9px; background: #20211f55; color: #d8eabd; text-align: center; font-size: 14px; line-height: 1.5; }
+  .kt-side-log { flex: 1; min-height: 0; overflow-y: auto; padding: 5px; border-top: 1px solid #8d8a7f55; scrollbar-width: thin; scrollbar-color: #9b998e #333; }
+  .kt-side-event { font-size: 13px; line-height: 1.7; margin: 5px 0; padding: 7px 8px; border-radius: 5px; background: #ffffff09; }
   .kt-side-event strong { color: #d7c18f; font-weight: 600; }
-  .kt-root .kt-side-chat { background: #d6d1c4; color: #605a4d; font-size: 13px; border-radius: 6px; justify-content: flex-start; border-color: #898475; }
+  .kt-root .kt-side-chat { background: linear-gradient(#deded6, #bebfb7); color: #53534c; font-size: 13px; border-radius: 5px; justify-content: flex-start; border-color: #92938b; }
   .kt-root .kt-score, .kt-contract, .kt-root .kt-chat, .kt-root .kt-sound { display: none; }
-  .kt-seat-2 { top: 4%; }
-  .kt-seat-1 { right: 5%; top: 34%; }
-  .kt-seat-3 { left: 5%; top: 34%; }
-  .kt-seat-0 { left: 84%; bottom: 7%; }
-  .kt-seat { width: 118px; }
-  .kt-portrait, .kt-seat-0 .kt-portrait { width: 76px; height: 76px; }
-  .kt-player-name, .kt-seat-0 .kt-player-name { height: 26px; line-height: 24px; font-size: 15px; }
+  .kt-seat-2 { top: 11%; }
+  .kt-seat-1 { right: 5%; top: 30%; }
+  .kt-seat-3 { left: 5%; top: 30%; }
+  .kt-seat-0 { left: 55%; bottom: calc(var(--kt-tray-height) - 42px); width: 178px; }
+  .kt-seat { width: clamp(88px, 8.2vw, 124px); }
+  .kt-seat.kt-seat-0 { width: 178px; }
+  .kt-portrait { width: clamp(58px, 5.5vw, 83px); height: clamp(58px, 5.5vw, 83px); }
+  .kt-seat-0 .kt-portrait { width: 44px; height: 44px; }
+  .kt-player-name { height: 26px; line-height: 24px; font-size: 15px; }
+  .kt-seat-0 .kt-player-name { height: 24px; line-height: 22px; font-size: 13px; }
   .kt-player-state, .kt-seat-0 .kt-player-state { font-size: 11px; }
-  .kt-center { top: 43%; width: 240px; height: 240px; }
-  .kt-played-card { width: 93px; left: calc(50% - 46.5px); top: calc(50% - 68.5px); }
-  .kt-upcard-face { width: 105px; }
-  .kt-deck-back { width: 102px; }
+  .kt-center { top: 41%; width: clamp(190px, 20vw, 280px); height: clamp(190px, 20vw, 280px); }
+  .kt-played-card { width: clamp(81px, 7.8vw, 113px); left: calc(50% - clamp(81px, 7.8vw, 113px)/2); top: calc(50% - clamp(81px, 7.8vw, 113px)*.7356); }
+  .kt-upcard-face { width: clamp(90px, 8.8vw, 127px); }
+  .kt-deck-back { width: clamp(87px, 8.5vw, 123px); }
   .kt-turn-message { display: none; }
-  .kt-actions { bottom: 25%; width: 96%; }
-  .kt-hand { left: 43%; width: 70%; bottom: 6%; }
-  .kt-hand-hint { left: 8%; width: 70%; bottom: 2%; font-size: 12px; }
-  .kt-seat-2 .kt-seat-cards { top: -10px; left: 94%; }
-  .kt-seat-1 .kt-seat-cards { top: -20px; right: 50%; }
-  .kt-seat-3 .kt-seat-cards { top: -20px; left: 50%; }
-  .kt-opponent-card { width: 28px; height: 41px; left: calc(var(--i) * 4px); }
-  .kt-confirm-card { bottom: 25%; }
-  .kt-round-result { top: 42%; width: min(85%, 460px); padding: 22px; }
+  .kt-actions, .kt-table-controls { bottom: 12px; left: 50%; width: 68%; gap: 7px; }
+  .kt-root .kt-bid-action { min-height: 44px; min-width: 70px; font-size: clamp(16px, 1.6vw, 22px); }
+  .kt-hand { left: 50%; width: 86%; bottom: calc(var(--kt-tray-height) + 8px); }
+  .kt-hand-hint { left: 10%; width: 80%; bottom: calc(var(--kt-tray-height) + var(--kt-card-width) * 1.48 + 22px); font-size: 11px; color: #eeece3; text-shadow: 0 1px #222; z-index: 5; }
+  .kt-seat-2 .kt-seat-cards { top: -48px; left: 50%; transform: translateX(-50%); }
+  .kt-seat-1 .kt-seat-cards { top: -48px; right: 5%; transform: rotate(-7deg); }
+  .kt-seat-3 .kt-seat-cards { top: -48px; left: 5%; transform: rotate(7deg); }
+  .kt-seat-cards { width: 100px; height: 70px; }
+  .kt-opponent-card { width: 42px; height: 62px; left: calc(var(--i) * 6px); transform: rotate(calc((var(--i) - (var(--n) - 1)/2) * 4deg)); transform-origin: 50% 135%; }
+  .kt-confirm-card { bottom: 10px; left: 50%; max-width: 68%; }
+  .kt-round-result { top: 46%; width: min(88%, 660px); max-height: 88%; padding: 22px; }
   .kt-toast { left: 65%; max-width: 60%; }
 }

@@ -170,3 +170,58 @@ test('invalid saved identity never silently creates a replacement anonymous acco
   assert.equal(h.calls.length,1);assert.equal(h.calls[0].body.sessionToken,'existing-session');
   assert.equal(h.storage.get('kammelna-ugs-session-v1'),'existing-session');assert.equal(h.api.getState().user,null);
 });
+
+test('an explicit authentication gateway failure recovers once for concurrent session callers',async()=>{
+  let attempts=0;
+  const h=harness(call=>call.url.endsWith('/anonymous')&&attempts++===0?response(502,{}):null);
+  const one=h.api.ensureSession('ضيف'),two=h.api.ensureSession('ضيف');
+  await new Promise(setImmediate);
+  assert.equal(h.calls.length,1);assert.equal(h.api.getConnection().status,'connecting');
+  assert.equal(h.scheduled().length,1);assert.equal(h.scheduled()[0][1].ms,1000);
+  assert.equal(h.storage.size,0,'a failed response must not invent or save an identity');
+  await h.runTimer(h.scheduled()[0][0]);
+  const states=await Promise.all([one,two]);
+  assert.equal(states[0].user.id,'player-A');assert.equal(states[1].user.id,'player-A');
+  assert.equal(h.calls.filter(c=>c.url.endsWith('/anonymous')).length,2);
+  assert.equal(h.routes('/session').length,1);assert.equal(h.storage.get('kammelna-ugs-session-v1'),'session-1');
+  assert.equal(h.api.getConnection().status,'online');assert.equal(h.api.getConnection().lastError,null);
+  assert.equal(h.timers.size,0);
+});
+
+test('persistent authentication gateway failures stop after three attempts and preserve the saved identity',async()=>{
+  const h=harness(call=>call.url.endsWith('/session-token')?response(503,{}):null,{savedToken:'existing-session'});
+  const result=h.api.ensureSession('ضيف');
+  const rejected=assert.rejects(result,error=>error.code==='SERVICE_UNAVAILABLE'&&error.status===503);
+  for(const wait of [1000,2500]){
+    await new Promise(setImmediate);assert.equal(h.scheduled().length,1);assert.equal(h.scheduled()[0][1].ms,wait);
+    await h.runTimer(h.scheduled()[0][0]);
+  }
+  await rejected;
+  assert.equal(h.calls.length,3);assert.ok(h.calls.every(c=>c.url.endsWith('/session-token')&&c.body.sessionToken==='existing-session'));
+  assert.equal(h.storage.get('kammelna-ugs-session-v1'),'existing-session');assert.equal(h.api.getState().user,null);
+  assert.equal(h.api.getConnection().status,'offline');assert.equal(h.timers.size,0);
+});
+
+test('authentication rate limiting respects Retry-After before reusing the saved session',async()=>{
+  let attempts=0;
+  const h=harness(call=>call.url.endsWith('/session-token')&&attempts++===0?response(429,{}, {'Retry-After':'4'}):null,{savedToken:'existing-session'});
+  const result=h.api.ensureSession('ضيف');await new Promise(setImmediate);
+  assert.equal(h.calls.length,1);assert.equal(h.scheduled()[0][1].ms,4000);
+  await h.runTimer(h.scheduled()[0][0]);await result;
+  const authCalls=h.calls.filter(c=>c.url.includes('/authentication/'));
+  assert.equal(authCalls.length,2);assert.ok(authCalls.every(c=>c.url.endsWith('/session-token')&&c.body.sessionToken==='existing-session'));
+  assert.equal(h.api.getConnection().status,'online');assert.equal(h.timers.size,0);
+});
+
+test('a long authentication Retry-After is reported without an early retry',async()=>{
+  const h=harness(call=>call.url.endsWith('/anonymous')?response(429,{}, {'Retry-After':'45'}):null);
+  await assert.rejects(h.api.ensureSession('ضيف'),error=>error.code==='RATE_LIMITED'&&error.retryAfterMs===45000);
+  assert.equal(h.calls.length,1);assert.equal(h.timers.size,0);assert.equal(h.storage.size,0);
+});
+
+test('an uncertain anonymous network failure is not retried as another guest creation',async()=>{
+  const h=harness(call=>call.url.endsWith('/anonymous')?Promise.reject(new TypeError('response lost')):null);
+  await assert.rejects(h.api.ensureSession('ضيف'),error=>error.code==='NETWORK_ERROR');
+  assert.equal(h.calls.length,1);assert.equal(h.storage.size,0);assert.equal(h.timers.size,0);
+  assert.equal(h.api.getState().user,null);assert.equal(h.api.getConnection().status,'offline');
+});

@@ -20,12 +20,13 @@ const executablePath = process.env.CHROME_BIN || '/usr/bin/google-chrome';
 const runId = crypto.randomBytes(4).toString('hex');
 const password = 'table-' + crypto.randomBytes(12).toString('hex');
 const pages = [], contexts = [], secrets = [password];
-let browser, server, baseUrl;
+let browser, server, baseUrl, responseSequence = 0;
 const report = {
   startedAt: new Date().toISOString(), runId, passed: false,
   scope: 'Four default browser tables with real isolated UGS guest identities; private password room, actual Sun button, five actual legal card clicks, one full trick plus one next-trick card, redacted views, a real state update behind settings and room cleanup. No completed match, global chat, ranked result or physical-device claim.',
   clients: 4, nativeClients: 0, chromiumSandbox: true, browserDownloaded: false,
-  steps: [], screenshots: [], console: [], pageErrors: [], httpErrors: [], failedRequests: [], nativeRequests: [], cleanup: []
+  steps: [], screenshots: [], console: [], pageErrors: [], httpErrors: [], failedRequests: [], nativeRequests: [], cleanup: [],
+  authenticationResponses: [], authenticationSessions: [], recoveredAuthenticationErrors: []
 };
 function redact(value) {
   let text = typeof value === 'string' ? value : JSON.stringify(value);
@@ -41,7 +42,13 @@ async function step(name, operation) {
 function observe(page, client) {
   page.on('console', message => report.console.push({ client, type: message.type(), text: redact(message.text()) }));
   page.on('pageerror', error => report.pageErrors.push({ client, message: redact(error.message) }));
-  page.on('response', response => { if (response.status() >= 400) report.httpErrors.push({ client, status: response.status(), url: response.url() }); });
+  page.on('response', response => {
+    const observation = { client, sequence: ++responseSequence, at: Date.now(), method: response.request().method(), status: response.status(), url: response.url() };
+    if (observation.status >= 400) report.httpErrors.push(observation);
+    // Record metadata only, never request bodies, session tokens or responses.
+    if (observation.method === 'POST' && /^https:\/\/player-auth\.services\.api\.unity\.com\/v1\/authentication\/(?:anonymous|session-token)$/.test(observation.url))
+      report.authenticationResponses.push(observation);
+  });
   page.on('requestfailed', request => report.failedRequests.push({ client, url: request.url(), failure: request.failure()?.errorText || '' }));
   page.on('request', request => { if (new URL(request.url()).pathname.includes('/Build/')) report.nativeRequests.push({ client, url: request.url() }); });
 }
@@ -70,9 +77,36 @@ async function shot(page, name) {
 }
 function assertRuntime() {
   assert.deepEqual(report.pageErrors, [], 'Unexpected browser exception');
-  assert.deepEqual(report.httpErrors, [], 'Unexpected asset/service HTTP error');
+  const recovered = new Set();
+  for (const session of report.authenticationSessions) {
+    if (!session.succeeded) continue;
+    const responses = report.authenticationResponses.filter(item => item.client === session.client && item.sequence > session.startSequence && item.sequence <= session.endSequence);
+    if (responses.length < 2 || responses.length > 3) continue;
+    const last = responses[responses.length - 1];
+    if (last.status < 200 || last.status >= 300) continue;
+    const preceding = responses.slice(0, -1);
+    if (!preceding.every(item => item.url === last.url && [429, 500, 502, 503, 504].includes(item.status))) continue;
+    for (const item of preceding) recovered.add(item.sequence);
+  }
+  // Only this explicit ensureSession call's bounded auth retries can recover.
+  // Every error remains in the evidence; failures in assets, Cloud Code,
+  // expired sessions, uncertain network requests or later logins still fail.
+  report.recoveredAuthenticationErrors = report.httpErrors.filter(item => recovered.has(item.sequence));
+  assert.deepEqual(report.httpErrors.filter(item => !recovered.has(item.sequence)), [], 'Unexpected asset/service HTTP error');
   assert.deepEqual(report.failedRequests.filter(item => !/ERR_ABORTED/.test(item.failure)), [], 'Unexpected failed browser request');
   assert.deepEqual(report.nativeRequests, [], 'The default table must not download the Unity runtime');
+}
+async function createGuestSession(client) {
+  const session = { client, startSequence: responseSequence, startedAt: Date.now(), succeeded: false };
+  report.authenticationSessions.push(session);
+  try {
+    await pages[client].evaluate(name => window.KammelnaServices.ensureSession(name), `فحص طاولة ${runId} ${client + 1}`);
+    assert.ok((await state(pages[client])).user?.id, 'Authentication must establish a real guest identity');
+    session.succeeded = true;
+  } finally {
+    session.endSequence = responseSequence;
+    session.finishedAt = Date.now();
+  }
 }
 function assertPrivate(value) {
   if (!value || typeof value !== 'object') return;
@@ -140,7 +174,7 @@ async function main() {
       assertRuntime(); return { contexts: 4, nativeDownloads: 0, freshGuestsBeforeExplicitSession: 0 };
     });
     await step('four actual guests create and join a private password room', async () => {
-      for (let i = 0; i < 4; i++) await pages[i].evaluate(name => window.KammelnaServices.ensureSession(name), `فحص طاولة ${runId} ${i + 1}`);
+      for (let i = 0; i < 4; i++) await createGuestSession(i);
       const created = await request(pages[0], '/rooms/create', { name: `فحص طاولة ${runId}`, gameType: 'baloot', visibility: 'private', password });
       report.roomCode = created.room.code;
       for (let i = 1; i < 4; i++) await request(pages[i], '/rooms/join', { code: created.room.code, password });
@@ -216,7 +250,7 @@ async function main() {
       // hidden client, except when desktop is the current trick winner.
       const hiddenClient = actingClient === 0 ? 1 : 0;
       const hiddenPage = pages[hiddenClient], actingPage = pages[actingClient];
-      await hiddenPage.locator('#kammelna-table [data-kt-action="settings"]:visible').click();
+      await hiddenPage.locator('.kt-header [data-kt-action="settings"]:visible, .kt-sidebar [data-kt-action="settings"]:visible').click();
       await hiddenPage.locator('#kammelna-interface[data-page="settings"]').waitFor({ state: 'visible' });
       assert.equal(await hiddenPage.locator('#kammelna-table').isVisible(), false);
       assert.equal(await hiddenPage.evaluate(() => window.KammelnaTable.getSnapshot().game.version), 6);
