@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "browser-shell-overlay",
-  "packagedAtUtc": "2026-12-07T15:21:40.515221Z",
+  "packagedAtUtc": "2026-12-07T15:41:14.586885Z",
   "nativeBuildReused": true,
   "unityRebuiltThisRelease": false,
   "nativeExport": {
@@ -6672,11 +6672,11 @@
     },
     {
       "path": "Menu/interface.css",
-      "sizeBytes": 19128,
-      "sha256": "394bfe6a4f65d19f092f6419d8584a7f2711fbb5ee3304af6379395e38a2de5b",
+      "sizeBytes": 19562,
+      "sha256": "bafc35b7f9f943f1199f06be7c11f0b6649764cc3e6188ffbd0da6163e888ed6",
       "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/interface.css",
-      "sourceSizeBytes": 19128,
-      "sourceSha256": "394bfe6a4f65d19f092f6419d8584a7f2711fbb5ee3304af6379395e38a2de5b",
+      "sourceSizeBytes": 19562,
+      "sourceSha256": "bafc35b7f9f943f1199f06be7c11f0b6649764cc3e6188ffbd0da6163e888ed6",
       "transform": "identity"
     },
     {
@@ -6763,10 +6763,10 @@
     {
       "path": "index.html",
       "sizeBytes": 16872,
-      "sha256": "a4b5272b934c4614442c294eb29e9ca5cc1835f4cf87d8ee6ec0dc673a7368d4",
+      "sha256": "543d6413c2f97e4d55c0a26355d439bc39e245dc9fe22b6dbf3a48102b9562bf",
       "sourcePath": "Assets/WebGLTemplates/Kammelna/index.html",
       "sourceSizeBytes": 17070,
-      "sourceSha256": "dee6122865555b044c8a560eba7331114be3deaee2ee53645064eec19794fb59",
+      "sourceSha256": "751f9122c12539ca7c12d0b332609d30583c6af54bcd129c7fe55e3a15085a95",
       "transform": "unity-template-v1"
     }
   ],

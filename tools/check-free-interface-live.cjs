@@ -32,6 +32,7 @@ async function step(name, operation) {
     return details;
   } catch (error) {
     report.steps.push({ name, passed: false, durationMs: Date.now() - started, error: error.stack || error.message });
+    process.stderr.write(`FAIL ${name}\n${error.stack || error.message}\n`);
     throw error;
   }
 }
@@ -211,7 +212,24 @@ async function main() {
     assertRuntime(); report.passed = true;
   } catch (error) {
     report.error = error.stack || error.message; process.exitCode = 1;
-    if (page && !page.isClosed()) { try { await shot("failure"); } catch (_) {} }
+    if (page && !page.isClosed()) {
+      try {
+        report.failureLayout = await page.evaluate(() => ({
+          viewport: { width: innerWidth, height: innerHeight },
+          document: { scrollWidth: document.documentElement.scrollWidth, scrollHeight: document.documentElement.scrollHeight },
+          elements: Array.from(document.querySelectorAll('#kammelna-interface,.ki-shell,.ki-header,.ki-notice,.ki-body,.ki-footer,.ki-settings-column,.ki-switch,#kammelna-table,.kt-stage,.kt-hand,.kt-hand-card,.kl-stage,.kl-resume')).map(element => {
+            const style = getComputedStyle(element), rect = element.getBoundingClientRect();
+            return { tag: element.tagName, id: element.id, className: element.className, label: element.getAttribute('aria-label'), hidden: element.hidden,
+              rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom },
+              clientWidth: element.clientWidth, clientHeight: element.clientHeight, scrollWidth: element.scrollWidth, scrollHeight: element.scrollHeight,
+              scrollTop: element.scrollTop, scrollLeft: element.scrollLeft,
+              style: { display: style.display, height: style.height, minHeight: style.minHeight, maxHeight: style.maxHeight,
+                overflowX: style.overflowX, overflowY: style.overflowY, gridRow: style.gridRow, gridTemplateRows: style.gridTemplateRows } };
+          })
+        }));
+      } catch (diagnosticError) { report.failureLayoutError = diagnosticError.message; }
+      try { await shot("failure"); } catch (_) {}
+    }
   } finally {
     if (noWebglContext) await noWebglContext.close().catch(() => {});
     if (context) await context.close().catch(() => {});
