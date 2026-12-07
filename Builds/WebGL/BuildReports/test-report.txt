@@ -1,0 +1,18 @@
+Kammelna Baloot WebGL reconstruction â€” deterministic tests
+Unity 6000.3.8f1 Â· 2026-12-06T20:20:43.2855146Z
+
+PASS  Native-verified rank and point fixtures â€” port values match fixtures verified from the original 3.10.1 ARM64 library
+PASS  Auction masks and two-pass redeal â€” first/second round masks behave as reconstructed
+PASS  Recovered second-round Hokom predicates â€” fixtures follow readable ace/product/card-count branches in recovered CheckIfAiCouldBuyHokom2
+PASS  Project discovery and scoring â€” runs, quartets and Sun/Hokom divisors match reconstruction
+PASS  Baloot declaration â€” baloot ownership and sequence-versus-quartet declaration priority
+PASS  Round scoring arithmetic â€” Sun, Hokom, four-aces declaration, kaboot and baloot arithmetic
+PASS  Save/load round trip â€” checksummed save survives reload and rejects corruption
+PASS  Save restoration through every deal phase â€” Sun, Hokom and Ashkal survive save/load during bidding, play, trick review and round review
+PASS  Invalid state cannot be restored â€” broken RNG, contract, deck, turn and trick states fail safely before resume
+PASS  Test report preserves failure state â€” suite flags agree with failed assertions
+PASS  Arabic shaping and bidi â€” shaping produces visual-order presentation forms
+PASS  Recovered asset presence â€” all expected recovered resources are present
+PASS  Full deterministic games â€” four complete games reached 152 with validation
+
+checks=394 failures=0

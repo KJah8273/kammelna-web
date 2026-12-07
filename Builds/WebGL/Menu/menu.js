@@ -17,6 +17,23 @@
   var resizeObserver = null;
   var PROFILE_KEY = "kammelna.lobby.name.v1";
   var MUTE_KEY = "kammelna.lobby.muted.v1";
+  var WALLPAPER_KEY = "kammelna.wallpaper.v1";
+  var selectedWallpaperId = "classic";
+  var previewWallpaperId = "classic";
+  var previewOrientation = "portrait";
+  var wallpaperQueue = Promise.resolve();
+  var wallpaperRevision = 0;
+  var wallpaperPending = 0;
+  var socialPending = {};
+  var connectionStatus = "لعب محلي";
+  var profileState = { name: "لاعب ضيف", friendCode: "", wins: 0, games: 0, online: false };
+  var wallpapers = [
+    { id: "classic", name: "الطاولة الأصلية" },
+    { id: "majlis", name: "المجلس" },
+    { id: "bait-shaar", name: "بيت الشعر" },
+    { id: "garden", name: "الحديقة" },
+    { id: "abha", name: "جبال أبها" }
+  ];
 
   function readPreference(key, fallback) {
     try { return window.localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
@@ -32,6 +49,71 @@
 
   function asset(name, className, alt) {
     return '<img data-asset="' + name + '" class="' + (className || "") + '" alt="' + (alt || "") + '" draggable="false">';
+  }
+
+  function assetBase() {
+    var base = options.assetsBase || "Menu/assets/";
+    return base.slice(-1) === "/" ? base : base + "/";
+  }
+
+  function hydrateAssets(parent) {
+    parent.querySelectorAll("img[data-asset]").forEach(function (img) {
+      img.src = assetBase() + img.getAttribute("data-asset");
+    });
+  }
+
+  function wallpaperById(id) {
+    return wallpapers.filter(function (item) { return item.id === id; })[0] || null;
+  }
+
+  function wallpaperSelection(id) {
+    var item = wallpaperById(id) || wallpapers[0];
+    var base = assetBase() + "wallpapers/" + item.id;
+    return {
+      id: item.id,
+      name: item.name,
+      portraitUrl: base + "-phone.png",
+      landscapeUrl: base + "-tablet.png",
+      previewUrl: base + "-thumb.webp"
+    };
+  }
+
+  function updateWallpaperShortcut() {
+    if (!root) return;
+    var selected = wallpaperSelection(selectedWallpaperId);
+    root.querySelector(".kl-wallpaper-current").textContent = selected.name;
+    var thumbnail = root.querySelector(".kl-wallpaper-thumbnail");
+    thumbnail.src = selected.previewUrl;
+    thumbnail.alt = selected.name;
+  }
+
+  function setProfile(profile) {
+    profile = profile || {};
+    if (Object.prototype.hasOwnProperty.call(profile, "name")) profileState.name = cleanName(profile.name) || "لاعب ضيف";
+    if (Object.prototype.hasOwnProperty.call(profile, "friendCode")) profileState.friendCode = String(profile.friendCode || "").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, "").slice(0, 32);
+    ["wins", "games"].forEach(function (key) {
+      if (Object.prototype.hasOwnProperty.call(profile, key)) {
+        var count = Number(profile[key]);
+        profileState[key] = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+      }
+    });
+    if (typeof profile.online === "boolean") profileState.online = profile.online;
+    if (!root) return;
+    root.querySelector(".kl-player-name").textContent = profileState.name;
+    var friendCode = root.querySelector(".kl-friend-code");
+    friendCode.hidden = !profileState.friendCode || !profileState.online;
+    friendCode.querySelector("b").textContent = profileState.friendCode;
+    ["wins", "games"].forEach(function (key) {
+      var statistic = root.querySelector(".kl-stat-" + key);
+      statistic.querySelector("b").textContent = String(profileState[key]);
+      statistic.setAttribute("aria-label", (key === "wins" ? "الانتصارات: " : "المباريات: ") + profileState[key]);
+    });
+    root.querySelector(".kl-rank").textContent = profileState.games > 0 ? "لاعب" : "جديد";
+  }
+
+  function setConnectionStatus(message) {
+    connectionStatus = String(message || "لعب محلي").slice(0, 160);
+    if (root) root.querySelector(".kl-mode-note").textContent = connectionStatus;
   }
 
   function resize() {
@@ -82,12 +164,14 @@
     lastFocus = null;
   }
 
-  function dialog(title, content, actions) {
+  function dialog(title, content, actions, kind) {
     var layer = root.querySelector(".kl-dialog-layer");
     if (layer.hidden) lastFocus = document.activeElement;
     root.querySelector(".kl-viewport").setAttribute("inert", "");
     root.querySelector(".kl-dialog-title").textContent = title;
     root.querySelector(".kl-dialog-body").innerHTML = content;
+    root.querySelector(".kl-dialog").classList.toggle("kl-dialog-shop", kind === "shop");
+    hydrateAssets(root.querySelector(".kl-dialog-body"));
     var actionRow = root.querySelector(".kl-dialog-actions");
     actionRow.textContent = "";
     (actions || [{ label: "حسناً", action: closeDialog, primary: true }]).forEach(function (item) {
@@ -104,7 +188,7 @@
   }
 
   function unavailable(title) {
-    dialog(title, '<p>غير متاح في النسخة الحالية</p><p class="kl-small-note">يمكنك الآن لعب بلوت محلياً مع اللاعبين الآليين من زر «العب بلوت».</p>');
+    dialog(title, '<p>غير متاح في النسخة الحالية</p><p class="kl-small-note">يمكنك فتح الجلسات أو اختيار التدريب المحلي من زر «العب بلوت».</p>');
   }
 
   function runtimeUnavailable() {
@@ -116,14 +200,37 @@
   }
 
   function profile() {
-    dialog("اسم اللاعب", '<label class="kl-profile-label" for="kl-player-input">كيف تحب أن يظهر اسمك؟</label><input id="kl-player-input" class="kl-profile-input" maxlength="20" autocomplete="nickname" enterkeyhint="done"><p class="kl-profile-error" role="status"></p><p class="kl-small-note">اسم محلي لواجهة البداية على هذا الجهاز. لا يرتبط بحساب كملنا.</p>', [
+    var saving = false;
+    dialog("اسم اللاعب", '<label class="kl-profile-label" for="kl-player-input">كيف تحب أن يظهر اسمك؟</label><input id="kl-player-input" class="kl-profile-input" maxlength="20" autocomplete="nickname" enterkeyhint="done"><p class="kl-profile-error" role="status"></p><p class="kl-small-note">اسمك في هذه النسخة. لا يرتبط بحساب في تطبيق كملنا الأصلي.</p>', [
       { label: "حفظ", primary: true, action: function () {
-        var name = cleanName(root.querySelector(".kl-profile-input").value);
-        if (!name) { root.querySelector(".kl-profile-error").textContent = "اكتب اسماً أولاً."; return; }
-        root.querySelector(".kl-player-name").textContent = name;
-        var persisted = savePreference(PROFILE_KEY, name);
-        closeDialog();
-        if (!persisted) setStatus("تم تغيير الاسم لهذه الجلسة.", true);
+        if (saving) return;
+        var input = root.querySelector(".kl-profile-input");
+        var errorMessage = root.querySelector(".kl-profile-error");
+        var saveButton = root.querySelector(".kl-dialog-action-primary");
+        var name = cleanName(input.value);
+        if (!name) { errorMessage.textContent = "اكتب اسماً أولاً."; return; }
+        saving = true;
+        input.disabled = true;
+        saveButton.disabled = true;
+        saveButton.setAttribute("aria-busy", "true");
+        errorMessage.textContent = "جارٍ حفظ الاسم…";
+        Promise.resolve().then(function () {
+          return typeof options.onProfileChange === "function" ? options.onProfileChange({ name: name }) : true;
+        }).then(function (result) {
+          if (result === false) { errorMessage.textContent = "تعذر حفظ الاسم. حاول مجدداً."; return; }
+          setProfile({ name: name });
+          var persisted = savePreference(PROFILE_KEY, name);
+          if (root.contains(input)) closeDialog();
+          if (!persisted) setStatus("تم تغيير الاسم لهذه الجلسة.", true);
+        }).catch(function (error) {
+          errorMessage.textContent = "تعذر حفظ الاسم. حاول مجدداً.";
+          if (typeof options.onError === "function") options.onError(error);
+        }).finally(function () {
+          saving = false;
+          input.disabled = false;
+          saveButton.disabled = false;
+          saveButton.removeAttribute("aria-busy");
+        });
       }},
       { label: "إلغاء", action: closeDialog }
     ]);
@@ -134,11 +241,132 @@
   }
 
   function rules() {
-    dialog("قواعد اللعب", '<ul class="kl-rules"><li>أربعة لاعبين في فريقين، باستخدام ٣٢ ورقة.</li><li>اختر الصن أو الحكم في المزاد، أو مرّر الدور.</li><li>اتبع لون الورقة الأولى عندما يتوفر لديك.</li><li>تتكون الجولة من ثماني أكلات.</li><li>يفوز بالمباراة أول فريق يصل إلى ١٥٢ نقطة.</li></ul><p class="kl-small-note">اللاعبون الآخرون في هذه النسخة خصوم آليون محليون.</p>');
+    dialog("قواعد اللعب", '<ul class="kl-rules"><li>أربعة لاعبين في فريقين، باستخدام ٣٢ ورقة.</li><li>اختر الصن أو الحكم في المزاد، أو مرّر الدور.</li><li>اتبع لون الورقة الأولى عندما يتوفر لديك.</li><li>تتكون الجولة من ثماني أكلات.</li><li>يفوز بالمباراة أول فريق يصل إلى ١٥٢ نقطة.</li></ul><p class="kl-small-note">اختر جلسة عبر الإنترنت مع أصدقائك أو تدريباً محلياً مع اللاعبين الآليين. المباريات المصنفة تتطلب أربعة لاعبين بشريين.</p>');
   }
 
   function about() {
-    dialog("عن هذه النسخة", '<p>بلوت في متصفحك، باستخدام رسوم وأصوات مستعادة من ملفات اللعبة.</p><p>اللعب الحالي محلي ضد اللاعبين الآليين. الحسابات والجلسات الجماعية والمشتريات غير متاحة.</p>');
+    dialog("عن هذه النسخة", '<p>بلوت في متصفحك، باستخدام رسوم وأصوات مستعادة من ملفات اللعبة.</p><p>اختر اللعب عبر الإنترنت لإنشاء جلسة أو الانضمام إلى أصدقائك، أو اختر التدريب المحلي مع اللاعبين الآليين. يمكنك اختيار خلفية الطاولة من المتجر.</p><p class="kl-small-note">الأصدقاء والدردشة والإحصاءات تخص هذه النسخة، ولا ترتبط بحسابك في تطبيق كملنا الأصلي.</p>');
+  }
+
+  function socialAction(action, title, button) {
+    var callbacks = {
+      leaderboard: "onLeaderboard", friends: "onFriends", chat: "onChat",
+      create: "onCreateRoom", rooms: "onRooms", clubs: "onRooms"
+    };
+    var callback = options[callbacks[action]];
+    if (typeof callback !== "function") { unavailable(title); return; }
+    if (socialPending[action]) return;
+    socialPending[action] = true;
+    if (button) { button.disabled = true; button.setAttribute("aria-busy", "true"); }
+    Promise.resolve().then(function () {
+      return callback({ source: action, playerName: api.getPlayerName(), lobby: api });
+    }).then(function (result) {
+      if (result === false) unavailable(title);
+    }).catch(function (error) {
+      dialog(title, '<p>تعذر فتح هذا القسم. حاول مجدداً.</p>');
+      if (typeof options.onError === "function") options.onError(error);
+    }).finally(function () {
+      socialPending[action] = false;
+      if (button) { button.disabled = false; button.removeAttribute("aria-busy"); }
+    });
+  }
+
+  function shopMessage(message, isError) {
+    if (!root) return;
+    var status = root.querySelector(".kl-shop-status");
+    if (status) { status.textContent = message || ""; status.classList.toggle("kl-shop-status-error", !!isError); }
+  }
+
+  function renderShopPreview() {
+    if (!root || !root.querySelector(".kl-shop-preview-image")) return;
+    var selected = wallpaperSelection(previewWallpaperId);
+    var preview = root.querySelector(".kl-shop-preview-image");
+    var frame = root.querySelector(".kl-shop-preview-frame");
+    var desiredUrl = previewOrientation === "landscape" ? selected.landscapeUrl : selected.portraitUrl;
+    frame.setAttribute("data-orientation", previewOrientation);
+    if (preview.getAttribute("src") !== desiredUrl || preview.getAttribute("data-load-failed") === "true") {
+      frame.classList.add("kl-shop-preview-loading");
+      preview.removeAttribute("data-load-failed");
+      preview.onload = function () { frame.classList.remove("kl-shop-preview-loading"); preview.removeAttribute("data-load-failed"); };
+      preview.onerror = function () {
+        frame.classList.remove("kl-shop-preview-loading");
+        preview.setAttribute("data-load-failed", "true");
+        shopMessage("تعذر تحميل المعاينة. اختر الخلفية مجدداً للمحاولة.", true);
+      };
+      preview.src = desiredUrl;
+    }
+    preview.alt = selected.name;
+    root.querySelector(".kl-shop-preview-name").textContent = selected.name;
+    root.querySelectorAll(".kl-wallpaper-option").forEach(function (button) {
+      var id = button.getAttribute("data-wallpaper");
+      button.setAttribute("aria-pressed", String(id === previewWallpaperId));
+      button.querySelector(".kl-wallpaper-selected").hidden = id !== selectedWallpaperId;
+    });
+    root.querySelectorAll(".kl-shop-orientation").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-orientation") === previewOrientation));
+    });
+    var applyButton = root.querySelector(".kl-shop-apply");
+    applyButton.disabled = wallpaperPending > 0;
+    applyButton.setAttribute("aria-busy", String(wallpaperPending > 0));
+  }
+
+  function notifyWallpaper(selection, reason) {
+    var callback = options.onWallpaperChange;
+    if (typeof callback !== "function") return Promise.resolve(false);
+    // Keep restore and later selections in order even when an adapter is async.
+    wallpaperQueue = wallpaperQueue.catch(function () {}).then(function () {
+      return callback(selection, { reason: reason });
+    });
+    return wallpaperQueue;
+  }
+
+  function selectWallpaper(id, settings) {
+    settings = settings || {};
+    if (!wallpaperById(id)) return Promise.resolve(false);
+    selectedWallpaperId = id;
+    previewWallpaperId = id;
+    var persisted = settings.persist === false || savePreference(WALLPAPER_KEY, id);
+    var revision = ++wallpaperRevision;
+    var selection = wallpaperSelection(id);
+    updateWallpaperShortcut();
+    renderShopPreview();
+    if (settings.notify === false) { shopMessage(""); return Promise.resolve(selection); }
+    wallpaperPending += 1;
+    renderShopPreview();
+    if (settings.reason !== "restore") shopMessage("جارٍ حفظ اختيارك…");
+    return notifyWallpaper(selection, settings.reason || "selection").then(function (result) {
+      if (revision !== wallpaperRevision || settings.reason === "restore") return selection;
+      if (result === true || result && result.applied === true) shopMessage(persisted ? "تم تطبيق الخلفية وحفظ اختيارك." : "تم تطبيق الخلفية لهذه الجلسة.");
+      else shopMessage(persisted ? "تم حفظ اختيار الخلفية على هذا الجهاز." : "تم اختيار الخلفية لهذه الجلسة.");
+      return selection;
+    }).catch(function (error) {
+      if (revision === wallpaperRevision && settings.reason !== "restore") shopMessage(persisted ? "حُفظ اختيارك، وتعذر تطبيق الخلفية الآن. يمكنك المحاولة مجدداً." : "تعذر تطبيق الخلفية الآن. حاول مجدداً.", true);
+      if (typeof options.onError === "function") options.onError(error);
+      return selection;
+    }).finally(function () {
+      wallpaperPending = Math.max(0, wallpaperPending - 1);
+      renderShopPreview();
+    });
+  }
+
+  function shop() {
+    previewWallpaperId = selectedWallpaperId;
+    previewOrientation = window.innerWidth > window.innerHeight ? "landscape" : "portrait";
+    var cards = wallpapers.map(function (item) {
+      return '<button type="button" class="kl-wallpaper-option" data-action="wallpaper-preview" data-wallpaper="' + item.id + '" aria-pressed="false">' +
+        asset("wallpapers/" + item.id + "-thumb.webp", "kl-wallpaper-swatch", item.name) +
+        '<span class="kl-wallpaper-option-name">' + item.name + '</span><span class="kl-wallpaper-selected" hidden>المختارة</span></button>';
+    }).join("");
+    dialog("المتجر · خلفيات الطاولة", '<p class="kl-shop-intro">اختر خلفيتك من رسوم اللعبة الأصلية</p>' +
+      '<div class="kl-shop-layout"><section class="kl-shop-preview" aria-label="معاينة الخلفية">' +
+      '<div class="kl-shop-preview-frame" data-orientation="portrait"><img class="kl-shop-preview-image" alt="" draggable="false"><span class="kl-shop-preview-label">معاينة</span></div>' +
+      '<h3 class="kl-shop-preview-name"></h3><div class="kl-shop-orientations" aria-label="حجم المعاينة">' +
+      '<button type="button" class="kl-shop-orientation" data-action="wallpaper-orientation" data-orientation="portrait" aria-pressed="true">هاتف</button>' +
+      '<button type="button" class="kl-shop-orientation" data-action="wallpaper-orientation" data-orientation="landscape" aria-pressed="false">لوحي</button></div>' +
+      '<button type="button" class="kl-shop-apply" data-action="wallpaper-apply">استخدام هذه الخلفية</button>' +
+      '<p class="kl-shop-status" role="status" aria-live="polite"></p></section>' +
+      '<div class="kl-wallpaper-grid" aria-label="الخلفيات الأصلية">' + cards + '</div></div>', [{ label: "عودة للرئيسية", action: closeDialog }], "shop");
+    renderShopPreview();
   }
 
   function more() {
@@ -211,10 +439,8 @@
 
   function dispatch(action, button) {
     var titles = {
-      leaderboard: "المتصدرون", friends: "الأصدقاء", notifications: "الإشعارات",
-      subscribe: "الاشتراك", reward: "المكافآت", gold: "البطاقات الذهبية",
-      voice: "جلسة صوتية", create: "إنشاء جلسة", friendly: "لعبة ودية", rooms: "قائمة الجلسات",
-      store: "المتجر", clubs: "الديوانيات", leagues: "الدوريات", chat: "دردشة", tournament: "بطولات كملنا"
+      leaderboard: "المتصدرون", friends: "الأصدقاء", reward: "المكافآت", gold: "البطاقات الذهبية",
+      create: "إنشاء جلسة", rooms: "قائمة الجلسات", clubs: "الديوانيات", chat: "دردشة"
     };
     if (action === "play") play(false);
     else if (action === "resume") play(true);
@@ -224,12 +450,22 @@
     else if (action === "about") about();
     else if (action === "mute") toggleMute();
     else if (action === "native-menu") nativeMenu();
+    else if (action === "store") shop();
+    else if (action === "wallpaper-preview") {
+      var id = button.getAttribute("data-wallpaper");
+      if (!wallpaperById(id)) return;
+      previewWallpaperId = id;
+      shopMessage(id === selectedWallpaperId ? "هذه خلفيتك المختارة." : "اضغط «استخدام هذه الخلفية» لحفظ اختيارك.");
+      renderShopPreview();
+    }
+    else if (action === "wallpaper-orientation") {
+      previewOrientation = button.getAttribute("data-orientation") === "landscape" ? "landscape" : "portrait";
+      renderShopPreview();
+    }
+    else if (action === "wallpaper-apply") selectWallpaper(previewWallpaperId);
+    else if (["leaderboard", "friends", "chat", "create", "rooms", "clubs"].indexOf(action) !== -1) socialAction(action, titles[action], button);
     else if (action === "home") { closeDialog(); if (typeof options.onHome === "function") options.onHome(); }
     else if (action === "games") dialog("الألعاب", '<p>بلوت</p><p class="kl-small-note">اللعبة المتاحة حالياً في هذه النسخة.</p>', [{ label: "العب بلوت", primary: true, action: function () { closeDialog(); play(false); } }, { label: "عودة", action: closeDialog }]);
-    else if (action === "tournament-tab") {
-      root.querySelectorAll(".kl-tournament-tab").forEach(function (tab) { tab.setAttribute("aria-selected", String(tab === button)); });
-      root.querySelector(".kl-tournament").setAttribute("aria-label", button.textContent.trim() + " — غير متاح في النسخة الحالية");
-    }
     else if (titles[action]) unavailable(titles[action]);
   }
 
@@ -241,41 +477,35 @@
     var html = '<div class="kl-viewport"><div class="kl-stage">' +
       '<header class="kl-header" aria-label="القائمة العلوية">' +
       '<button type="button" class="kl-header-button" data-action="more">' + asset("more.png") + '<span>المزيد</span></button>' +
-      '<button type="button" class="kl-header-button" data-action="leaderboard">' + asset("leaderboard.png") + '<span>المتصدرون</span></button>' +
       asset("logo.png", "kl-logo", "كملنا") +
-      '<button type="button" class="kl-header-button" data-action="friends">' + asset("friends.png") + '<span>الأصدقاء</span></button>' +
-      '<button type="button" class="kl-header-button" data-action="notifications">' + asset("notifications.png") + '<span>الإشعارات</span></button></header>' +
+      '<button type="button" class="kl-header-button" data-action="friends">' + asset("friends.png") + '<span>الأصدقاء</span></button></header>' +
       '<button type="button" class="kl-game-selector" data-action="games">الألعاب - بلوت' + asset("arrow-down.png") + '</button>' +
       '<div class="kl-profile-shadow" aria-hidden="true"></div>' + asset("cards-fan.png", "kl-cards-decoration") + asset("rug.png", "kl-rug-decoration") +
       '<section class="kl-profile" aria-label="الملف المحلي للاعب">' +
       '<button type="button" class="kl-player-name" data-action="profile" title="تغيير اسم اللاعب"></button>' +
       '<button type="button" class="kl-avatar" data-action="profile" aria-label="تعديل اسم اللاعب">' + asset("avatar-default.png", "kl-avatar-face") + '</button>' +
       '<div class="kl-avatar-cards" aria-hidden="true">' + asset("card-back.png") + asset("card-back.png") + '</div><div class="kl-rank">جديد</div>' +
-      '<button type="button" class="kl-subscribe" data-action="subscribe">اشترك الآن!</button>' +
-      '<button type="button" class="kl-subscribe-status" data-action="subscribe">' + asset("subscribe-crown.png") + 'غير مشترك</button>' +
+      '<button type="button" class="kl-profile-leaderboard" data-action="leaderboard">' + asset("leaderboard.png") + '<span>المتصدرون</span></button>' +
+      '<p class="kl-friend-code" hidden><span>رمز الصداقة</span> <b dir="ltr"></b></p>' +
       '<button type="button" class="kl-reward" data-action="reward">اربح' + asset("chest.png") + '</button>' +
-      '<div class="kl-stat kl-stat-heart" aria-label="الإعجابات: صفر">' + asset("heart.png") + '<b>0</b></div>' +
-      '<div class="kl-stat kl-stat-achievement" aria-label="الإنجازات: صفر">' + asset("achievement.png") + '<b>0</b></div>' +
+      '<div class="kl-stat kl-stat-games" aria-label="المباريات: صفر">' + asset("card-back.png") + '<b>0</b><span class="kl-stat-label">مباريات</span></div>' +
+      '<div class="kl-stat kl-stat-wins" aria-label="الانتصارات: صفر">' + asset("achievement.png") + '<b>0</b><span class="kl-stat-label">انتصارات</span></div>' +
       '<div class="kl-stat kl-stat-gold" aria-label="البطاقات الذهبية: صفر">' + asset("gold-cards.png") + '<b>0</b></div>' +
       '<button type="button" class="kl-add-gold" data-action="gold" aria-label="البطاقات الذهبية">' + asset("plus.png") + '</button>' +
       '<div class="kl-stat kl-stat-points" aria-label="النقاط: صفر">' + asset("points.png") + '<b>0</b></div>' +
       '<div class="kl-stat kl-stat-rank" aria-label="نقاط التصنيف: صفر">' + asset("rank-points.png") + '<b>0</b></div></section>' +
       '<div class="kl-controls-background" aria-hidden="true"></div>' + asset("play-recess.png", "kl-play-recess") +
       '<button type="button" class="kl-play" data-action="play"><span>العب بلوت</span></button>' +
-      '<button type="button" class="kl-side-button kl-voice" data-action="voice">' + asset("voice-room.png") + '<span>جلسة صوتية</span></button>' +
       '<button type="button" class="kl-side-button kl-create-room" data-action="create"><span>إنشاء<br>جلسة</span></button>' +
-      '<button type="button" class="kl-side-button kl-friendly" data-action="friendly"><span>لعبة<br>ودية</span></button>' +
       '<button type="button" class="kl-side-button kl-rooms" data-action="rooms"><span>قائمة<br>الجلسات</span></button>' +
       '<p class="kl-play-status" role="status" aria-live="polite"></p><button type="button" class="kl-resume" data-action="resume" hidden>متابعة اللعب</button>' +
-      '<div class="kl-tournament-tabs" role="tablist" aria-label="البطولات"><button type="button" class="kl-tournament-tab" data-action="tournament-tab" role="tab" aria-selected="true">بطولة كملنا</button><button type="button" class="kl-tournament-tab" data-action="tournament-tab" role="tab" aria-selected="false">كأس كملنا</button></div>' +
-      '<button type="button" class="kl-tournament" data-action="tournament" aria-label="بطولة كملنا — غير متاح في النسخة الحالية"><span class="kl-tournament-title-fallback">بطولات كملنا</span><span class="kl-tournament-note">غير متاح في النسخة الحالية</span></button>' +
+      '<button type="button" class="kl-wallpaper-shortcut" data-action="store"><img class="kl-wallpaper-thumbnail" alt="" draggable="false"><span class="kl-wallpaper-shortcut-copy"><strong>خلفيات الطاولة</strong><span class="kl-wallpaper-current"></span><span class="kl-wallpaper-shortcut-link">اختر خلفيتك من المتجر</span></span>' + asset("arrow-down.png", "kl-wallpaper-shortcut-arrow") + '</button>' +
       '<div class="kl-nav-background" aria-hidden="true"></div><nav class="kl-bottom-nav" aria-label="التنقل الرئيسي">' +
       '<button type="button" class="kl-nav-button" data-action="store">' + asset("store.png") + '<span>المتجر</span></button>' +
       '<button type="button" class="kl-nav-button" data-action="clubs">' + asset("clubs.png") + '<span>الديوانيات</span></button>' +
       '<button type="button" class="kl-nav-button kl-nav-home" data-action="home" aria-current="page">' + asset("home.png") + '<span>الرئيسية</span></button>' +
-      '<button type="button" class="kl-nav-button" data-action="leagues">' + asset("leagues.png") + '<span>الدوريات</span></button>' +
       '<button type="button" class="kl-nav-button" data-action="chat">' + asset("chat.png") + '<span>دردشة</span></button></nav>' +
-      '<p class="kl-mode-note">لعب محلي • بدون تسجيل دخول</p></div></div>' +
+      '<p class="kl-mode-note" role="status" aria-live="polite">لعب محلي</p></div></div>' +
       '<div class="kl-dialog-layer" hidden><section class="kl-dialog" role="dialog" aria-modal="true" aria-labelledby="kl-dialog-title"><button type="button" class="kl-dialog-close" aria-label="إغلاق">×</button><h2 id="kl-dialog-title" class="kl-dialog-title"></h2><div class="kl-dialog-body"></div><div class="kl-dialog-actions"></div></section></div>';
     root = document.createElement("section");
     root.id = "kammelna-lobby";
@@ -283,10 +513,9 @@
     root.dir = "rtl";
     root.setAttribute("aria-label", "القائمة الرئيسية لكملنا");
     root.innerHTML = html;
-    var base = options.assetsBase || "Menu/assets/";
-    if (base.slice(-1) !== "/") base += "/";
-    root.querySelectorAll("img[data-asset]").forEach(function (img) { img.src = base + img.getAttribute("data-asset"); });
-    root.querySelector(".kl-player-name").textContent = cleanName(readPreference(PROFILE_KEY, "لاعب ضيف")) || "لاعب ضيف";
+    hydrateAssets(root);
+    setProfile({ name: cleanName(readPreference(PROFILE_KEY, "لاعب ضيف")) || "لاعب ضيف" });
+    setConnectionStatus(connectionStatus);
     document.body.appendChild(root);
     stage = root.querySelector(".kl-stage");
     root.addEventListener("click", function (event) {
@@ -311,6 +540,8 @@
     if (typeof ResizeObserver === "function") { resizeObserver = new ResizeObserver(resize); resizeObserver.observe(root.querySelector(".kl-viewport")); }
     setReady(ready);
     setResumeAvailable(options.resumeAvailable === true);
+    var savedWallpaper = readPreference(WALLPAPER_KEY, "classic");
+    selectWallpaper(wallpaperById(savedWallpaper) ? savedWallpaper : "classic", { persist: false, reason: "restore" });
     resize();
     return api;
   }
@@ -320,6 +551,13 @@
     setReady: setReady,
     setUnavailable: setUnavailable,
     setResumeAvailable: setResumeAvailable,
+    setProfile: setProfile,
+    getPlayerName: function () { return profileState.name; },
+    setConnectionStatus: setConnectionStatus,
+    getWallpaper: function () { return wallpaperSelection(selectedWallpaperId); },
+    getWallpapers: function () { return wallpapers.map(function (item) { return wallpaperSelection(item.id); }); },
+    setWallpaper: selectWallpaper,
+    openShop: function () { if (root) { show(); shop(); } },
     setMuted: function (value) { muted = typeof value === "boolean" ? value : null; },
     show: show,
     hide: hide,

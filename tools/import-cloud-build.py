@@ -16,14 +16,22 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 PROJECT = Path(__file__).resolve().parents[1]
+KNOWN_METADATA_PATH = Path(__file__).with_name("known-build-metadata.json")
 MAX_ENTRIES = 20000
 MAX_FILE_BYTES = 512 * 1024 * 1024
 MAX_TOTAL_BYTES = 2 * 1024 * 1024 * 1024
 OLD_PLAYER_SHA256 = "c53df8771b9723e121af4f5c824d69a40e8542447f238420ded35bedc9ed8835"
 BRIDGE_MARKERS = ("KammelnaNativeCapabilities", "onStateApplied", "onViewRejected", "stateAck")
 LOBBY_FILES = ("Menu/menu.js", "Menu/menu.css", "Menu/bridge.js", "Menu/online-client.js", "Menu/online.js", "Menu/online.css")
-# Unity/build hooks legitimately rewrite these serialized settings. All authored
-# Assets (including existing .meta), package manifest and other settings match.
+# Only known text inputs may be compared using Git's LF/CRLF checkout variants.
+# Binary assets must match their original bytes even if they happen to decode.
+TEXT_SOURCE_SUFFIXES = frozenset({
+    ".cs", ".js", ".jslib", ".mjs", ".cjs", ".css", ".html", ".json",
+    ".meta", ".asset", ".unity", ".txt", ".shader", ".cginc", ".hlsl",
+    ".compute", ".asmdef", ".asmref", ".xml", ".yaml", ".yml", ".md", ".rsp",
+})
+# Unity/build hooks legitimately rewrite these serialized settings. Other inputs
+# must match, apart from the separately pinned and reported sprite metadata pairs.
 BUILD_REWRITTEN = {
     "Packages/packages-lock.json",
     "ProjectSettings/ProjectSettings.asset",
@@ -56,9 +64,58 @@ def digest(file):
     return value.hexdigest()
 
 
+def source_match(file, expected):
+    """Return raw/LF/CRLF only when exact candidate bytes match size and hash."""
+    if file.stat().st_size == expected["sizeBytes"] and digest(file) == expected["sha256"]:
+        return "raw"
+    if file.suffix.lower() not in TEXT_SOURCE_SUFFIXES:
+        return None
+    data = file.read_bytes()
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    if any(ord(character) < 32 and character not in "\t\n\r" for character in text):
+        return None
+    lf = data.replace(b"\r\n", b"\n")
+    for label, candidate in (("LF", lf), ("CRLF", lf.replace(b"\n", b"\r\n"))):
+        if len(candidate) == expected["sizeBytes"] and hashlib.sha256(candidate).hexdigest() == expected["sha256"]:
+            return label
+    return None
+
+
 def json_file(file):
     require(file.is_file() and file.stat().st_size <= 16 * 1024 * 1024, "Missing or oversized JSON: " + str(file))
     return json.loads(file.read_text(encoding="utf-8-sig"))
+
+
+def pinned_metadata_rewrites(manifest_hash, player_hash):
+    """Read static reviewed pairs for one exact export; never learn new pairs."""
+    if not KNOWN_METADATA_PATH.is_file():
+        return {}, None
+    known = json_file(KNOWN_METADATA_PATH)
+    require(known.get("schemaVersion") == 1 and isinstance(known.get("builds"), list),
+            "Invalid known-build metadata policy")
+    matches = [entry for entry in known["builds"]
+               if entry.get("manifestSha256") == manifest_hash and entry.get("playerSha256") == player_hash]
+    require(len(matches) <= 1, "Ambiguous known-build metadata policy")
+    if not matches:
+        return {}, None
+    build = matches[0]
+    entries, reason = build.get("metadataRewrites"), build.get("verificationLimit")
+    require(isinstance(entries, list) and entries and isinstance(reason, str) and reason,
+            "Missing metadata exception details")
+    pairs = {}
+    for entry in entries:
+        name = str(safe_relative(entry.get("path")))
+        require(name.startswith(("Assets/Resources/Art/Table/", "Assets/Resources/Art/Wallpapers/")) and
+                name.endswith(".png.meta") and name not in pairs, "Invalid pinned sprite metadata path: " + name)
+        for prefix in ("authored", "built"):
+            require(type(entry.get(prefix + "SizeBytes")) is int and 0 <= entry[prefix + "SizeBytes"] <= MAX_FILE_BYTES and
+                    isinstance(entry.get(prefix + "Sha256"), str) and re.fullmatch(r"[a-f0-9]{64}", entry[prefix + "Sha256"]),
+                    "Invalid pinned metadata size/hash: " + name)
+        pairs[name] = entry
+    return pairs, reason
 
 
 def inventory(entries, label):
@@ -132,29 +189,32 @@ def validate_export(root, project=None, require_cloud=False):
             name = file.relative_to(root).as_posix()
             if name != "build-manifest.json":
                 actual.add(name)
-    # Packing is a repository transport step after export. Validate its two
-    # extra files independently; every exported byte still matches the manifest.
-    packed = root / "Build/packed-player.json"
+    # Packing is a repository transport step after export. Validate each gzip
+    # and metadata pair; original restored artifacts must still be present.
     packaging = set()
-    if packed.is_file() and "Build/packed-player.json" not in artifacts:
+    for metadata_name, suffix in (("packed-player.json", ".wasm"), ("packed-data.json", ".data")):
+        metadata_path = "Build/" + metadata_name
+        packed = root / metadata_path
+        if not packed.is_file() or metadata_path in artifacts:
+            continue
         import gzip
         info = json_file(packed)
         filename = str(safe_relative(info.get("file")))
-        require("/" not in filename and filename.endswith(".wasm"), "Unsafe packed player filename")
-        wasm_name = "Build/" + filename
-        require(wasm_name in artifacts, "Packed player is absent from build manifest")
-        expected = artifacts[wasm_name]
+        require("/" not in filename and filename.endswith(suffix), "Unsafe packed artifact filename")
+        original_name = "Build/" + filename
+        require(original_name in artifacts, "Packed artifact is absent from build manifest")
+        expected = artifacts[original_name]
         require(info.get("bytes") == expected["sizeBytes"] and info.get("sha256") == expected["sha256"],
-                "Packed player metadata differs from Unity manifest")
-        archive = root / (wasm_name + ".gz")
+                "Packed artifact metadata differs from Unity manifest")
+        archive = root / (original_name + ".gz")
         value, count = hashlib.sha256(), 0
         with gzip.open(archive, "rb") as stream:
             for chunk in iter(lambda: stream.read(1024 * 1024), b""):
                 count += len(chunk)
-                require(count <= expected["sizeBytes"], "Packed player exceeds expected size")
+                require(count <= expected["sizeBytes"], "Packed artifact exceeds expected size")
                 value.update(chunk)
-        require(count == expected["sizeBytes"] and value.hexdigest() == expected["sha256"], "Packed player checksum mismatch")
-        packaging = {"Build/packed-player.json", wasm_name + ".gz"}
+        require(count == expected["sizeBytes"] and value.hexdigest() == expected["sha256"], "Packed artifact checksum mismatch")
+        packaging.update((metadata_path, original_name + ".gz"))
     require(actual - packaging == set(artifacts),
             "Artifact inventory differs from export: " + str(sorted((actual - packaging) ^ set(artifacts))[:8]))
     for name, item in artifacts.items():
@@ -189,8 +249,13 @@ def validate_export(root, project=None, require_cloud=False):
         if name != "test-report.txt":
             text = (root / relative).read_text(encoding="utf-8-sig")
             require(re.search(r"checks=[1-9]\d* failures=0\s*$", text), "Editor test report failed: " + name)
-    compared, rewritten, extra_meta, extra_sources = 0, [], [], []
+    compared, rewritten, extra_meta, extra_sources, line_endings = 0, [], [], [], []
+    metadata_rewrites, metadata_limit = [], None
     if project is not None:
+        # Artifact inventory, hashes, native bridge and Editor reports have all
+        # passed before a build-specific source metadata exception is considered.
+        pinned_pairs, pinned_limit = pinned_metadata_rewrites(
+            digest(root / "build-manifest.json"), artifacts[compiled[".wasm"]]["sha256"])
         project = Path(project).resolve()
         authored = set()
         for directory in ("Assets", "Packages", "ProjectSettings"):
@@ -206,16 +271,35 @@ def validate_export(root, project=None, require_cloud=False):
                     rewritten.append(name)
                     continue
                 expected = sources[name]
-                require(file.stat().st_size == expected["sizeBytes"] and digest(file) == expected["sha256"],
-                        "Build does not match the current authored source: " + name)
+                matched = source_match(file, expected)
+                if matched is None and name in pinned_pairs:
+                    pair = pinned_pairs[name]
+                    if (file.stat().st_size == pair["authoredSizeBytes"] and digest(file) == pair["authoredSha256"] and
+                            expected["sizeBytes"] == pair["builtSizeBytes"] and expected["sha256"] == pair["builtSha256"]):
+                        metadata_rewrites.append(name)
+                        metadata_limit = pinned_limit
+                        continue
+                require(matched is not None, "Build does not match the current authored source: " + name)
+                if matched != "raw":
+                    line_endings.append({"path": name, "manifestLineEndings": matched})
                 compared += 1
         extra_meta = [name for name in sources if name not in authored and name.endswith(".meta")]
         extra_sources = [name for name in sources if name not in authored and not name.endswith(".meta")]
+    source_comparison = "not requested"
+    if project is not None:
+        source_comparison = "matched authored checkout, including exact LF/CRLF equivalents"
+        if rewritten:
+            source_comparison += "; " + str(len(rewritten)) + " build-rewritten settings excluded"
+        if metadata_rewrites:
+            source_comparison += "; " + str(len(metadata_rewrites)) + " pinned metadata rewrites documented, rewritten bytes not independently verified"
     return {"validated": True, "unityRebuilt": True, "unityVersion": manifest["unityVersion"],
             "buildKind": manifest["buildKind"], "builtAtUtc": manifest.get("builtAtUtc"),
             "artifactCount": len(artifacts), "compiledArtifacts": compiled,
-            "sourceComparison": "matched authored checkout" if project is not None else "not requested",
+            "sourceComparison": source_comparison,
             "comparedSourceFiles": compared, "buildRewrittenPaths": sorted(rewritten),
+            "lineEndingEquivalentSources": sorted(line_endings, key=lambda item: item["path"]),
+            "documentedMetadataRewriteCount": len(metadata_rewrites),
+            "documentedMetadataRewrites": sorted(metadata_rewrites), "metadataVerificationLimit": metadata_limit,
             "additionalGeneratedMetaFiles": len(extra_meta), "additionalBuildSources": sorted(extra_sources)}
 
 

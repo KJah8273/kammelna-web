@@ -17,3 +17,5 @@
 *.wav binary
 *.ttf binary
 *.otf binary
+# Preserve Unity's exported bytes so its build-manifest checksums survive checkout.
+Builds/WebGL/** -text

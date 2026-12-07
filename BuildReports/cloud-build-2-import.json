@@ -1,0 +1,546 @@
+{
+  "validated": true,
+  "unityRebuilt": true,
+  "unityVersion": "6000.3.8f1",
+  "buildKind": "Unity Build Automation",
+  "builtAtUtc": "2026-12-06T20:26:00.9247418Z",
+  "artifactCount": 101,
+  "compiledArtifacts": {
+    ".loader.js": "Build/WebGL.loader.js",
+    ".framework.js": "Build/WebGL.framework.js",
+    ".data": "Build/WebGL.data",
+    ".wasm": "Build/WebGL.wasm"
+  },
+  "sourceComparison": "matched authored checkout, including exact LF/CRLF equivalents; 6 build-rewritten settings excluded; 26 pinned metadata rewrites documented, rewritten bytes not independently verified",
+  "comparedSourceFiles": 318,
+  "buildRewrittenPaths": [
+    "Packages/packages-lock.json",
+    "ProjectSettings/EditorBuildSettings.asset",
+    "ProjectSettings/EditorSettings.asset",
+    "ProjectSettings/ProjectSettings.asset",
+    "ProjectSettings/QualitySettings.asset",
+    "ProjectSettings/UnityConnectSettings.asset"
+  ],
+  "lineEndingEquivalentSources": [
+    {
+      "path": "Assets/Editor.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Editor/KammelnaBuild.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Editor/KammelnaOnlineTests.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Editor/KammelnaTests.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Editor/KammelnaUiTests.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Plugins.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Plugins/WebGL.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Plugins/WebGL/KammelnaOnline.jslib",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Plugins/WebGL/KammelnaOnline.jslib.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/Baloot_Logo.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/Kammelna_appIcon.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/Table.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/Table/provenance.json.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/Wallpapers.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar1.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar2.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/avatar3.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/black_gradient_goldBorder_panel_2.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/brown_panel.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/back.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c10.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c7.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c8.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/c9.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ca.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/cj.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ck.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/cq.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d10.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d7.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d8.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/d9.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/da.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dj.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dk.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/dq.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/glow.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h10.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h7.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h8.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/h9.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/ha.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hj.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hk.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/hq.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s10.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s7.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s8.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/s9.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sa.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sj.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sk.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/cards/sq.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/darkBrown_gradient_25pt_panel_2.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/game-bg.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/glow.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/green_button_9.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/kammelna_logo.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/menu-bg.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/suits.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/club.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/diamond.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/heart.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/suits/spade.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Art/white_brownBorder_button_4.png.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/card1.ogg.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/card2.ogg.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/card3.ogg.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/card4.ogg.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/card5.ogg.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/card6.ogg.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/click.wav.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/kaboot.wav.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/lose-game.wav.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/lose-round.wav.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/main-theme.wav.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/play-now.wav.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/win-game.wav.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/win-round.wav.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Audio/your-turn.ogg.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Fonts.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Fonts/HacenLiner.ttf.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Resources/Fonts/Sukar.ttf.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scenes.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scenes/Main.unity",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scenes/Main.unity.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts/Baloot.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts/Baloot/BalootEngine.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts/KammelnaGame.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts/OnlinePresentation.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts/UI.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts/UI/ArabicText.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts/UI/SoundManager.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/Scripts/UI/UiKit.cs.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/WebGLTemplates.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/Menu/menu.css",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/Menu/online.css",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/index.html.meta",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/AudioManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/ClusterInputManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/DynamicsManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/InputManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/MemorySettings.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/MultiplayerManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/NavMeshAreas.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/Physics2DSettings.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/PresetManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/TagManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/TimeManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/VFXManager.asset",
+      "manifestLineEndings": "CRLF"
+    },
+    {
+      "path": "ProjectSettings/VersionControlSettings.asset",
+      "manifestLineEndings": "CRLF"
+    }
+  ],
+  "documentedMetadataRewriteCount": 26,
+  "documentedMetadataRewrites": [
+    "Assets/Resources/Art/Table/avatar-frame.png.meta",
+    "Assets/Resources/Art/Table/avatar-holder.png.meta",
+    "Assets/Resources/Art/Table/bubble.png.meta",
+    "Assets/Resources/Art/Table/button-cancel.png.meta",
+    "Assets/Resources/Art/Table/button-confirm.png.meta",
+    "Assets/Resources/Art/Table/button.png.meta",
+    "Assets/Resources/Art/Table/counter.png.meta",
+    "Assets/Resources/Art/Table/dealer.png.meta",
+    "Assets/Resources/Art/Table/icon-chat.png.meta",
+    "Assets/Resources/Art/Table/icon-home.png.meta",
+    "Assets/Resources/Art/Table/icon-settings.png.meta",
+    "Assets/Resources/Art/Table/icon-sound.png.meta",
+    "Assets/Resources/Art/Table/nameplate.png.meta",
+    "Assets/Resources/Art/Table/online-dot.png.meta",
+    "Assets/Resources/Art/Table/panel.png.meta",
+    "Assets/Resources/Art/Table/result-panel.png.meta",
+    "Assets/Resources/Art/Table/score-row.png.meta",
+    "Assets/Resources/Art/Table/score.png.meta",
+    "Assets/Resources/Art/Table/topbar.png.meta",
+    "Assets/Resources/Art/Table/tray.png.meta",
+    "Assets/Resources/Art/Table/turn-ring.png.meta",
+    "Assets/Resources/Art/Wallpapers/abha.png.meta",
+    "Assets/Resources/Art/Wallpapers/bait-shaar.png.meta",
+    "Assets/Resources/Art/Wallpapers/classic.png.meta",
+    "Assets/Resources/Art/Wallpapers/garden.png.meta",
+    "Assets/Resources/Art/Wallpapers/majlis.png.meta"
+  ],
+  "metadataVerificationLimit": "These 26 sprite importer metadata files were rewritten during this exact Unity build. The corresponding PNG bytes, authored code, and every exported artifact were verified independently. The rewritten source .meta bytes are not present in the build ZIP, so their content and semantic equivalence are not claimed independently verified. These exact authored/build hash pairs are an explicit build-specific metadata exception, not a general .meta exclusion.",
+  "additionalGeneratedMetaFiles": 108,
+  "additionalBuildSources": [
+    "Assets/__UnityCloud__/Resources/UnityCloudBuildManifest.json.txt",
+    "Assets/__UnityCloud__/Resources/UnityCloudBuildManifest.scriptable.asset",
+    "Assets/__UnityCloud__/Scripts/Editor/README.md",
+    "Assets/__UnityCloud__/Scripts/Editor/UnityEditor.CloudBuild.dll",
+    "Assets/__UnityCloud__/Scripts/UnityEngine.CloudBuild.dll",
+    "Assets/csc.rsp",
+    "Assets/gmcs.rsp",
+    "Assets/smcs.rsp",
+    "Assets/us.rsp"
+  ],
+  "imported": true,
+  "output": "Builds/WebGL"
+}

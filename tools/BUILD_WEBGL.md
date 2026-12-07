@@ -1,9 +1,9 @@
 # Build the Kammelna WebAssembly player
 
 Use **Unity 6000.3.8f1** with **Web Build Support**. The repository root is the
-Unity project. A rebuild is necessary for the online native table, wallpaper
-application and pending C# fixes; the supplied old WebAssembly player does not
-contain later source changes.
+Unity project. The imported build #2 contains the updated native table,
+wallpaper integration and C# fixes. Further changes to authored Unity inputs
+require a new build; copying source files does not alter an existing player.
 
 ## Current cloud build
 
@@ -13,12 +13,21 @@ and 13 online presentation checks, with zero failures. The log recorded
 `KAMMELNA_BUILD_MANIFEST` and `KAMMELNA_CLOUD_POST_EXPORT_OK` at
 **2026-12-07 00:26:01 GST** (2026-12-06 20:26:01 UTC in Unity's log).
 
-The dashboard lists a **28.55 MB build ZIP**. Its normal download redirected to
-`prd-azure-eastus-01-cloud.plasticscm.com`, where Brave displayed
-`ERR_BLOCKED_BY_CLIENT`; the browser connection then stopped responding.
-**No archive has been downloaded or imported, no native browser check has run
-against this export, and Pages remains on the previous player.** The next step
-is obtaining the existing archive, not starting another Unity build.
+The dashboard listed a **28.55 MB build ZIP**. The archive has now been received
+from the user and imported into `Builds/WebGL` after all **101 manifest-listed
+artifact hashes** passed validation. The package checker passed **27 checks**.
+Source comparison matched 318 authored files, including 119 exact LF/CRLF
+equivalents, with six build-rewritten settings excluded and 26 precisely pinned
+sprite metadata exceptions. The rewritten metadata bytes are not in the ZIP;
+their contents and semantic equivalence remain independently unverified.
+
+**Native browser verification and publication are pending. Pages still serves
+the previous player.** The local offline attempt could not start a browser
+because the available Chromium launcher had no installed binary. It establishes
+no native gameplay result. The flagged release push will run the offline and
+live online gates using Chrome in CI before deployment; no new Unity build is
+needed for these checks. See the [import report](../BuildReports/cloud-build-2-import.json)
+and [package check report](../BuildReports/cloud-build-2-web-check.json).
 
 Build #1 stopped at an online-state regression. Build #2 includes its decoder
 fix and five literal service-state fixtures. See the
@@ -111,14 +120,16 @@ build, and editing exported files changes their recorded hashes.
 
 ## Continue from build #2 and publish the complete export
 
-Keep the prepared tooling and records on `release/unity-online-build-2` while
-the artifact is unavailable. The authored Unity inputs on that branch must
-still match `bfe2691` for source comparison. No imported player or successful
-new browser run should be recorded until its bytes are available.
+The archive has been imported locally; browser gates and deployment remain.
+Steps 1–3 below describe how to reproduce the completed import. The authored
+Unity inputs must still match `bfe2691` under the source comparison rules,
+including the exact build-specific metadata exceptions recorded in
+`tools/known-build-metadata.json`. The import report documents the independent
+verification limit for those missing rewritten metadata bytes.
 
-1. Open build #2 in the authenticated Unity dashboard and obtain its existing
-   ZIP through the normal download control once browser access is available.
-   Retain the complete archive and its build logs/reports.
+1. Retain the received complete build #2 ZIP and its build logs/reports. If
+   another copy is required, obtain that existing export through the normal
+   authenticated Unity dashboard download.
 2. Validate the archive against the checkout without changing the old player:
 
    ```text
@@ -139,8 +150,9 @@ new browser run should be recorded until its bytes are available.
 
    Validation failures leave the previous output intact. Keep the matching
    HTML, loader, framework, data, assets, Editor reports and manifest together.
-4. With `CHROME_BIN` and `PLAYWRIGHT_MODULE` set to installed dependencies,
-   run the prepared ten-step offline browser gate:
+4. For local verification, set `CHROME_BIN` and `PLAYWRIGHT_MODULE` to installed
+   dependencies and run the prepared ten-step offline browser gate. The release
+   workflow in step 6 also runs this gate before publication:
 
    ```text
    node tools/check-menu-live.cjs Builds/WebGL BuildReports/release-offline-browser
@@ -149,8 +161,9 @@ new browser run should be recorded until its bytes are available.
    It covers initialization, mode selection, wallpaper preview/application,
    native Play/Home/Resume, reload persistence, rules and unavailable-WebGL
    behavior. External requests are blocked; it creates no online identities.
-5. Run the actual online browser check with `ONLINE_LIVE_TEST=1` and the same
-   browser dependencies:
+5. For local online verification, run the actual online browser check with
+   `ONLINE_LIVE_TEST=1` and the same browser dependencies. A flagged release
+   push or enabled manual dispatch in step 6 runs this check in GitHub Actions:
 
    ```text
    node tools/check-online-browser.cjs Builds/WebGL BuildReports/release-online-browser
@@ -160,20 +173,29 @@ new browser run should be recorded until its bytes are available.
    table acknowledgements and actions in at least two clients. Inspect the
    report, screenshots and any errors. Offline practice, private hands/actions,
    room return, reconnect and wallpaper behavior need actual browser evidence.
-6. Bring the complete validated output and release tooling to `main` with
-   `[skip ci]` to avoid the normal push deployment, then manually run **Publish
-   Kammelna WebGL** with **verify_online** enabled. That dispatch runs both
-   browser gates before deployment. Record the deployed commit and actual
-   workflow outcome. Complete-match and physical iPad checks remain separate
-   from these smoke tests.
+6. Bring the complete validated output and release tooling to `main`, including
+   `[verify online]` in the pushed HEAD commit's message. Do not include
+   `[skip ci]` for this release push. **Publish Kammelna WebGL** then runs the
+   offline browser gate followed by the live online gate before deployment.
+   Either gate failing blocks Pages deployment; available evidence uploads
+   even on failure. Normal unmarked pushes run only the offline gate.
+
+   Manual dispatch remains available: run **Publish Kammelna WebGL** with
+   **verify_online** enabled on the release commit. Local browser runs are not
+   required in addition to a successful CI run of the same gates. Record the
+   deployed commit and actual workflow outcome. Complete-match and physical
+   iPad checks remain separate from these smoke tests.
 
 UBA does not automatically write a build back to GitHub. The Pages workflow
 publishes checked-in output; it does not compile C# or deploy Cloud Code.
 Deploy the `KammelnaWeb` script separately as described in
 [the server guide](../server/README.md).
 
-The pack helper stores the original WebAssembly bytes in `*.wasm.gz` with a
-size/checksum record. Pages restores the uncompressed file before publication.
+The pack helper stores the original WebAssembly and Unity data bytes in
+`*.wasm.gz` and `*.data.gz`, with `packed-player.json` and `packed-data.json`
+size/checksum records. This keeps each upload below the connector's transfer
+limit. Pages restores both uncompressed files and validates their original
+manifest hashes before publication.
 Serve `.wasm` as `application/wasm`, JavaScript as `application/javascript`
 and `.data` as `application/octet-stream`. A `file://` launch is unsupported.
 

@@ -1,0 +1,25 @@
+{
+  "project": "Kammelna Baloot WebGL reconstruction",
+  "package": "com.remalit.kammelna",
+  "version": "3.10.1",
+  "unity": "6000.3.8f1",
+  "generatedUtc": "2026-12-06T20:20:43.2784234Z",
+  "checks": 394,
+  "failures": 0,
+  "ok": true,
+  "suites": [
+    {"name":"Native-verified rank and point fixtures","passed":true,"detail":"port values match fixtures verified from the original 3.10.1 ARM64 library"},
+    {"name":"Auction masks and two-pass redeal","passed":true,"detail":"first/second round masks behave as reconstructed"},
+    {"name":"Recovered second-round Hokom predicates","passed":true,"detail":"fixtures follow readable ace/product/card-count branches in recovered CheckIfAiCouldBuyHokom2"},
+    {"name":"Project discovery and scoring","passed":true,"detail":"runs, quartets and Sun/Hokom divisors match reconstruction"},
+    {"name":"Baloot declaration","passed":true,"detail":"baloot ownership and sequence-versus-quartet declaration priority"},
+    {"name":"Round scoring arithmetic","passed":true,"detail":"Sun, Hokom, four-aces declaration, kaboot and baloot arithmetic"},
+    {"name":"Save/load round trip","passed":true,"detail":"checksummed save survives reload and rejects corruption"},
+    {"name":"Save restoration through every deal phase","passed":true,"detail":"Sun, Hokom and Ashkal survive save/load during bidding, play, trick review and round review"},
+    {"name":"Invalid state cannot be restored","passed":true,"detail":"broken RNG, contract, deck, turn and trick states fail safely before resume"},
+    {"name":"Test report preserves failure state","passed":true,"detail":"suite flags agree with failed assertions"},
+    {"name":"Arabic shaping and bidi","passed":true,"detail":"shaping produces visual-order presentation forms"},
+    {"name":"Recovered asset presence","passed":true,"detail":"all expected recovered resources are present"},
+    {"name":"Full deterministic games","passed":true,"detail":"four complete games reached 152 with validation"}
+  ]
+}

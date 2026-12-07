@@ -1,0 +1,308 @@
+{
+  "checkedAtUtc": "2026-12-07T13:00:53.893Z",
+  "nodeVersion": "v24.22.3",
+  "scope": "WebGL artifact integrity and simulated launcher control flow; no browser rendering or gameplay.",
+  "unityRebuilt": true,
+  "tests": [
+    {
+      "name": "HTML template variables resolved and element IDs unique",
+      "passed": true,
+      "durationMs": 1,
+      "details": {
+        "inlineScripts": 1,
+        "elementIds": 15,
+        "htmlSha256": "c65b82ad009decef588f662ecfdae8bf157e7507452918adf3cdd18672c67e16"
+      }
+    },
+    {
+      "name": "Unity rebuild status is backed by a validated export manifest",
+      "passed": true,
+      "durationMs": 305,
+      "details": {
+        "validated": true,
+        "unityRebuilt": true,
+        "unityVersion": "6000.3.8f1",
+        "buildKind": "Unity Build Automation",
+        "builtAtUtc": "2026-12-06T20:26:00.9247418Z",
+        "artifactCount": 101,
+        "compiledArtifacts": {
+          ".loader.js": "Build/WebGL.loader.js",
+          ".framework.js": "Build/WebGL.framework.js",
+          ".data": "Build/WebGL.data",
+          ".wasm": "Build/WebGL.wasm"
+        },
+        "sourceComparison": "not requested",
+        "comparedSourceFiles": 0,
+        "buildRewrittenPaths": [],
+        "lineEndingEquivalentSources": [],
+        "documentedMetadataRewriteCount": 0,
+        "documentedMetadataRewrites": [],
+        "metadataVerificationLimit": null,
+        "additionalGeneratedMetaFiles": 0,
+        "additionalBuildSources": [],
+        "imported": false
+      }
+    },
+    {
+      "name": "Inline, Unity and recovered-menu JavaScript parse",
+      "passed": true,
+      "durationMs": 24,
+      "details": {
+        "parsedScripts": 7,
+        "executedUnityLoader": false
+      }
+    },
+    {
+      "name": "Recovered menu artwork, fonts and style references are intact",
+      "passed": true,
+      "durationMs": 38,
+      "details": {
+        "verifiedOriginalAssets": 85,
+        "referencedMenuResources": 41
+      }
+    },
+    {
+      "name": "All launcher-referenced asset files exist and are nonempty",
+      "passed": true,
+      "durationMs": 163,
+      "details": {
+        "assets": [
+          {
+            "path": "Build/WebGL.loader.js?v=20261206.4",
+            "sizeBytes": 26982,
+            "sha256": "af2af35867f74110a4682e13f89fc8d01d24c48f72601144e2b762f5e4776fc7"
+          },
+          {
+            "path": "Build/WebGL.data?v=20261206.4",
+            "sizeBytes": 14152405,
+            "sha256": "b778898e28b7d7ba6aaf6f6b173f1877dd6f046a84c99f2326c6eb2ed14bda69"
+          },
+          {
+            "path": "Build/WebGL.framework.js?v=20261206.4",
+            "sizeBytes": 423811,
+            "sha256": "9efec779c3d3774117091654f68fd46f0f78b14c8538270c70e0622acfa2625b"
+          },
+          {
+            "path": "Build/WebGL.wasm?v=20261206.4",
+            "sizeBytes": 30103368,
+            "sha256": "f542a623e490e3fde4ad5f1fc464d3ca9342354313b12d2ef3f744c546341752"
+          },
+          {
+            "path": "Menu/menu.css?v=20261206.4",
+            "sizeBytes": 21351,
+            "sha256": "488cfc5761153c5c58ace408ab127edcf491310f31fe289662d0dda30256f600"
+          },
+          {
+            "path": "Menu/online.css?v=20261206.4",
+            "sizeBytes": 18458,
+            "sha256": "8b5b69edc5ae9bdad78a606c2e9b83a0aa2ebfb7f81638319e3291a010572fc8"
+          },
+          {
+            "path": "Menu/menu.js?v=20261206.4",
+            "sizeBytes": 33695,
+            "sha256": "d9da9d448a6bdab1c01e60e7b54b213f8bc973a0fb89b7f076f44000a0e86277"
+          },
+          {
+            "path": "Menu/online-client.js?v=20261206.4",
+            "sizeBytes": 16443,
+            "sha256": "b9a5a6e46cc942965e45f353f4a990e523d19cc7d44ce55e3ca2093750c1baf5"
+          },
+          {
+            "path": "Menu/online.js?v=20261206.4",
+            "sizeBytes": 49607,
+            "sha256": "1e24372e1353175bd6bc1e94fc01452ef31aecea07f9ac8cd3cd41e358743735"
+          },
+          {
+            "path": "Menu/bridge.js?v=20261206.4",
+            "sizeBytes": 15524,
+            "sha256": "151c2c3387f0526ca5d12aae7d7eacec8673c05e23c6a80eca3c7c6761912747"
+          }
+        ],
+        "optionalStreamingAssetsDirectory": "StreamingAssets"
+      }
+    },
+    {
+      "name": "Exported WebAssembly module validates and compiles in Node V8",
+      "passed": true,
+      "durationMs": 258,
+      "details": {
+        "sizeBytes": 30103368,
+        "imports": 497,
+        "exports": 396,
+        "instantiated": false,
+        "note": "V8 compilation is not a Unity source rebuild; unityRebuilt is established separately by export-manifest verification."
+      }
+    },
+    {
+      "name": "Unity data header and all entry ranges are valid",
+      "passed": true,
+      "durationMs": 29,
+      "details": {
+        "sizeBytes": 14152405,
+        "headerBytes": 270,
+        "entries": [
+          {
+            "name": "data.unity3d",
+            "sizeBytes": 8143609
+          },
+          {
+            "name": "resources.resource",
+            "sizeBytes": 774136
+          },
+          {
+            "name": "RuntimeInitializeOnLoads.json",
+            "sizeBytes": 13
+          },
+          {
+            "name": "ScriptingAssemblies.json",
+            "sizeBytes": 3111
+          },
+          {
+            "name": "boot.config",
+            "sizeBytes": 114
+          },
+          {
+            "name": "Il2CppData/Metadata/global-metadata.dat",
+            "sizeBytes": 3599148
+          },
+          {
+            "name": "Resources/unity default resources",
+            "sizeBytes": 1632004
+          }
+        ]
+      }
+    },
+    {
+      "name": "Missing loader file shows recoverable failure",
+      "passed": true,
+      "durationMs": 3
+    },
+    {
+      "name": "Loaded script without Unity factory fails clearly",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Unavailable WebAssembly is handled before loader injection",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Unavailable WebGL 2 is handled before loader injection",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Throwing graphics probe is handled",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Direct file URL produces hosting guidance",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Rejected Unity initialization is handled",
+      "passed": true,
+      "durationMs": 2
+    },
+    {
+      "name": "Synchronous Unity exception is handled",
+      "passed": true,
+      "durationMs": 3
+    },
+    {
+      "name": "Progress is clamped, monotonic and ignores nonfinite values",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Loader timeout fires at 30 seconds and ignores late load",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Slow Unity startup offers retry without falsely failing",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Background visibility does not cause a false stall warning",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Successful startup reaches ready and clears timers",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Graphics context loss after startup shows restart UI",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Late Unity success after failure is discarded and quit",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Fatal Unity banner cannot be overwritten by ready state",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Nonfatal Unity banner permits successful startup",
+      "passed": true,
+      "durationMs": 1
+    },
+    {
+      "name": "Retry buttons request page reload",
+      "passed": true,
+      "durationMs": 2
+    },
+    {
+      "name": "Tablet render scale respects configured pixel budget",
+      "passed": true,
+      "durationMs": 1,
+      "details": {
+        "simulatedCssWidth": 1024,
+        "simulatedCssHeight": 1366,
+        "suppliedRenderScale": 1.336886926581898
+      }
+    },
+    {
+      "name": "Fullscreen control remains hidden when unsupported",
+      "passed": true,
+      "durationMs": 1
+    }
+  ],
+  "buildMetadata": {
+    "validated": true,
+    "unityRebuilt": true,
+    "unityVersion": "6000.3.8f1",
+    "buildKind": "Unity Build Automation",
+    "builtAtUtc": "2026-12-06T20:26:00.9247418Z",
+    "artifactCount": 101,
+    "compiledArtifacts": {
+      ".loader.js": "Build/WebGL.loader.js",
+      ".framework.js": "Build/WebGL.framework.js",
+      ".data": "Build/WebGL.data",
+      ".wasm": "Build/WebGL.wasm"
+    },
+    "sourceComparison": "not requested",
+    "comparedSourceFiles": 0,
+    "buildRewrittenPaths": [],
+    "lineEndingEquivalentSources": [],
+    "documentedMetadataRewriteCount": 0,
+    "documentedMetadataRewrites": [],
+    "metadataVerificationLimit": null,
+    "additionalGeneratedMetaFiles": 0,
+    "additionalBuildSources": [],
+    "imported": false
+  },
+  "passed": 27,
+  "failed": 0,
+  "result": "passed"
+}

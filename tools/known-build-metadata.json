@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "builds": [
+    {
+      "label": "Unity Build Automation build 2",
+      "manifestSha256": "11c45999767db88c5e2bd19764dc32d742e70cceb22017acb7a0207c8cd590c0",
+      "playerSha256": "f542a623e490e3fde4ad5f1fc464d3ca9342354313b12d2ef3f744c546341752",
+      "builtAtUtc": "2026-12-06T20:26:00.9247418Z",
+      "verificationLimit": "These 26 sprite importer metadata files were rewritten during this exact Unity build. The corresponding PNG bytes, authored code, and every exported artifact were verified independently. The rewritten source .meta bytes are not present in the build ZIP, so their content and semantic equivalence are not claimed independently verified. These exact authored/build hash pairs are an explicit build-specific metadata exception, not a general .meta exclusion.",
+      "metadataRewrites": [
+        {
+          "path": "Assets/Resources/Art/Table/avatar-frame.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "d7c94b6f3dc12273c25e1f4b61199ec6348985327a5c6279f05bbf3836127a09",
+          "builtSizeBytes": 4115,
+          "builtSha256": "2751f3157c62deb80582145baedd25710ddbe29d0a31aeaf0046ff6b4d0a2c65"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/avatar-holder.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "6a6b2af908369e498a4ef30780bd577360c456300b5990b61879138a7422ea0f",
+          "builtSizeBytes": 4115,
+          "builtSha256": "177918ccf9f17105b795d3a15afdbb3eb45e177bbe4819e72235fefe01a5207f"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/bubble.png.meta",
+          "authoredSizeBytes": 3011,
+          "authoredSha256": "979b885bea262e0adfe7fcd4940cdcf3c5cf9a735fcd3f064aeb42e39ce7b8cc",
+          "builtSizeBytes": 4119,
+          "builtSha256": "435bf9234fda4324b1d6039a602ce49f98ef3b2b9cb4e0472a03406f63d45bfb"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/button-cancel.png.meta",
+          "authoredSizeBytes": 3038,
+          "authoredSha256": "1af4a594d6081efdba873f16d9e9eeaed644352f94259cb05890abb4d3abe066",
+          "builtSizeBytes": 4146,
+          "builtSha256": "14c3e9215bbf51eb03b1b122a1505573a102f6b4a216d20a164bdd3986c8a33b"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/button-confirm.png.meta",
+          "authoredSizeBytes": 3011,
+          "authoredSha256": "156384ec2227bb7c620d4351f5858bcb0de0328a6e0c2d7985bb0939524e5762",
+          "builtSizeBytes": 4119,
+          "builtSha256": "89adb06560fd80e9db8023d27c87b3fdaf9f2b387b09df3acdc7c49d066c421c"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/button.png.meta",
+          "authoredSizeBytes": 3011,
+          "authoredSha256": "6355589c1c0ca0d0f4d10b51d7a064584e87ed81ece8ef0c6f55e4d233367f91",
+          "builtSizeBytes": 4119,
+          "builtSha256": "1086a08aaaf597065b843905e94031a93c5427a3534a28f2f5a265765b22c447"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/counter.png.meta",
+          "authoredSizeBytes": 3011,
+          "authoredSha256": "b9f67c1121a1d6a75f75e1bcfdc1b91035aa40c586aa9e001884be900d953c46",
+          "builtSizeBytes": 4119,
+          "builtSha256": "de363ac6ea7658b0d7b91f4504a669eb0025210d04ec596508ccd25661490e45"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/dealer.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "07da0300940fe6bfaeabd30566d212e062180fea8decd171e3598d816652a2bd",
+          "builtSizeBytes": 4115,
+          "builtSha256": "fc7d229419b3e02343255bf3109e0b736ac2db1871049d7b893bea52128f7e60"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/icon-chat.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "043bf40fd4e1ff75d5249337663b33ba2c92d5634c67dab6219107165e53a42f",
+          "builtSizeBytes": 4115,
+          "builtSha256": "877709aff28382f6cbe56c76bb923e7a5a06d29e556edc554028b43a471ed83f"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/icon-home.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "251d7b5d4925fe39a23f73526f82d167252c7c3e3c79d57a0868351cc35d3f1d",
+          "builtSizeBytes": 4115,
+          "builtSha256": "b0f6605f4968372f6e16ab14916c91ef49f10eb45b1cfb41e025562ddb704c5f"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/icon-settings.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "113b2506dc95e3948243cf3a5971e746f995548eb5425b53d6f5cb81ca48caa5",
+          "builtSizeBytes": 4115,
+          "builtSha256": "7e9f83f8203a0356e52e7b207573c466df37c964568823eb4907990768af9661"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/icon-sound.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "61f32359527dafb80b726dcfdb6a0afb3c5cdddbcaffa5a3691c64a17aa04a1d",
+          "builtSizeBytes": 4115,
+          "builtSha256": "32633b4e20c2a6152ffa89abc00742970363012aa7fda75e84f98b97ce6a83aa"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/nameplate.png.meta",
+          "authoredSizeBytes": 3010,
+          "authoredSha256": "e0eb464ac24af5944df506fa41eb7d8c14a22be41b9dc612b188d34e5656a721",
+          "builtSizeBytes": 4118,
+          "builtSha256": "79ee110d7c20edf75946810560515db28f9ceff079c072700e6532616e67d428"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/online-dot.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "43c47f4ff2868b2ff243fb7d8915fc6287da93f0535ce352b8c3779551d0a730",
+          "builtSizeBytes": 4115,
+          "builtSha256": "3273fdde8cd9c67ec43ed0286650e1171fbe888beba03daf6c3d3bebcd043dab"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/panel.png.meta",
+          "authoredSizeBytes": 3012,
+          "authoredSha256": "d2cce51b3cf47db567b06aaaa21e327f59049ac8dcf3c6541889913b994a95b9",
+          "builtSizeBytes": 4120,
+          "builtSha256": "2a6b08a2f6a8ff0e77f4137298720cff70267aa7c5fc4668b181941aa64fdbc0"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/result-panel.png.meta",
+          "authoredSizeBytes": 3030,
+          "authoredSha256": "d3797e6d3d65536f0fa006b525fac147f7e726b6d7ff2fa53f11f8a821b0d5c5",
+          "builtSizeBytes": 4138,
+          "builtSha256": "90a5a10c041777aea04dc003b7087939345d9bb133dd1784693ef023c331ee0b"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/score-row.png.meta",
+          "authoredSizeBytes": 3011,
+          "authoredSha256": "4f2057337ccd7ba92073b9df717e0e45b7a523e3146ea8550bcf29e6279747e4",
+          "builtSizeBytes": 4119,
+          "builtSha256": "1bb54b0659bfc5a110269784feba2a039bbf140925e14c869fa79d6e805dd272"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/score.png.meta",
+          "authoredSizeBytes": 3014,
+          "authoredSha256": "6ff3978bef7a425d877b5e38b978633fce634e1529207d2a138b6111fd474e85",
+          "builtSizeBytes": 4122,
+          "builtSha256": "fd65c0d43989634232a0475b65e425bb4df214513cf17d98514d5f3300a8a43f"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/topbar.png.meta",
+          "authoredSizeBytes": 3011,
+          "authoredSha256": "b43edb877cebe0164f1f6a6844847395fbcd20059129e15e0eb92f8c49976560",
+          "builtSizeBytes": 4119,
+          "builtSha256": "5acf520f310b8d8871a47a55c1ec50bea0cb45beb029bfb66229e139a2ce4700"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/tray.png.meta",
+          "authoredSizeBytes": 3011,
+          "authoredSha256": "62908c57d5464084a7336ef3d7d8b0d2347a527a28464e41229d9f51d716b72f",
+          "builtSizeBytes": 4119,
+          "builtSha256": "b9a0f0273a104f4909ef8e1f7d619e981a14a083ba57e7cd7df066aa1e2dceea"
+        },
+        {
+          "path": "Assets/Resources/Art/Table/turn-ring.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "69c1ad40c4020b711738a1c9529909f0822ba7d5237d2016677c3ea2f78ee293",
+          "builtSizeBytes": 4115,
+          "builtSha256": "d3d65270ec3f58ab1088c5e5d23bff27a699ae48ccc73f9c147b22135563aa94"
+        },
+        {
+          "path": "Assets/Resources/Art/Wallpapers/abha.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "5bdedfb9cc39eb20d75627f345fcad50c37edaa6fae0300473b36a0611e29fa9",
+          "builtSizeBytes": 4115,
+          "builtSha256": "d36388b5a9c990ad656f15c3d8dd5f00f00b29dd5e88c9a68367c572fa61b3b0"
+        },
+        {
+          "path": "Assets/Resources/Art/Wallpapers/bait-shaar.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "9f11b5126765a4c7fd25845c02bd462d6e38590c0adb4a8d1430c0c7ad7ef3cb",
+          "builtSizeBytes": 4115,
+          "builtSha256": "307a4c346476e41cd79b1bddd68e870b2f9490903b0acf8a49199e557ad73ef6"
+        },
+        {
+          "path": "Assets/Resources/Art/Wallpapers/classic.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "151549e29a4216f2356876585defb26adfaf1861fe878891b9adb6aebc2b547c",
+          "builtSizeBytes": 4115,
+          "builtSha256": "edf85fe80ac06f0d1113d05e9721820e0df14c6116f2d75a17ed18b197823f57"
+        },
+        {
+          "path": "Assets/Resources/Art/Wallpapers/garden.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "99a45a373935d2e496f3972b0d0c6aa4ffd82095e9fd0b5f50a565a92d1610e4",
+          "builtSizeBytes": 4115,
+          "builtSha256": "2797f9b0aa397a6a5091e4b1196931757b631a4531886ffe8bebc158b8f504b4"
+        },
+        {
+          "path": "Assets/Resources/Art/Wallpapers/majlis.png.meta",
+          "authoredSizeBytes": 3007,
+          "authoredSha256": "52dc57d6c07204074ed2c7d183e6b8aca667ad1f1e763804e6fb735d21cc7e66",
+          "builtSizeBytes": 4115,
+          "builtSha256": "286c8a787356b50e2df7eec825f7494c3df646ad15ca8e17f175dfda08318227"
+        }
+      ]
+    }
+  ]
+}

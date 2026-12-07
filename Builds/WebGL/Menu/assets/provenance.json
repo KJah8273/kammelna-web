@@ -1122,6 +1122,810 @@
       ],
       "sha256": "76feda6836496f3f04a7942598c9b6da5690ba57625957f7e41768439cf89370",
       "note": "Original blank beige nine-slice panel chosen for the new-player rank caption. No text or original pixels were removed."
+    },
+    {
+      "file": "wallpapers/classic-phone.png",
+      "size": [
+        1080,
+        1921
+      ],
+      "sourceSprite": "Sprite/defaultRoomTheme_gamePlay.asset",
+      "sourceSpriteSha256": "c80454fca3ad45b82222aad60b99abcb1d3940e39a980620053b9a3bf48c6bcc",
+      "atlas": "Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (26) 1-b0cb838b.png",
+      "atlasSha256": "a6b15d1616dadf81e8f57ead15b83e5eece36225f8ea6a2adf155fde7898300d",
+      "rectLowerLeft": [
+        0,
+        0,
+        1080,
+        1921
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "ac68929ad1e0677afb81b22b229a5c4c7a3c042b64c96c86a84720da1ad370b2",
+      "sha256": "a429fa16663c3b1c686f4b41f76d9af578b3a95031b88e856909187770c7aacf",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/classic-tablet.png",
+      "size": [
+        2048,
+        1534
+      ],
+      "sourceSprite": "Sprite/defaultRoomTheme_gamePlay_tablet.asset",
+      "sourceSpriteSha256": "6e92484eec35675944fef4f485e6ba6e8bedd7c990f9bce49208d23eeb321614",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (29)-a7958918.png",
+      "atlasSha256": "4079ed1f5c01bd9213bf1f1af761560c047b51f9cce2aa459e814093f4a4938f",
+      "rectLowerLeft": [
+        0,
+        0,
+        2048,
+        1534
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "d90556a90264a89dc345227d1b26e9f989231573ba3c717e058159490700d3cf",
+      "sha256": "d8a9cfc698470b588812ab2a7d0f248c791240456f97ec16561c7386dfb20f4c",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/classic-thumb.webp",
+      "size": [
+        169,
+        300
+      ],
+      "sourceFile": "wallpapers/classic-phone.png",
+      "sha256": "ed562c10ac74ae113cd1cd6949b94e099d8a7844599c34012ba0547951348151",
+      "method": "Gallery preview resized from the recovered phone sprite; WebP quality 88. Full-size PNG is unchanged."
+    },
+    {
+      "file": "wallpapers/majlis-phone.png",
+      "size": [
+        473,
+        829
+      ],
+      "sourceSprite": "Sprite/roomTheme_majlis.asset",
+      "sourceSpriteSha256": "012271f86649de19e859d73070a13df7dcb2950e8823986855a0fa794ce921ef",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Pre Login Popups-d6c214f4.png",
+      "atlasSha256": "9fcdecb354a4ada36ef60d4f95433d01accd4eaaeab4e8e21f8aee58fbce35a7",
+      "rectLowerLeft": [
+        3115,
+        1079,
+        473,
+        829
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "5b1cee04c74922a7ef3755e746baa827d5ad1f979444a1333fd86e875849c97f",
+      "sha256": "bbf2f46261a237fd8d8fc5442dd52d044c716a01fb4d8aa05f2df69754323587",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/majlis-tablet.png",
+      "size": [
+        2048,
+        1160
+      ],
+      "sourceSprite": "Sprite/roomTheme_majlis_tablet.asset",
+      "sourceSpriteSha256": "953ee6fc1e6852acb78a5d5ad9dcfc00e96a94af79be28ea2886e8a46cac6b7d",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Pre Login Popups-d6c214f4.png",
+      "atlasSha256": "9fcdecb354a4ada36ef60d4f95433d01accd4eaaeab4e8e21f8aee58fbce35a7",
+      "rectLowerLeft": [
+        0,
+        0,
+        2048,
+        1160
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "237a21f8b7a3ea205b3304c9845c7e2182cb0a402d82395562fba61538d8e600",
+      "sha256": "f2e608d900aecf83c3a88813cd7290586d64b6b82d39e0144b7ec93d3c72d279",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/majlis-thumb.webp",
+      "size": [
+        171,
+        300
+      ],
+      "sourceFile": "wallpapers/majlis-phone.png",
+      "sha256": "c650f6fb892fef67703a7d7ac27c8ee668c43de13d9b8aa605e872419d9ed93a",
+      "method": "Gallery preview resized from the recovered phone sprite; WebP quality 88. Full-size PNG is unchanged."
+    },
+    {
+      "file": "wallpapers/bait-shaar-phone.png",
+      "size": [
+        1126,
+        2001
+      ],
+      "sourceSprite": "Sprite/roomTheme_bytShaar.asset",
+      "sourceSpriteSha256": "bd0c9f05041474433bc17ba3df67fe9901925110c4a9d7cc4c3f3f46f57732a9",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (20) 1-eb51ec61.png",
+      "atlasSha256": "31d678a243fe3c2751b19b3f34bfe2628b0c95ac553e2d05524f7abb047d3692",
+      "rectLowerLeft": [
+        0,
+        0,
+        1126,
+        2001
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "bf784b328c3a5512e8e1473962a3b387c69da704886363c9b13f506c33b9d29a",
+      "sha256": "359f00d75abad993a662c124358c37b21a1d826d6723b78f5ef1c31464e6f386",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/bait-shaar-tablet.png",
+      "size": [
+        2048,
+        1160
+      ],
+      "sourceSprite": "Sprite/roomTheme_bytShaar_tablet.asset",
+      "sourceSpriteSha256": "3f388a07cfdc5585eec5608f58bffd469af1f2c4c080610835b39c34dc1be4d6",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (62)-0e39f217.png",
+      "atlasSha256": "11eed27b1a07ac9762db1400b1832cd71cef89d539dfc711684f69772ccfb319",
+      "rectLowerLeft": [
+        0,
+        0,
+        2048,
+        1160
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "b4479ba5039c1770975c69e0baeb461413ab9f177f1833cabcb22de25a0c26d7",
+      "sha256": "4bd82789c5a132c46d9de20c9626dbd64ffea5b73e10bbd7fcb2e1e5da613b03",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/bait-shaar-thumb.webp",
+      "size": [
+        169,
+        300
+      ],
+      "sourceFile": "wallpapers/bait-shaar-phone.png",
+      "sha256": "c905287f409130b60f9f19f7da58af3b78f50a11a5f2d8f5035ad5563f1bf153",
+      "method": "Gallery preview resized from the recovered phone sprite; WebP quality 88. Full-size PNG is unchanged."
+    },
+    {
+      "file": "wallpapers/garden-phone.png",
+      "size": [
+        473,
+        829
+      ],
+      "sourceSprite": "Sprite/roomTheme_park.asset",
+      "sourceSpriteSha256": "e06b3447f418f18426b9d3c02dc17076a538d19b81ed60978f89721d454320f7",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Pre Login Popups-d6c214f4.png",
+      "atlasSha256": "9fcdecb354a4ada36ef60d4f95433d01accd4eaaeab4e8e21f8aee58fbce35a7",
+      "rectLowerLeft": [
+        2534,
+        2206,
+        473,
+        829
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "89476947bb03051029349594279c36926b8305cd2354a2edbac0128c2c016b08",
+      "sha256": "72a783af7c409c858dd01309484e49d6ac50c17c3ce35ba243e072842e97d5be",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/garden-tablet.png",
+      "size": [
+        2048,
+        1149
+      ],
+      "sourceSprite": "Sprite/roomTheme_park_tablet.asset",
+      "sourceSpriteSha256": "7dd62ac46e1ec9170e58033d38cf26415ac79cbb73a60b8b652f3c93566f15d2",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Pre Login Popups-d6c214f4.png",
+      "atlasSha256": "9fcdecb354a4ada36ef60d4f95433d01accd4eaaeab4e8e21f8aee58fbce35a7",
+      "rectLowerLeft": [
+        0,
+        2334,
+        2048,
+        1149
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "7c99d1e70ba83461baaaff7fbab00f9f9bdc7299f66a25a0198a7397b61a6493",
+      "sha256": "31ab85957458a99db38d3b0170170421c13a9ea064ae9badb18bfc8ebf64aeca",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/garden-thumb.webp",
+      "size": [
+        171,
+        300
+      ],
+      "sourceFile": "wallpapers/garden-phone.png",
+      "sha256": "ce5ded376bfd7fa37a6bfb0b71bb1aca9f2f58a2b1d0a0391ffc071685429020",
+      "method": "Gallery preview resized from the recovered phone sprite; WebP quality 88. Full-size PNG is unchanged."
+    },
+    {
+      "file": "wallpapers/abha-phone.png",
+      "size": [
+        473,
+        829
+      ],
+      "sourceSprite": "Sprite/roomTheme_abhaMountain.asset",
+      "sourceSpriteSha256": "789903efe2e33277655aa64c08814dc09cf62e8bda7b7a9503e4d177aaf470a8",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Pre Login Popups-d6c214f4.png",
+      "atlasSha256": "9fcdecb354a4ada36ef60d4f95433d01accd4eaaeab4e8e21f8aee58fbce35a7",
+      "rectLowerLeft": [
+        3115,
+        1915,
+        473,
+        829
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "fef437b3aa8fe2b42a50aaaf55014fcfa18b032b349ba48a195c2fc99aab3561",
+      "sha256": "370b296afcd0a6008ccc09871afbae7c1eb271dbd5ab57d30c1685d5dc32f344",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/abha-tablet.png",
+      "size": [
+        2048,
+        1160
+      ],
+      "sourceSprite": "Sprite/roomTheme_abhaMountain_tablet.asset",
+      "sourceSpriteSha256": "7ed8b9ed416a52ff4d3a38b3ece3b35e5245f7e5ad4f7357553eb265f5a2df7b",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Pre Login Popups-d6c214f4.png",
+      "atlasSha256": "9fcdecb354a4ada36ef60d4f95433d01accd4eaaeab4e8e21f8aee58fbce35a7",
+      "rectLowerLeft": [
+        0,
+        1167,
+        2048,
+        1160
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "6442950e854a58d9da068ec6cedde28ad6b6903323ec48711d2f4bdf2561db12",
+      "sha256": "9fb2b2f3d8034893c1c6cdeda4d16402c403f2461efaa4e9c5528a4f1b54ac12",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "wallpapers/abha-thumb.webp",
+      "size": [
+        171,
+        300
+      ],
+      "sourceFile": "wallpapers/abha-phone.png",
+      "sha256": "bf0f3f04cf21353a0d0969f15a84ced34daf7fbce71e307121eacba2eb5e96fd",
+      "method": "Gallery preview resized from the recovered phone sprite; WebP quality 88. Full-size PNG is unchanged."
+    },
+    {
+      "file": "shop-background.png",
+      "size": [
+        615,
+        761
+      ],
+      "sourceSprite": "Sprite/store_background_tiled.asset",
+      "sourceSpriteSha256": "16ad26714c6a44102abe058d012e32a3ccb19322ffe43f6a5f365589cabc8d2d",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-06T Store_06 Store_Menu Popups-4003cda1.png",
+      "atlasSha256": "e0677307548af5d7bd82b4401dbec235f440a098cd915c9e7a9f53c1d834e933",
+      "rectLowerLeft": [
+        954,
+        538,
+        615,
+        761
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "f3a09efcc935db385df4ad4666c52580ea1629b38d5bcde07c058469976d94cf",
+      "sha256": "226d6fa9b8b13e98b58caf5a29b6b5981328c8b1095fa01ebe7695ee8b2b1ea4",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "shop-item-panel.png",
+      "size": [
+        569,
+        821
+      ],
+      "sourceSprite": "Sprite/store_item_panel.asset",
+      "sourceSpriteSha256": "641e194a7312ba2d5ecffb6ad3ca6cee5e97efccfa04cca909b003d763574edb",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (29)-a7958918.png",
+      "atlasSha256": "4079ed1f5c01bd9213bf1f1af761560c047b51f9cce2aa459e814093f4a4938f",
+      "rectLowerLeft": [
+        3199,
+        2055,
+        569,
+        821
+      ],
+      "borderLeftBottomRightTop": [
+        100.0,
+        172.0,
+        100.0,
+        100.0
+      ],
+      "rgbaPixelSha256": "8f51886d5bb58a81c2423926aff5f78c4b690cb37f5bb2051edccc03cfffce14",
+      "sha256": "2a6e08afdba1851fffe75e820532a1243aa5304b28de2e8658b629fb3fbdd857",
+      "method": "Unmodified original sprite pixels; PNG encoded without resizing or recoloring."
+    },
+    {
+      "file": "room-card-panel.png",
+      "size": [
+        754,
+        342
+      ],
+      "sourceSprite": "Sprite/brown_panel_2_0.asset",
+      "spriteSha256": "ba79f03f88403fb8be27f987d0e16f53dd60dd6a6fc0c60ff3321a69f610c721",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Read Write Enabled Sprites (Bundles)-fa87102d_0.png",
+      "atlasSha256": "53e4037140a2a3cc0a4ebd563d49bbcc777253616ac709506e4be80d41bd051c",
+      "rectLowerLeft": [
+        0,
+        3321,
+        754,
+        342
+      ],
+      "borderLeftBottomRightTop": [
+        80.0,
+        64.0,
+        80.0,
+        64.0
+      ],
+      "rgbaPixelSha256": "e6ac1932ea6990c35f133e6bf578a916ae8aef44a3b9f248adb163407333c038",
+      "sha256": "76feda6836496f3f04a7942598c9b6da5690ba57625957f7e41768439cf89370",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-dialog-panel.png",
+      "size": [
+        841,
+        553
+      ],
+      "sourceSprite": "Sprite/brown_panel.asset",
+      "spriteSha256": "c7791bcd669f8feef965cccb23016ed62beef16486e8881da64f9c76bf6143f0",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Multiple Bundles (25) 1-90d288fb.png",
+      "atlasSha256": "e5fca00adb2bae0995a1d43d31b0f7771339f9e9fbd090245950628fdae9d496",
+      "rectLowerLeft": [
+        991,
+        0,
+        841,
+        553
+      ],
+      "borderLeftBottomRightTop": [
+        135.0,
+        140.0,
+        135.0,
+        130.0
+      ],
+      "rgbaPixelSha256": "e8116fd54c45e50a8907d261f2871dc990c46ecd761b732b14da964fa3e4f329",
+      "sha256": "7f9d3c959e244a79532a14f1531978219e7f2e0312fb5c8e6a590a01a6880085",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-header.png",
+      "size": [
+        1024,
+        249
+      ],
+      "sourceSprite": "Sprite/darkBrown_gradient_rect_panel.asset",
+      "spriteSha256": "29caaef923c2dceac037d4cdff1e8ede57b99f9814af17516ff12791a9756bbd",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (26) 2-b2a27948.png",
+      "atlasSha256": "aa2d464892272cccd4354932e5dab7d198ef0e41e17b7a278e613bfae400dab2",
+      "rectLowerLeft": [
+        0,
+        1540,
+        1024,
+        249
+      ],
+      "borderLeftBottomRightTop": [
+        69.18919,
+        70.03125,
+        69.18919,
+        19.885416
+      ],
+      "rgbaPixelSha256": "ecfc9c318907c0848089a80ffe2409218c1208f72aad295e935ea9f1fa05c0ac",
+      "sha256": "68e95b9ce41b4621ba5d7dbb9ad048c6082cf2ef4d71ed216f7622e9a3fb6a4a",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-input.png",
+      "size": [
+        289,
+        362
+      ],
+      "sourceSprite": "Sprite/lightBrown_deep.asset",
+      "spriteSha256": "19a6bc3e77feb977321ea8ae8f1c18bfc79e9865b340dac308ae9e8adf4c5bc9",
+      "atlas": "Texture2D/sactx-0-2048x2048-ETC2-Multiple Bundles (21)-cd57f22f.png",
+      "atlasSha256": "c750a13c16e293a709422715fcb5c19b328feacd1504c7f530c8dadc162eba7f",
+      "rectLowerLeft": [
+        957,
+        1294,
+        289,
+        362
+      ],
+      "borderLeftBottomRightTop": [
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "rgbaPixelSha256": "dacec8927e494d1df0efb624d72a888ce040a4a869bd385f7491ade4c2381fbc",
+      "sha256": "861fe979ec9a9deb6a8b7973335592505d0420c07e0050a98051b4eb5a6304a1",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-password-input.png",
+      "size": [
+        950,
+        334
+      ],
+      "sourceSprite": "Sprite/brown_alpha_deep_7.asset",
+      "spriteSha256": "a81304f1c8a72803760bb04064c1219895ea2a9a975c4f5f0f8552a66ad33bba",
+      "atlas": "Texture2D/sactx-0-2048x2048-ETC2-Multiple Bundles (21)-cd57f22f.png",
+      "atlasSha256": "c750a13c16e293a709422715fcb5c19b328feacd1504c7f530c8dadc162eba7f",
+      "rectLowerLeft": [
+        0,
+        1101,
+        950,
+        334
+      ],
+      "borderLeftBottomRightTop": [
+        57.0,
+        59.0,
+        72.0,
+        47.0
+      ],
+      "rgbaPixelSha256": "832ef359d8a4b1c5fc4bd7e14583f292a0ff2d9b517e5c2cb6a012d14d66c263",
+      "sha256": "5c75bb4a578060f6a5f7bd80978567be23acc9b92cfbc2c969a502c65e80993b",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-create-panel.png",
+      "size": [
+        1024,
+        959
+      ],
+      "sourceSprite": "Sprite/user_panel_0.asset",
+      "spriteSha256": "98305c9d96c3b24b15854cc177f35bddfd295bbb1547a9831b8ab1bd34149c47",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Read Write Enabled Sprites (Bundles)-fa87102d_0.png",
+      "atlasSha256": "53e4037140a2a3cc0a4ebd563d49bbcc777253616ac709506e4be80d41bd051c",
+      "rectLowerLeft": [
+        0,
+        998,
+        1024,
+        959
+      ],
+      "borderLeftBottomRightTop": [
+        175.40741,
+        243.7814,
+        175.40741,
+        143.23343
+      ],
+      "rgbaPixelSha256": "280fb299b2958ec6e1a55fd0ae21e60b9df7aefac3aeb0e274c357fb2d6c0ff0",
+      "sha256": "394b69f7bbdc6e843ebb05713be1cd514ba9b6be7e5c1e2a47f49165ba8d2edb",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-button-green.png",
+      "size": [
+        403,
+        199
+      ],
+      "sourceSprite": "Sprite/green_button_10_0.asset",
+      "spriteSha256": "bf407efcc485dc93e9be92346ea786e4b4e7c619adac75710396c4e6d9119adb",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Read Write Enabled Sprites (Bundles)-fa87102d_0.png",
+      "atlasSha256": "53e4037140a2a3cc0a4ebd563d49bbcc777253616ac709506e4be80d41bd051c",
+      "rectLowerLeft": [
+        1368,
+        1022,
+        403,
+        199
+      ],
+      "borderLeftBottomRightTop": [
+        102.0,
+        95.0,
+        102.0,
+        87.0
+      ],
+      "rgbaPixelSha256": "4e4c28d50481539cd6c3a351acc9f62d4296a45bf719bea46ff0ce123812c035",
+      "sha256": "3371c21455b96537bbdf54d2a3dcdd7b0f358d93c828c07afcdaca5f39b17e80",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-button-white.png",
+      "size": [
+        323,
+        199
+      ],
+      "sourceSprite": "Sprite/white_brownBorder_button_4_0.asset",
+      "spriteSha256": "1b1fd47f1a81c2abe46cad53a9dc278361931c4f8269e570d2854de950de02a0",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Read Write Enabled Sprites (Bundles)-fa87102d_0.png",
+      "atlasSha256": "53e4037140a2a3cc0a4ebd563d49bbcc777253616ac709506e4be80d41bd051c",
+      "rectLowerLeft": [
+        1346,
+        1434,
+        323,
+        199
+      ],
+      "borderLeftBottomRightTop": [
+        112.0,
+        90.0,
+        112.0,
+        84.0
+      ],
+      "rgbaPixelSha256": "43e34b18cde84315f52ee4f71b54ad7c3340a76a53e19153f7e7e928a4ae9e62",
+      "sha256": "257ec1c7f0909b7e878b39c2303f977c55dafc7fd9905e82ddaaa5e5a4db0cc2",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-lock-button.png",
+      "size": [
+        239,
+        239
+      ],
+      "sourceSprite": "Sprite/white_brownBorder_button_6_0.asset",
+      "spriteSha256": "68420833073bf13a526ebb7dfc4c3160ebd1f75714fee471b746f2993bb804f9",
+      "atlas": "Texture2D/sactx-0-2048x4096-ETC2-Read Write Enabled Sprites (Bundles)-fa87102d_0.png",
+      "atlasSha256": "53e4037140a2a3cc0a4ebd563d49bbcc777253616ac709506e4be80d41bd051c",
+      "rectLowerLeft": [
+        761,
+        3357,
+        239,
+        239
+      ],
+      "borderLeftBottomRightTop": [
+        90.0,
+        96.0,
+        91.0,
+        88.0
+      ],
+      "rgbaPixelSha256": "0e35be06141ee04e0e2b89960a891d026dbf5da07d417e940612117b3d42e3c1",
+      "sha256": "a23c7948e877a25b2874c7102987694f8fa385b9cb5ceffa2c3dd4d5db5e652f",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-lock.png",
+      "size": [
+        40,
+        48
+      ],
+      "sourceSprite": "Sprite/locked_black_2.asset",
+      "spriteSha256": "009d2d6452d396e0cf5216398cb06609b63cb390d480f885fd1ff5137f767d89",
+      "atlas": "Texture2D/sactx-0-1024x1024-ETC2-Multiple Bundles (23)-b5f73a53.png",
+      "atlasSha256": "7d45c590aa9362488760817b56ea559e26771b148cc7a4aaeaf8279775dab75c",
+      "rectLowerLeft": [
+        820,
+        196,
+        40,
+        48
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "bb1222d80a7ebb43fa57b8d480a944c2efd22ed8e75d8c6b9cbafb363c327961",
+      "sha256": "a914c5b1880578109a03d6728d0c410c94b0ac1c78ea4d3861399bd43d627178",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-unlock.png",
+      "size": [
+        40,
+        48
+      ],
+      "sourceSprite": "Sprite/unlocked_black_2.asset",
+      "spriteSha256": "f3e32bb9389b81d37d39f05e18faf9ff746236341055a563e36c0b83b9880926",
+      "atlas": "Texture2D/sactx-0-1024x1024-ETC2-Multiple Bundles (23)-b5f73a53.png",
+      "atlasSha256": "7d45c590aa9362488760817b56ea559e26771b148cc7a4aaeaf8279775dab75c",
+      "rectLowerLeft": [
+        53,
+        839,
+        40,
+        48
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "91f974f2122beb11f72fa8c0ec3c8f4eeb0fe2515895b95cfd64164bd1f6fdbf",
+      "sha256": "f2d969c80ed78972b32a6e8b23974cd54753b1736e1489df58456eda2cebafb5",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-password.png",
+      "size": [
+        84,
+        91
+      ],
+      "sourceSprite": "Sprite/password_red.asset",
+      "spriteSha256": "fa08531a32a02801d4c192d8e64b190d80fd50b2dfc7af65f33b4d0cde73877f",
+      "atlas": "Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (30)-212ec58f.png",
+      "atlasSha256": "c814163f8062c9bc7385db659966e23a1e659d68ff5f0a6d48f19787b3208cbb",
+      "rectLowerLeft": [
+        1649,
+        1283,
+        84,
+        91
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "aeac885702fe6f13c7ef84bf107eabbbdc84859e4583d35d6037db4ce991baad",
+      "sha256": "c1c7f4c0332744da930f5f1535245b61c116ce6bd3a4ceae78782debbd26cd60",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-close.png",
+      "size": [
+        75,
+        75
+      ],
+      "sourceSprite": "Sprite/x_brown.asset",
+      "spriteSha256": "f9b34d7cfb898b3541e14b57ac61cce5b9402c169d5b7b94f6b4aeed2d27cd69",
+      "atlas": "Texture2D/sactx-2-2048x4096-ETC2-Multiple Bundles (62)-0e39f217.png",
+      "atlasSha256": "8167276de1ed4b21185f90786b7265df94438d556d7fd72b818fc279314a7eeb",
+      "rectLowerLeft": [
+        1641,
+        1435,
+        75,
+        75
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "2be4ef88988b0457e63a5a5dd8b94857cd9069cf3204baad2372552c8b3f3ab1",
+      "sha256": "2fb37c8a400e499a7dcbb670cd06ced85a5cb3a75afc48012f03fc2c8b8d0cfa",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-create.png",
+      "size": [
+        44,
+        52
+      ],
+      "sourceSprite": "Sprite/create_room_brown_2.asset",
+      "spriteSha256": "1b6985d1dc8b283e9ceef1095ae5784bc6106c94cf0caaf2a1087623185966b5",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (27)-c9e93518.png",
+      "atlasSha256": "a8aff699680bd67d00f5ebaebf27a7ce8a3c7c5753fffa1f88cdd121e5e0c9f1",
+      "rectLowerLeft": [
+        1656,
+        2179,
+        44,
+        52
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "2b935f35ac01ab250b790df16a45e76d9e57d0a382908ef65104eb4d5ca320be",
+      "sha256": "6143591896e0f8151eb70368e3caba3d443a4d9a86d3e3754e7b38befa2f556e",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-seat-empty.png",
+      "size": [
+        639,
+        639
+      ],
+      "sourceSprite": "Sprite/circle_brown_alpha_deep.asset",
+      "spriteSha256": "521e2a369c8acdb34ee96fd63d26e9973b62de8407baea992ef1a9bce9e3c516",
+      "atlas": "Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (26)-b9bc7e26.png",
+      "atlasSha256": "d4654bb266ef8887f6bdc28a0295eb691696d9d49d52761bbe12ef1a9e364c2a",
+      "rectLowerLeft": [
+        1360,
+        785,
+        639,
+        639
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "44d042be84c92dd82f6039a4c947aab41ca37cf346d26a07df8d1e462df3016b",
+      "sha256": "70a9ec250f4073d40f2f03dd84e5268cc140cf6b27ebbecf49f23adbd44a765a",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-seat-plus.png",
+      "size": [
+        86,
+        87
+      ],
+      "sourceSprite": "Sprite/plus_brown.asset",
+      "spriteSha256": "595a00c9fea00fce3835193944043110bf330e365bf2502363f10540b98896b3",
+      "atlas": "Texture2D/sactx-2-4096x4096-ETC2-Multiple Bundles (35)-fab1b5d2.png",
+      "atlasSha256": "dc8006bd599825a9e53fcabf576374e68245101a23baa73700096bfe17523ab6",
+      "rectLowerLeft": [
+        3852,
+        2198,
+        86,
+        87
+      ],
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgbaPixelSha256": "089646c4ab889d710c43a99b416a633966c414117928b3edd55d9b53ce8e6d49",
+      "sha256": "110b6a55ea8e866814888b3a78515850831be72ce3c08f785699f91e8283fda1",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
+    },
+    {
+      "file": "room-row-base.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceSprite": "Sprite/white_panel_20_0.asset",
+      "spriteSha256": "19ddc9ed2065fea5a1a15446d476a9787661c3a7b4f679f5671769d361191b4d",
+      "atlas": "Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (24)-a601d71b_0.png",
+      "atlasSha256": "c010ed17ceabe19f7b18d0161b8b7299ee65b3f2e40fa19814ff2a13eead455f",
+      "rectLowerLeft": [
+        0,
+        2485,
+        1024,
+        1024
+      ],
+      "borderLeftBottomRightTop": [
+        140.0,
+        140.0,
+        140.0,
+        140.0
+      ],
+      "rgbaPixelSha256": "971d87f8dae74bd7a5e34fb43f122cac6163035e8be9a2d7e71affe28f66d4f6",
+      "sha256": "54009008df6f83cc3ecb9956dd2038bebaf7a0ab994833a173d88880c3dc8114",
+      "method": "Exact original m_RD.textureRect crop, Unity bottom-left to PNG row conversion; no resizing, recoloring, or pixel editing."
     }
   ],
   "notRecoveredFromThisArchive": [
@@ -1133,5 +1937,62 @@
     "KammelnaUnity(1).zip": "Uses existing reconstructed Resources/Art assets; no additional matching banner artwork.",
     "Library(1).zip, Builds(1).zip": "PNG paths belong to Unity/package editor resources; no separately named original tournament artwork.",
     "spriteScan": "2328 recovered sprite candidate assets searched by names and geometry; relevant wood/background/banner/panel images visually inspected."
+  },
+  "wallpaperShop": {
+    "sourceScenes": [
+      "Scenes/Phone/06 Store.unity",
+      "Scenes/Tablet/06T Store.unity"
+    ],
+    "sourcePrefab": "Prefabs/Features/Store/Items/Store Room Item.prefab",
+    "scope": "Web gallery uses recovered original wallpapers and store artwork; selection is stored locally. Applying a wallpaper in gameplay is delegated to the host adapter. Original online purchases and entitlements are not implemented.",
+    "wallpapers": [
+      {
+        "id": "classic",
+        "name": "الطاولة الأصلية",
+        "portrait": "wallpapers/classic-phone.png",
+        "landscape": "wallpapers/classic-tablet.png",
+        "thumbnail": "wallpapers/classic-thumb.webp"
+      },
+      {
+        "id": "majlis",
+        "name": "المجلس",
+        "portrait": "wallpapers/majlis-phone.png",
+        "landscape": "wallpapers/majlis-tablet.png",
+        "thumbnail": "wallpapers/majlis-thumb.webp"
+      },
+      {
+        "id": "bait-shaar",
+        "name": "بيت الشعر",
+        "portrait": "wallpapers/bait-shaar-phone.png",
+        "landscape": "wallpapers/bait-shaar-tablet.png",
+        "thumbnail": "wallpapers/bait-shaar-thumb.webp"
+      },
+      {
+        "id": "garden",
+        "name": "الحديقة",
+        "portrait": "wallpapers/garden-phone.png",
+        "landscape": "wallpapers/garden-tablet.png",
+        "thumbnail": "wallpapers/garden-thumb.webp"
+      },
+      {
+        "id": "abha",
+        "name": "جبال أبها",
+        "portrait": "wallpapers/abha-phone.png",
+        "landscape": "wallpapers/abha-tablet.png",
+        "thumbnail": "wallpapers/abha-thumb.webp"
+      }
+    ],
+    "omittedFromGallery": "The two original Fast Track wallpapers contain baked tournament titles, so they are excluded to honor the requested tournament removal without editing original artwork."
+  },
+  "roomUi": {
+    "sourcePrefabs": [
+      "Prefabs/UI/Shared/Room List/Rooms List Popup.prefab",
+      "Prefabs/UI/Shared/Room List/Room Card.prefab",
+      "Prefabs/Features/Menu/Create Game Popup-Mobile.prefab",
+      "Prefabs/Features/Room/Topbars - Controls/Components/Room Edit.prefab"
+    ],
+    "createLayout": "Original mobile Create Game popup places the room-name input and a lock button on the same row. Password Box is a separate overlay with a title, red password icon beside the input, cancel and green lock actions. The wallpaper chooser is a separate Room Item Selection section below the game options.",
+    "roomListLayout": "Original list uses a header/filter area and stacked room cards. Each card has a room title, lock status and game metadata, then two teams with four avatar/empty-seat slots and score labels.",
+    "scope": "Recovered artwork only. Host application supplies room creation, password checks, member state and online behavior."
   }
 }

@@ -67,7 +67,7 @@ jobs:
         run: node tools/check-menu-live.cjs Builds/WebGL "$RUNNER_TEMP/kammelna-menu-live"
 
       - name: Verify online Unity tables against the real service
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_online }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.verify_online) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verify online]')) }}
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/kammelna-browser-check/node_modules/playwright-core
           CHROME_BIN: /usr/bin/google-chrome
@@ -84,7 +84,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Preserve online verification evidence
-        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.verify_online }}
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.verify_online) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verify online]'))) }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kammelna-online-browser-check

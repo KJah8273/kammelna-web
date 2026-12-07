@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Focused, offline regression tests for build import and publication integrity."""
 import importlib.util
+import hashlib
+import gzip
 import json
 import stat
 import tempfile
@@ -88,6 +90,28 @@ class ImportTests(unittest.TestCase):
     def assert_old_output(self):
         self.assertEqual((self.output / "old-player.txt").read_text(), "keep until validated")
 
+    def pinned_metadata_fixture(self):
+        name = "Assets/Resources/Art/Table/fixture.png.meta"
+        file = self.project / name
+        self.write(file, "fileFormatVersion: 2\nguid: fixture\nTextureImporter: {}\n")
+        authored = self.describe(file, self.project)
+        built = b"fileFormatVersion: 2\r\nguid: fixture\r\nTextureImporter: {generated: true}\r\n"
+        built_entry = {"path": name, "sizeBytes": len(built), "sha256": hashlib.sha256(built).hexdigest()}
+        self.manifest["sources"].append(built_entry)
+        self.seal()
+        player = next(item for item in self.manifest["artifacts"] if item["path"].endswith(".wasm"))
+        policy = {"schemaVersion": 1, "builds": [{
+            "manifestSha256": importer.digest(self.export / "build-manifest.json"),
+            "playerSha256": player["sha256"],
+            "verificationLimit": "Fixture-only exception; rewritten metadata bytes are not independently verified.",
+            "metadataRewrites": [{"path": name, "authoredSizeBytes": authored["sizeBytes"],
+                                  "authoredSha256": authored["sha256"], "builtSizeBytes": built_entry["sizeBytes"],
+                                  "builtSha256": built_entry["sha256"]}],
+        }]}
+        policy_file = self.root / "known-build-metadata.json"
+        self.write(policy_file, json.dumps(policy))
+        return name, file, policy, policy_file
+
     def test_validate_then_import_dynamic_export_and_generated_meta(self):
         archive = self.zip()
         result = importer.import_build(archive, self.project, validate_only=True)
@@ -118,6 +142,97 @@ class ImportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "authored source"):
             importer.import_build(self.zip(), self.project)
         self.assert_old_output()
+
+    def test_utf8_line_endings_match_exact_size_and_hash_in_both_directions(self):
+        name = "Assets/Scripts/Game.cs"
+        file = self.project / name
+        lf = "class Game {\n// تعليق عربي\n}\n".encode("utf-8")
+        crlf = lf.replace(b"\n", b"\r\n")
+        entry = next(item for item in self.manifest["sources"] if item["path"] == name)
+        for local, exported, label in ((lf, crlf, "CRLF"), (crlf, lf, "LF")):
+            with self.subTest(manifestLineEndings=label):
+                self.write(file, local)
+                entry.update(sizeBytes=len(exported), sha256=hashlib.sha256(exported).hexdigest())
+                self.seal()
+                result = importer.import_build(self.zip(), self.project, validate_only=True)
+                self.assertEqual(result["lineEndingEquivalentSources"], [{"path": name, "manifestLineEndings": label}])
+                self.assertEqual(file.read_bytes(), local, "Comparison must not rewrite checkout inputs")
+                self.assert_old_output()
+        # A matching digest alone is insufficient: the manifest size must match.
+        entry["sizeBytes"] += 1
+        self.seal()
+        with self.assertRaisesRegex(ValueError, "authored source"):
+            importer.import_build(self.zip(), self.project, validate_only=True)
+
+    def test_line_ending_comparison_still_rejects_semantic_text_changes(self):
+        name = "Assets/Scripts/Game.cs"
+        self.write(self.project / name, b"class NewGame {}\n")
+        exported = b"class Game {}\r\n"
+        entry = next(item for item in self.manifest["sources"] if item["path"] == name)
+        entry.update(sizeBytes=len(exported), sha256=hashlib.sha256(exported).hexdigest())
+        self.seal()
+        with self.assertRaisesRegex(ValueError, "authored source"):
+            importer.import_build(self.zip(), self.project)
+        self.assert_old_output()
+
+    def test_binary_or_invalid_utf8_newlines_cannot_use_text_equivalence(self):
+        for name, data in (
+            ("Assets/payload.bin", b"ASCII binary\nbytes"),
+            ("Assets/image.png", b"ASCII binary\nbytes"),
+            ("Assets/payload.asset", b"\x00binary\nbytes"),
+            ("Assets/payload.meta", b"\xffinvalid UTF-8\nbytes"),
+        ):
+            with self.subTest(path=name):
+                file = self.project / name
+                self.write(file, data)
+                entry = self.describe(file, self.project)
+                self.manifest["sources"].append(entry)
+                self.seal()
+                # Raw bytes remain valid, even for binary serialized Unity data.
+                importer.import_build(self.zip(), self.project, validate_only=True)
+                altered = data.replace(b"\n", b"\r\n")
+                entry.update(sizeBytes=len(altered), sha256=hashlib.sha256(altered).hexdigest())
+                self.seal()
+                with self.assertRaisesRegex(ValueError, "authored source"):
+                    importer.import_build(self.zip(), self.project, validate_only=True)
+                self.assert_old_output()
+                self.manifest["sources"].remove(entry)
+                file.unlink()
+
+    def test_pinned_metadata_exception_is_explicit_and_still_requires_artifact_hashes(self):
+        name, file, policy, policy_file = self.pinned_metadata_fixture()
+        with mock.patch.object(importer, "KNOWN_METADATA_PATH", policy_file):
+            result = importer.import_build(self.zip(), self.project, validate_only=True)
+            self.assertEqual(result["documentedMetadataRewriteCount"], 1)
+            self.assertEqual(result["documentedMetadataRewrites"], [name])
+            self.assertEqual(result["comparedSourceFiles"], 4, "Unverified rewritten metadata is not counted as hash-matched")
+            self.assertIn("not independently verified", result["sourceComparison"])
+            self.assertEqual(result["metadataVerificationLimit"], policy["builds"][0]["verificationLimit"])
+            self.assert_old_output()
+            self.write(self.export / "Build/CloudGame.data", "damaged payload")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                importer.import_build(self.zip(), self.project)
+            self.assert_old_output()
+
+    def test_pinned_metadata_rejects_changed_authoring_manifest_or_player_pin(self):
+        name, file, policy, policy_file = self.pinned_metadata_fixture()
+        original = file.read_bytes()
+        with mock.patch.object(importer, "KNOWN_METADATA_PATH", policy_file):
+            self.write(file, original + b"changed: true\n")
+            with self.assertRaisesRegex(ValueError, "authored source"):
+                importer.import_build(self.zip(), self.project, validate_only=True)
+            self.write(file, original)
+            policy["builds"][0]["playerSha256"] = "0" * 64
+            self.write(policy_file, json.dumps(policy))
+            with self.assertRaisesRegex(ValueError, "authored source"):
+                importer.import_build(self.zip(), self.project, validate_only=True)
+            policy["builds"][0]["playerSha256"] = next(item["sha256"] for item in self.manifest["artifacts"] if item["path"].endswith(".wasm"))
+            self.write(policy_file, json.dumps(policy))
+            self.manifest["builtAtUtc"] = "2026-12-07T00:00:00Z"
+            self.seal()
+            with self.assertRaisesRegex(ValueError, "authored source"):
+                importer.import_build(self.zip(), self.project, validate_only=True)
+            self.assert_old_output()
 
     def test_unsafe_archive_paths_and_links_are_rejected(self):
         symlink = zipfile.ZipInfo("symlink")
@@ -161,16 +276,61 @@ class ImportTests(unittest.TestCase):
             importer.import_build(self.zip(), self.project)
         self.assert_old_output()
 
-    def test_dynamic_player_pack_restore_and_manifest_validation(self):
+    def test_dynamic_player_and_data_pack_restore_and_manifest_validation(self):
         packer.prepare(self.export, pack=True)
         wasm = self.export / "Build/CloudGame.wasm"
+        data = self.export / "Build/CloudGame.data"
+        original_data = data.read_bytes()
+        metadata = json.loads((self.export / "Build/packed-data.json").read_text())
+        self.assertEqual(metadata, {"file": "CloudGame.data", "bytes": len(original_data),
+                                    "sha256": hashlib.sha256(original_data).hexdigest()})
         wasm.unlink()
+        data.unlink()
+        with self.assertRaisesRegex(ValueError, "inventory differs"):
+            importer.validate_export(self.export, self.project)
         packer.prepare(self.export)
         self.assertEqual(wasm.read_bytes(), b"\0asm\1\0\0\0")
+        self.assertEqual(data.read_bytes(), original_data)
+        self.assertTrue(importer.validate_export(self.export, self.project)["validated"])
+        # An already restored WASM must not prevent independently restoring data.
+        wasm_mtime = wasm.stat().st_mtime_ns
+        data.unlink()
+        packer.prepare(self.export)
+        self.assertEqual(data.read_bytes(), original_data)
+        self.assertEqual(wasm.stat().st_mtime_ns, wasm_mtime)
         self.assertTrue(importer.validate_export(self.export, self.project)["validated"])
         self.write(self.export / "Build/CloudGame.wasm.gz", b"bad gzip")
         with self.assertRaises(OSError):
             importer.validate_export(self.export, self.project)
+
+    def test_legacy_wasm_only_packing_keeps_uncompressed_data_supported(self):
+        packer.prepare(self.export, pack=True)
+        (self.export / "Build/packed-data.json").unlink()
+        (self.export / "Build/CloudGame.data.gz").unlink()
+        (self.export / "Build/CloudGame.wasm").unlink()
+        packer.prepare(self.export)
+        self.assertTrue(importer.validate_export(self.export, self.project)["validated"])
+        self.assertEqual((self.export / "Build/CloudGame.data").read_bytes(), b"data fixture")
+
+    def test_corrupt_compressed_data_fails_import_and_restore_without_writing_output(self):
+        packer.prepare(self.export, pack=True)
+        archive = self.export / "Build/CloudGame.data.gz"
+        data = self.export / "Build/CloudGame.data"
+        self.write(archive, b"invalid gzip")
+        with self.assertRaises(OSError):
+            importer.validate_export(self.export, self.project)
+        data.unlink()
+        with self.assertRaises(OSError):
+            packer.prepare(self.export)
+        self.assertFalse(data.exists())
+        self.assertFalse(data.with_name(data.name + ".tmp").exists())
+        # Valid gzip with wrong original bytes must fail the size/hash gate too.
+        self.write(archive, gzip.compress(b"fake fixture", mtime=0))
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            packer.prepare(self.export)
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            importer.validate_export(self.export, self.project)
+        self.assertFalse(data.exists())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,24 @@
+Kammelna UI regression tests
+2026-12-06T20:20:43.3239477Z
+
+PASS Arabic-Indic scores retain digit order
+PASS Persian digits retain order
+PASS Arabic-Indic number alone
+PASS Western version number
+PASS Lam-alef remains isolated after alef
+PASS Lam-alef stops joining the next word letter
+PASS Two lam-alef ligatures do not join
+PASS Combining marks remain with their base
+PASS Latin brackets keep their orientation
+PASS Nested Latin brackets
+PASS Arabic brackets are mirrored with the RTL run
+PASS Spaces survive mixed Arabic and number runs
+PASS Emoji surrogate pair stays intact
+PASS Wrapping retains logical paragraph order
+PASS Wrapping retains blank paragraphs
+PASS Long tokens split at intact text elements
+PASS Latin-only labels are preserved
+PASS Original recovered Hokom suit icons are available
+PASS uGUI labels wrap before RTL reordering
+
+checks=19 failures=0

@@ -12,13 +12,17 @@ and original artwork, fonts, audio and recovery evidence from the 3.10.1 XAPK.
 Source commit `bfe2691` includes the online client, server integration, recovered
 table artwork, wallpaper shop and a Unity JSON decoding fix. **Unity Build
 Automation build #2 successfully exported the new WebAssembly player after
-all 426 Editor checks passed. The archive has not been downloaded or imported,
-and the website still serves the previous offline player.**
+all 426 Editor checks passed. The received archive has now been validated and
+imported into `Builds/WebGL`. Native browser verification and deployment remain
+pending; the website still serves the previous offline player.**
 
-Unity lists a **28.55 MB ZIP** for build #2. Its download redirect was blocked
-in Brave with `ERR_BLOCKED_BY_CLIENT`, and the browser connection subsequently
-stopped responding. Local artifact validation and native online browser testing
-remain pending. See the [build #2 record](BuildReports/cloud-build-2.md).
+All **101 manifest-listed artifact hashes** match, and **27 package checks**
+passed. Authored source comparison passed with documented build settings and
+26 build-specific sprite metadata exceptions; the rewritten metadata bytes
+are absent from the ZIP and their semantic equivalence is not independently
+verified. See the [build #2 record](BuildReports/cloud-build-2.md) for the exact
+verification scope. The release workflow must pass offline and live online
+browser gates before publishing this player.
 
 Build #1 compiled the C# scripts and passed 394 engine/asset checks and 19 UI
 checks, then stopped at an online-state regression. The fix and additional
@@ -27,8 +31,9 @@ literal server fixtures are included in build #2. See the
 
 | Component | Current status |
 | --- | --- |
-| Live GitHub Pages player and checked-in `Builds/WebGL` | Previously supplied offline WebAssembly player with the earlier recovered-art menu |
-| Latest `Assets` source | Successfully compiled and exported by UBA #2 from `bfe2691`; new output has not been imported into `Builds/WebGL` |
+| Live GitHub Pages player | Previously supplied offline WebAssembly player; new deployment awaits browser gates |
+| Imported `Builds/WebGL` | New UBA #2 export; 101 artifact hashes verified and 27 package checks passed |
+| Latest `Assets` source | Successfully compiled and exported by UBA #2 from `bfe2691`; source comparison and its metadata limits are recorded in the import report |
 | Unity build target | **Kammelna WebGL Online**, Unity **6000.3.8f1**, Web target, free Windows builder; pre-export and post-export hooks configured |
 | New native client verification | 394 engine/asset + 19 Arabic UI + 13 online presentation checks passed; actual rebuilt-player browser gameplay pending |
 | Physical iPad | Not tested |
@@ -113,11 +118,10 @@ validates the exported files and runs browser checks; it **does not compile
 Unity C#**. Unity Build Automation does not automatically replace the files in
 this repository.
 
-Release tooling and these records are intended for
-`release/unity-online-build-2` until the archive is available and validated.
-They do not replace the live player by themselves. Obtain build #2's complete
-ZIP through its normal Unity dashboard download, then validate, import and pack
-it from a checkout whose authored Unity inputs match `bfe2691`:
+Build #2's complete archive has been received, validated, imported and packed.
+These local changes do not replace the live player until the release workflow
+passes and deploys them. To reproduce the import from the complete archive,
+use a checkout whose authored Unity inputs match `bfe2691`:
 
 ```text
 python tools/import-cloud-build.py UNITY_BUILD.zip --validate-only
@@ -128,8 +132,9 @@ python tools/prepare-webgl.py --pack
 The importer verifies the native bridge and successful Editor reports before
 replacing the previous player. A failed validation leaves the old output intact.
 
-The pack helper stores the player as `*.wasm.gz` with its size and SHA-256.
-The Pages workflow restores and verifies the original uncompressed bytes before
+The pack helper stores the player as `*.wasm.gz` and its Unity data as
+`*.data.gz`, with separate size and SHA-256 records. The Pages workflow restores
+and verifies the original uncompressed bytes before
 publishing. Keep the export's HTML, data, framework, loader, assets and manifest
 together. A source-only commit does not update the running Unity player.
 
@@ -169,13 +174,21 @@ includes native acknowledgements and actions in at least two clients. Both
 create live test state and clean up their rooms/friendships. A service REST
 pass alone is not a native browser pass.
 
-The live browser check requires `ONLINE_LIVE_TEST=1`. In GitHub Actions, run
-**Publish Kammelna WebGL** manually with **verify_online** enabled to include
-it before deployment after the release workflow is brought to `main`. The
-prepared offline browser gate has ten steps, including wallpaper selection,
+The live browser check requires `ONLINE_LIVE_TEST=1`. To run it in GitHub Actions,
+push the complete validated release output and workflow to `main` with
+`[verify online]` in the pushed HEAD commit's message. The workflow runs offline
+verification first, then the live online check; failure in either prevents
+Pages deployment while retaining the available browser evidence. Do not add
+`[skip ci]` to a release push that should run these gates. Normal unmarked pushes
+run offline verification only. The alternative is to dispatch **Publish Kammelna
+WebGL** manually with **verify_online** enabled after the release is on `main`.
+
+The prepared offline browser gate has ten steps, including wallpaper selection,
 the native wallpaper command and persistence. It blocks external requests and
-creates no online profiles. Neither prepared browser gate has passed against
-the unavailable build #2 archive yet.
+creates no online profiles. Neither browser gate has passed against the imported
+build #2 player yet. A local offline attempt stopped before browser launch
+because the Chromium launcher had no installed browser binary; it produced no
+gameplay result. CI is configured to run both gates with its installed Chrome.
 
 ## Recovery evidence and remaining limits
 

@@ -30,6 +30,8 @@ __pycache__/
 *.alf
 .env
 .env.*
-# Restored automatically from the checksum-verified packed WebAssembly file.
+# Restored automatically from checksum-verified packed WebAssembly and Unity data.
 Builds/WebGL/Build/*.wasm
 Builds/WebGL/Build/*.wasm.tmp
+Builds/WebGL/Build/*.data
+Builds/WebGL/Build/*.data.tmp

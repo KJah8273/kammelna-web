@@ -1,0 +1,18 @@
+Kammelna online presentation regressions
+2026-12-06T20:20:46.0594604Z
+
+PASS Only a valid redacted player view is accepted
+PASS Real service JSON decodes and round-trips through Unity inline serialization
+PASS Decoder rejects nonempty malformed optional objects
+PASS Malformed nested table data is rejected before rendering
+PASS Turn countdown uses service time and monotonic elapsed time
+PASS A newer poll does not acknowledge an in-flight native action
+PASS Public DTOs cannot retain private deck or all-hands fields
+PASS Late polling revisions never replace the current online table
+PASS Malformed JSON preserves the current table and its saved game
+PASS Every seat sees self below, partner above, and unique opponent positions
+PASS Online saves are blocked while offline saves still round-trip
+PASS Returning from an online room keeps the existing offline save
+PASS Wallpaper choices use original native sprites and reject arbitrary paths
+
+checks=13 failures=0
