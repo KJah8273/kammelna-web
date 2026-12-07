@@ -170,7 +170,7 @@
     root.querySelector(".kl-viewport").setAttribute("inert", "");
     root.querySelector(".kl-dialog-title").textContent = title;
     root.querySelector(".kl-dialog-body").innerHTML = content;
-    root.querySelector(".kl-dialog").classList.toggle("kl-dialog-shop", kind === "shop");
+    root.querySelector(".kl-dialog").classList.toggle("kl-dialog-shop", kind === "shop" || kind === "settings");
     hydrateAssets(root.querySelector(".kl-dialog-body"));
     var actionRow = root.querySelector(".kl-dialog-actions");
     actionRow.textContent = "";
@@ -357,7 +357,7 @@
         asset("wallpapers/" + item.id + "-thumb.webp", "kl-wallpaper-swatch", item.name) +
         '<span class="kl-wallpaper-option-name">' + item.name + '</span><span class="kl-wallpaper-selected" hidden>المختارة</span></button>';
     }).join("");
-    dialog("المتجر · خلفيات الطاولة", '<p class="kl-shop-intro">اختر خلفيتك من رسوم اللعبة الأصلية</p>' +
+    dialog("المتجر · خلفيات الطاولة", '<p class="kl-shop-intro">جميع الخلفيات المتاحة مجانية وبدون مدة تأجير</p>' +
       '<div class="kl-shop-layout"><section class="kl-shop-preview" aria-label="معاينة الخلفية">' +
       '<div class="kl-shop-preview-frame" data-orientation="portrait"><img class="kl-shop-preview-image" alt="" draggable="false"><span class="kl-shop-preview-label">معاينة</span></div>' +
       '<h3 class="kl-shop-preview-name"></h3><div class="kl-shop-orientations" aria-label="حجم المعاينة">' +
@@ -369,10 +369,14 @@
     renderShopPreview();
   }
 
+  function settings() {
+    dialog("الإعدادات", '<div class="kl-dialog-list"><h3>ملف اللاعب</h3><button type="button" data-action="profile">تعديل اسم اللاعب</button><h3>تصميم خلفية الجلسة</h3><button type="button" data-action="store">' + asset("rug.png") + ' اختيار الخلفية مجاناً</button><h3>تحكم الصوت</h3><button type="button" data-action="mute">' + (muted ? "تشغيل كل الأصوات" : "كتم كل الأصوات") + '</button><h3>مساعدة</h3><button type="button" data-action="rules">قواعد اللعب</button></div>', [{ label: "عودة", action: closeDialog }], "settings");
+  }
+
   function more() {
     var soundLabel = muted === null ? "تبديل الصوت" : (muted ? "تشغيل الصوت" : "كتم الصوت");
     var savedGame = typeof options.onNativeMenu === "function" ? '<button type="button" data-action="native-menu">استئناف حفظ سابق</button>' : "";
-    dialog("المزيد", '<div class="kl-dialog-list"><button type="button" data-action="profile">تغيير اسم اللاعب</button><button type="button" data-action="mute">' + soundLabel + '</button>' + savedGame + '<button type="button" data-action="rules">قواعد اللعب</button><button type="button" data-action="about">عن هذه النسخة</button></div>', [{ label: "عودة", action: closeDialog }]);
+    dialog("المزيد", '<div class="kl-dialog-list"><button type="button" data-action="rules">مساعدة</button><button type="button" data-action="settings">الإعدادات</button>' + savedGame + '<button type="button" data-action="about">عن هذه النسخة</button></div>', [{ label: "عودة", action: closeDialog }]);
   }
 
   function toggleMute() {
@@ -383,7 +387,7 @@
       if (result === false) { setStatus("الصوت غير جاهز بعد.", true); closeDialog(); return; }
       muted = result === null ? null : next;
       if (muted !== null) savePreference(MUTE_KEY, String(muted));
-      more();
+      settings();
     }).catch(function () { closeDialog(); setStatus("تعذر تغيير الصوت. حاول مجدداً.", true); });
   }
 
@@ -446,6 +450,7 @@
     else if (action === "resume") play(true);
     else if (action === "profile") profile();
     else if (action === "more") more();
+    else if (action === "settings") settings();
     else if (action === "rules") rules();
     else if (action === "about") about();
     else if (action === "mute") toggleMute();
