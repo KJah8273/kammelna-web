@@ -362,6 +362,9 @@
     var sideUs = el("span"), sideThem = el("span"); sideUs.append(el("small", "", "لنا"), refs.sideOurs); sideThem.append(el("small", "", "لهم"), refs.sideTheirs);
     sideScore.append(sideUs, sideThem);
     refs.sideContract = el("p", "kt-side-contract"); refs.sideStatus = el("p", "kt-side-status");
+    refs.sideStatusText = el("span"); refs.sideClock = el("span", "kt-clock kt-side-clock");
+    refs.sideClock.setAttribute("aria-label", "الوقت المتبقي للدور"); refs.sideClock.hidden = true;
+    refs.sideStatus.append(refs.sideStatusText, refs.sideClock);
     refs.sideLog = el("div", "kt-side-log"); refs.sideLog.setAttribute("aria-label", "أحداث الجلسة");
     refs.sideChat = button("مساعدة اللعب", "chat", "kt-side-chat", "icon-chat.png");
     sidebar.append(sideControls, refs.sideMode, refs.sideRound, sideScore, refs.sideContract, refs.sideStatus, refs.sideLog, refs.sideChat);
@@ -649,7 +652,7 @@
     if (selectedCard && !legalCardAction(game, selectedCard, chosenEika)) selectedCard = "";
     renderSeats(); renderCenter(changed); renderHand(); renderActions(); renderRound();
     var message = phaseText();
-    refs.sideStatus.textContent = message;
+    refs.sideStatusText.textContent = message;
     if (!refs.turn.firstChild || refs.turn.firstChild.nodeType !== 3) refs.turn.insertBefore(document.createTextNode(""), refs.turn.firstChild);
     refs.turn.firstChild.nodeValue = message + " "; updateClock(); say(message);
     if (changed && allowEffects && lastVersion >= 0) {
@@ -665,10 +668,10 @@
   }
   function updateClock() {
     if (!refs.clock) return;
-    refs.clock.hidden = mode !== "online" || !room || !room.turnDeadline || !serverAt || !game || game.winner >= 0;
+    refs.clock.hidden = refs.sideClock.hidden = mode !== "online" || !room || !room.turnDeadline || !serverAt || !game || game.winner >= 0;
     if (refs.clock.hidden) return;
     var left = Math.max(0, Math.ceil((room.turnDeadline - (serverAt + performance.now() - serverObservedAt)) / 1000));
-    refs.clock.textContent = left + " ث"; refs.clock.classList.toggle("kt-clock-urgent", left <= 10);
+    [refs.clock, refs.sideClock].forEach(function (clock) { clock.textContent = left + " ث"; clock.classList.toggle("kt-clock-urgent", left <= 10); });
   }
 
   function execute(actionId) {

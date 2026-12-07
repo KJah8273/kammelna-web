@@ -314,15 +314,21 @@ test('manual hand ordering changes only the displayed order and survives practic
 test('online table sends only a legal action once until acknowledgement and rejects stale/foreign views', () => {
   const h = presentationHarness(), game = engine.newGame(), room = roomOf(game, 0);
   assert.equal(h.api.showOnline(room, 'player0'), true);
+  const clocks = h.table.querySelectorAll('.kt-clock');
+  assert.equal(clocks.length, 2, 'Phone and desktop use the same online countdown');
+  assert.ok(clocks.every(clock => !clock.hidden && clock.textContent === '50 ث'));
   assert.equal(h.api.showOnline(room, 'player1'), false);
   const action = room.game.actions[0]; h.click(node => node.dataset.actionId === action.id);
   assert.equal(h.calls.filter(call => call[0] === 'action').length, 1); assert.equal(h.api.getSnapshot().pending, true);
   h.api.actionFinished(''); assert.equal(h.api.getSnapshot().pending, false);
-  engine.play(game, 0, action.id); const newer = roomOf(game, 0);
+  engine.play(game, 0, action.id); const newer = roomOf(game, 0); newer.serverTime = newer.turnDeadline - 5000;
   assert.equal(h.api.showOnline(newer, 'player0'), true);
+  assert.ok(clocks.every(clock => clock.textContent === '5 ث' && clock.classList.contains('kt-clock-urgent')));
   assert.equal(h.api.showOnline(room, 'player0'), false);
   assert.equal(h.api.getSnapshot().game.version, newer.game.version);
   assert.equal(h.api.hasSave(), false);
+  h.api.startPractice();
+  assert.ok(clocks.every(clock => clock.hidden), 'Local practice does not show an online countdown');
 });
 
 test('hidden online polls update the private view without showing the table or resuming a practice bot', () => {

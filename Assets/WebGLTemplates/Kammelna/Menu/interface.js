@@ -28,6 +28,7 @@
     if (voiceSample && (!p.sound.all || !p.sound.voices)) { voiceSample.pause(); voiceSample = null; }
     if (table()) table().setPreferences(a);
     var face = document.querySelector(".kl-avatar-face"); if (face) face.src = a.avatarUrl;
+    document.querySelectorAll(".ki-avatar-option").forEach(function (choice) { choice.setAttribute("aria-pressed", String(!p.appearance.avatarImage && choice.dataset.avatarId === p.appearance.avatarId)); });
     document.querySelectorAll(".kl-avatar-cards img").forEach(function (image) { image.src = a.cardBackUrl; });
     var code = document.querySelector(".kl-friend-code"); if (code) { code.style.visibility = p.privacy.showFriendCode ? "" : "hidden"; }
     document.querySelectorAll(".ki-profile-code").forEach(function (n) { n.hidden = !p.privacy.showFriendCode; });
@@ -205,7 +206,7 @@
       } catch (_) { say("تعذرت قراءة الصورة. جرّب صورة أخرى.", true); }
       finally { if (url) URL.revokeObjectURL(url); }
     }); avatar.appendChild(picker);
-    var avatarGrid = node("div", "ki-avatar-grid"); (catalog().avatars || []).forEach(function (item) { var choice = button(item.name, function () { save({ appearance: { avatarImage: "", avatarId: item.id } }); open("edit"); }, "ki-avatar-option"); choice.prepend(img(item.image)); choice.setAttribute("aria-pressed", String(!prefs.get().appearance.avatarImage && prefs.get().appearance.avatarId === item.id)); avatarGrid.appendChild(choice); }); avatar.appendChild(avatarGrid); body.appendChild(avatar);
+    var avatarGrid = node("div", "ki-avatar-grid"); (catalog().avatars || []).forEach(function (item) { var choice = button(item.name, function () { save({ appearance: { avatarImage: "", avatarId: item.id } }); open("edit"); }, "ki-avatar-option"); choice.dataset.avatarId = item.id; choice.prepend(img(item.image)); choice.setAttribute("aria-pressed", String(!prefs.get().appearance.avatarImage && prefs.get().appearance.avatarId === item.id)); avatarGrid.appendChild(choice); }); avatar.appendChild(avatarGrid); body.appendChild(avatar);
     var titles = section("الألقاب"), titleGrid = node("div", "ki-title-grid"); (catalog().titles || []).forEach(function (item) { var value = item.id === "none" ? "" : item.name, choice = button(item.name || "بدون لقب", function () { titleInput.value = value; save({ appearance: { title: value } }); var current = body.querySelector(".ki-profile-title"); if (current) current.textContent = value || "لاعب بلوت"; }); titleGrid.appendChild(choice); }); titles.appendChild(titleGrid); body.appendChild(titles);
     var patterns = section("الأنماط"), grid = node("div", "ki-pattern-grid");
     (catalog().patterns || []).forEach(function (pattern) {
