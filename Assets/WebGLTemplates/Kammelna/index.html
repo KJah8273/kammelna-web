@@ -6,8 +6,11 @@
   <meta name="theme-color" content="#120b07">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>كملنا — بلوت</title>
-  <link rel="stylesheet" href="Menu/menu.css?v=20261206.4">
-  <link rel="stylesheet" href="Menu/online.css?v=20261206.4">
+  <link rel="stylesheet" href="Menu/menu.css?v=20261207.5">
+  <link rel="stylesheet" href="Menu/online.css?v=20261207.5">
+  <link rel="stylesheet" href="Menu/table.css?v=20261207.5">
+  <link rel="stylesheet" href="Menu/interface.css?v=20261207.5">
+  <link rel="stylesheet" href="Menu/desktop.css?v=20261207.5">
   <style>
     :root { color-scheme: dark; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
     * { box-sizing: border-box; }
@@ -56,7 +59,7 @@
   <main id="game-shell">
     <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}} tabindex="0" aria-label="لعبة بلوت كملنا">يتطلب تشغيل اللعبة متصفحاً يدعم WebGL 2 وWebAssembly.</canvas>
   </main>
-  <button id="fullscreen" hidden type="button" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+  <button id="fullscreen" hidden type="button" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
   <section id="loading" aria-label="تحميل اللعبة" aria-busy="true">
     <div class="logo" aria-hidden="true">كملنا</div>
     <h1>بلوت</h1>
@@ -75,10 +78,17 @@
     <details><summary>تفاصيل الخطأ</summary><pre id="error-details"></pre></details>
   </section>
   <noscript>فعّل JavaScript في المتصفح لتشغيل اللعبة.</noscript>
-  <script src="Menu/menu.js?v=20261206.4"></script>
-  <script src="Menu/online-client.js?v=20261206.4"></script>
-  <script src="Menu/online.js?v=20261206.4"></script>
-  <script src="Menu/bridge.js?v=20261206.4"></script>
+  <script>window.KammelnaUseBrowserTable = new URLSearchParams(window.location.search).get("table") !== "native";</script>
+  <script src="Menu/preferences.js?v=20261207.5"></script>
+  <script src="Menu/catalog.js?v=20261207.5"></script>
+  <script src="Menu/baloot-engine.js?v=20261207.5"></script>
+  <script src="Menu/table.js?v=20261207.5"></script>
+  <script src="Menu/interface.js?v=20261207.5"></script>
+  <script src="Menu/menu.js?v=20261207.5"></script>
+  <script src="Menu/online-client.js?v=20261207.5"></script>
+  <script src="Menu/online.js?v=20261207.5"></script>
+  <script src="Menu/bridge.js?v=20261207.5"></script>
+  <script src="Menu/desktop.js?v=20261207.5"></script>
   <script>
     (function () {
       "use strict";
@@ -97,10 +107,15 @@
       var lastProgressAt = Date.now();
       var highestProgress = 0;
       var failed = false;
-      window.kammelnaStatus = { phase: "boot", progress: 0, shellVersion: "2026-12-06.4" };
+      window.kammelnaStatus = { phase: "boot", progress: 0, shellVersion: "2026-12-07.5" };
       if (window.KammelnaBridge && window.KammelnaLobby) {
         window.KammelnaBridge.mount();
         loading.hidden = true;
+        if (window.KammelnaUseBrowserTable && window.KammelnaInterface && window.KammelnaTable) {
+          window.KammelnaInterface.mount();
+          if (window.KammelnaDesktop) window.KammelnaDesktop.mount();
+          window.kammelnaStatus.browserReady = true;
+        }
       }
 
       function clearTimers() { clearTimeout(loaderTimer); clearInterval(progressTimer); }
@@ -116,6 +131,13 @@
         fullscreen.hidden = true;
         document.getElementById("error-message").textContent = message;
         document.getElementById("error-details").textContent = String(details || message);
+        if (window.KammelnaUseBrowserTable && window.KammelnaTable && window.KammelnaInterface) {
+          window.kammelnaStatus.nativeError = String(details || message);
+          window.kammelnaStatus.browserReady = true;
+          window.KammelnaLobby.setReady(true);
+          errorPanel.hidden = true;
+          return;
+        }
         errorPanel.hidden = false;
         menuAfterError.hidden = !(window.KammelnaLobby && window.KammelnaLobby.show);
         document.getElementById("retry").focus();
@@ -130,12 +152,28 @@
       slowRetry.addEventListener("click", restart);
       canvas.addEventListener("pointerdown", function () { canvas.focus({ preventScroll: true }); }, { passive: true });
       canvas.addEventListener("webglcontextlost", function () {
+        if (window.KammelnaUseBrowserTable && window.kammelnaStatus.browserReady) return;
         fail("توقف عرض اللعبة. أغلق التطبيقات الثقيلة ثم أعد المحاولة.", "The WebGL graphics context was lost. Reload to restart the player.");
+      });
+      fullscreen.addEventListener("click", function () {
+        var action = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+        if (action && action.catch) action.catch(function () { fullscreen.hidden = true; });
+      });
+      document.addEventListener("fullscreenchange", function () {
+        fullscreen.setAttribute("aria-label", document.fullscreenElement ? "الخروج من ملء الشاشة" : "ملء الشاشة");
       });
 
       if (window.location.protocol === "file:") {
         fail("افتح اللعبة من خادم ويب أو رابط الموقع. فتح ملف HTML مباشرة لا يشغّل هذه النسخة.",
           "Serve the Builds/WebGL folder over HTTP(S). On Windows, use Start-WebGL.cmd from the project folder.");
+        return;
+      }
+      if (window.KammelnaUseBrowserTable && window.kammelnaStatus.browserReady) {
+        window.kammelnaStatus.phase = "ready";
+        document.body.dataset.state = "ready";
+        loading.hidden = true;
+        loading.setAttribute("aria-busy", "false");
+        if (document.fullscreenEnabled && document.documentElement.requestFullscreen) fullscreen.hidden = false;
         return;
       }
       if (typeof WebAssembly !== "object" || typeof WebAssembly.instantiate !== "function") {
@@ -240,13 +278,6 @@
         });
       }
 
-      fullscreen.addEventListener("click", function () {
-        var action = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-        if (action && action.catch) action.catch(function () { fullscreen.hidden = true; });
-      });
-      document.addEventListener("fullscreenchange", function () {
-        fullscreen.setAttribute("aria-label", document.fullscreenElement ? "الخروج من ملء الشاشة" : "ملء الشاشة");
-      });
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) lastProgressAt = Date.now();
       });

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 "use strict";
 
-// Offline browser integration test for the already compiled player. This does not build
+// Offline browser integration test for the explicit ?table=native compatibility
+// route and already compiled player. Default browser-table features have their
+// own check-free-interface-live.cjs gate. This does not build
 // Unity or validate a full match. No browser is downloaded, no existing browser
 // profile is opened, and the Chromium sandbox remains enabled. Non-local requests
 // are blocked: the routine menu gate must never create real online profiles.
@@ -23,7 +25,7 @@ const outputDir = path.resolve(process.env.MENU_TEST_OUTPUT || process.argv[3] |
 const chromePath = process.env.CHROME_BIN || "/usr/bin/google-chrome";
 const report = {
   startedAtUtc: new Date().toISOString(),
-  scope: "Real Chromium initialization, offline mode selection, wallpaper shop selection and native command, lobby interactions, Unity button bridge, and saved-game/profile/wallpaper persistence. Native table screenshots provide visual evidence for review. External requests are blocked. No complete round, online play, full-match correctness, or physical iPad verification.",
+  scope: "Explicit ?table=native compatibility route. Real Chromium initialization, native mode selection, five native wallpapers, Unity button bridge, saved-game/profile/wallpaper persistence, and native graphics failure handling. Default browser-table features are verified separately. External requests are blocked. No complete round, online play, full-match correctness, or physical iPad verification.",
   passed: false,
   buildRoot,
   viewport: { width: 709, height: 1536 },
@@ -251,7 +253,7 @@ async function main() {
     observe(page, "runtime");
 
     await step("Real Unity player initializes and original-art lobby becomes playable", async () => {
-      await page.goto(url, { waitUntil: "load" });
+      await page.goto(url + "?table=native", { waitUntil: "load" });
       const state = await waitForReady(page);
       assert.equal(await page.locator(".kl-play span").innerText(), "العب بلوت");
       assert.equal(await page.locator(".kl-player-name").innerText(), "لاعب ضيف");
@@ -378,7 +380,7 @@ async function main() {
       const failurePage = await failureContext.newPage();
       failurePage.setDefaultTimeout(20000);
       observe(failurePage, "simulated-no-webgl2");
-      await failurePage.goto(url, { waitUntil: "load" });
+      await failurePage.goto(url + "?table=native", { waitUntil: "load" });
       await failurePage.locator("#error-panel").waitFor({ state: "visible" });
       await failurePage.locator("#menu-after-error").click();
       await failurePage.locator("#error-panel").waitFor({ state: "hidden" });

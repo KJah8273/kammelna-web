@@ -1,0 +1,117 @@
+/* Landscape lobby: original three-column arrangement, live port data. */
+#kammelna-lobby .kd-panel, #kammelna-lobby .kd-store, #kammelna-lobby .kd-connection, #kammelna-lobby .kd-free { display: none; }
+#kammelna-lobby.kl-desktop .kl-stage { width: 1080px; height: 800px; background: #e3cba4 url('assets/shop-background.png') center / 420px auto repeat; }
+#kammelna-lobby.kl-desktop .kl-header { left: 0; top: 0; width: 1080px; height: 72px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(#9c8970,#735b40); box-shadow: 0 2px 9px #4c351d66; }
+#kammelna-lobby.kl-desktop .kl-header-button { width: 65px; height: 58px; padding: 6px 0; font-size: 12px; gap: 3px; }
+#kammelna-lobby.kl-desktop .kl-header-button::before { left: -6px; top: -3px; width: 77px; height: 69px; }
+#kammelna-lobby.kl-desktop .kl-header-button img { width: 31px; height: 31px; margin: 0; }
+#kammelna-lobby.kl-desktop .kl-header-button[data-action='more'] img { width: 30px; height: 14px; margin: 8px 0 5px; }
+#kammelna-lobby.kl-desktop .kl-logo { position: absolute; left: 440px; top: 83px; width: 200px; height: 115px; }
+#kammelna-lobby.kl-desktop .kl-game-selector { left: 130px; top: 18px; width: 150px; height: 39px; font-size: 17px; padding: 0 17px 2px 25px; }
+#kammelna-lobby.kl-desktop .kl-game-selector::before { left: -11px; top: -10px; width: 172px; height: 59px; }
+#kammelna-lobby.kl-desktop .kl-game-selector img { left: 17px; top: 16px; width: 11px; height: 8px; }
+#kammelna-lobby.kl-desktop .kl-profile-shadow, #kammelna-lobby.kl-desktop .kl-cards-decoration, #kammelna-lobby.kl-desktop .kl-rug-decoration, #kammelna-lobby.kl-desktop .kl-controls-background, #kammelna-lobby.kl-desktop .kl-nav-background, #kammelna-lobby.kl-desktop .kl-bottom-nav, #kammelna-lobby.kl-desktop .kl-mode-note, #kammelna-lobby.kl-desktop .kl-rooms { display: none; }
+#kammelna-lobby.kl-desktop .kl-profile { top: 215px; left: 412px; transform: scale(.395); transform-origin: top left; }
+#kammelna-lobby.kl-desktop .kl-play-recess { left: 434px; top: 579px; width: 212px; height: 212px; }
+#kammelna-lobby.kl-desktop .kl-play { left: 450px; top: 612px; width: 181px; height: 184px; padding-bottom: 35px; font-size: 30px; }
+#kammelna-lobby.kl-desktop .kl-play::after { left: 84px; top: 107px; width: 12px; height: 12px; }
+#kammelna-lobby.kl-desktop .kl-play-status { left: 430px; top: 775px; width: 220px; height: 25px; font-size: 12px; color: #665039; text-shadow: none; }
+#kammelna-lobby.kl-desktop .kl-resume { left: 458px; top: 748px; width: 165px; height: 52px; font-size: 16px; }
+#kammelna-lobby.kl-desktop .kl-wallpaper-shortcut { left: 420px; top: 422px; width: 240px; height: 140px; padding: 11px; gap: 13px; border-radius: 20px; box-shadow: 0 3px 7px #79593233; background-size: 200px auto; }
+#kammelna-lobby.kl-desktop .kl-wallpaper-thumbnail { width: 67px; height: 108px; flex-basis: 67px; border-width: 2px; border-radius: 9px; }
+#kammelna-lobby.kl-desktop .kl-wallpaper-shortcut-copy { gap: 5px; }
+#kammelna-lobby.kl-desktop .kl-wallpaper-shortcut-copy strong { font-size: 18px; }
+#kammelna-lobby.kl-desktop .kl-wallpaper-current { font-size: 14px; }
+#kammelna-lobby.kl-desktop .kl-wallpaper-shortcut-link { font-size: 12px; }
+#kammelna-lobby.kl-desktop .kl-wallpaper-shortcut-arrow { display: none; }
+#kammelna-lobby.kl-desktop .kl-side-button { width: 123px; height: 46px; font-size: 17px; display: flex; flex-direction: row; padding: 0 8px 3px; }
+#kammelna-lobby.kl-desktop .kl-side-button br { display: none; }
+#kammelna-lobby.kl-desktop .kl-side-button br::after { content: ' '; }
+#kammelna-lobby.kl-desktop .kl-side-button span { white-space: pre-wrap; }
+#kammelna-lobby.kl-desktop .kl-side-button::before { left: -8px; top: -4px; width: 139px; height: 54px; background-image: url('assets/white-button.png'); }
+#kammelna-lobby.kl-desktop .kl-create-room { left: 266px; top: 747px; }
+#kammelna-lobby.kl-desktop .kl-local { left: 686px; top: 747px; }
+#kammelna-lobby.kl-desktop .kl-help { left: 26px; top: 747px; }
+#kammelna-lobby.kl-desktop .kd-panel { position: absolute; top: 84px; width: 380px; height: 640px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #b99b6c; border-radius: 19px; background: #f0dfbd; box-shadow: inset 0 2px 4px #fff7dc, 0 3px 6px #8e6b3e40; font-size: 16px; }
+#kammelna-lobby.kl-desktop .kd-left { left: 20px; }
+#kammelna-lobby.kl-desktop .kd-right { right: 20px; }
+#kammelna-lobby .kd-panel-heading { flex: 0 0 48px; height: 48px; padding: 11px; text-align: center; font-size: 20px; font-weight: 700; background: linear-gradient(#b89c72,#8d6c43); color: #fff2d2; border-bottom: 2px solid #aa8a5d; }
+#kammelna-lobby .kd-left-body { flex: 1; overflow: auto; padding: 12px 10px; scrollbar-color: #b69c76 #ecd7ad; }
+#kammelna-lobby .kd-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; padding: 6px; background: #9e825b; }
+#kammelna-lobby .kd-tabs button { border-radius: 8px; min-height: 62px; padding: 7px 3px; font-size: 12px; color: #dcc5a0; background: #725638; display: flex; flex-direction: column; gap: 5px; align-items: center; }
+#kammelna-lobby .kd-tabs button[aria-pressed='true'] { color: #674c2c; background: linear-gradient(#fff,#edeae2); }
+#kammelna-lobby .kd-tabs img { width: 29px; height: 26px; }
+#kammelna-lobby .kd-empty { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%; gap: 20px; padding: 30px; color: #957b54; line-height: 1.8; }
+#kammelna-lobby .kd-empty > img { width: 100px; height: 100px; opacity: .8; }
+#kammelna-lobby .kd-empty p { margin: 0; }
+#kammelna-lobby .kd-white { padding: 10px 24px; background: linear-gradient(#fff,#f0ede6); border: 1px solid #bea578; border-radius: 9px; font-size: 16px; box-shadow: 0 2px 4px #795b323b; color: #70532f; }
+#kammelna-lobby .kd-ranking-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 69px; padding: 8px 12px; margin-bottom: 8px; background: #fff0d1; border: 1px solid #cdb58a; border-radius: 13px; text-align: right; }
+#kammelna-lobby .kd-avatar { width: 43px; height: 43px; flex: 0 0 43px; border-radius: 50%; border: 2px solid #fff7e1; background: #d7c09a; }
+#kammelna-lobby .kd-player-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+#kammelna-lobby .kd-player-copy strong { font-size: 16px; }
+#kammelna-lobby .kd-player-copy small { font-size: 12px; color: #987c52; }
+#kammelna-lobby .kd-rank-number { width: 25px; text-align: center; }
+#kammelna-lobby .kd-medal { width: 35px; height: 39px; }
+#kammelna-lobby .kd-room { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; margin: 0 0 12px; padding: 14px 12px; border: 1px solid #cfb88d; border-radius: 15px; background: #fff0d2; text-align: right; }
+#kammelna-lobby .kd-room-lock { width: 27px; height: 32px; }
+#kammelna-lobby .kd-seats { display: flex; width: 100%; justify-content: center; gap: 18px; margin-top: 8px; }
+#kammelna-lobby .kd-seats img { width: 39px; height: 39px; padding: 3px; border-radius: 50%; background: #bda27b; border: 2px solid #f7e6c2; }
+#kammelna-lobby .kd-player-copy .kd-online { color: #62803a; }
+#kammelna-lobby .kd-podium { display: flex; align-items: flex-end; justify-content: center; flex: 0 0 152px; gap: 5px; padding: 10px 5px 0; background: #d9bf91; direction: ltr; }
+#kammelna-lobby .kd-podium-place { width: 111px; height: 107px; position: relative; display: flex; align-items: center; justify-content: center; }
+#kammelna-lobby .kd-podium-first { height: 137px; }
+#kammelna-lobby .kd-podium-third { height: 90px; }
+#kammelna-lobby .kd-podium-base { position: absolute; width: 111px; height: 90px; bottom: 0; }
+#kammelna-lobby .kd-podium-first .kd-podium-base { height: 113px; }
+#kammelna-lobby .kd-podium-third .kd-podium-base { height: 74px; }
+#kammelna-lobby .kd-podium-medal { position: absolute; width: 38px; height: 42px; top: -4px; right: 2px; z-index: 2; }
+#kammelna-lobby .kd-podium-avatar { position: absolute; width: 48px; height: 48px; border-radius: 50%; top: 1px; left: 30px; border: 2px solid #fff5d8; }
+#kammelna-lobby .kd-podium-place b { position: absolute; bottom: 15px; font-size: 12px; width: 92px; max-height: 31px; overflow: hidden; text-align: center; direction: rtl; }
+#kammelna-lobby .kd-vacant { position: relative; z-index: 2; opacity: .65; font-size: 24px; }
+#kammelna-lobby .kd-chat-body { flex: 1; overflow: auto; padding: 12px; scrollbar-color: #b69c76 #ecd7ad; }
+#kammelna-lobby .kd-chat-empty { display: flex; min-height: 100%; padding: 20px; flex-direction: column; align-items: center; justify-content: center; color: #92764d; text-align: center; gap: 10px; }
+#kammelna-lobby .kd-chat-empty img { width: 65px; height: 65px; opacity: .65; }
+#kammelna-lobby .kd-chat-empty p { margin: 6px 0; font-size: 20px; }
+#kammelna-lobby .kd-chat-empty small { font-size: 14px; }
+#kammelna-lobby .kd-message { display: flex; gap: 9px; margin-bottom: 15px; text-align: right; }
+#kammelna-lobby .kd-message .kd-avatar { width: 35px; height: 35px; flex-basis: 35px; }
+#kammelna-lobby .kd-message > div { min-width: 0; }
+#kammelna-lobby .kd-message b { font-size: 13px; color: #8a6c43; }
+#kammelna-lobby .kd-message p { margin: 4px 0 0; padding: 8px 10px; border-radius: 10px 0 10px 10px; background: #fff6e2; box-shadow: 0 1px 2px #86663c33; font-size: 15px; overflow-wrap: anywhere; }
+#kammelna-lobby .kd-compose { padding: 11px 15px; flex: 0 0 51px; background: #e1d4bb; border-top: 1px solid #b69b71; display: flex; justify-content: space-between; align-items: center; font-size: 16px; color: #917951; }
+#kammelna-lobby .kd-compose img { width: 25px; height: 25px; order: 1; }
+#kammelna-lobby.kl-desktop .kd-store { display: flex; position: absolute; top: 745px; right: 20px; width: 225px; height: 48px; padding: 4px 12px; gap: 9px; align-items: center; justify-content: center; border-radius: 12px; background: linear-gradient(#ffdf7b,#f6ab29); border: 2px solid #fee3a2; color: #77501a; box-shadow: 0 3px 5px #8b603433; font-size: 17px; }
+#kammelna-lobby .kd-store img { width: 33px; height: 36px; }
+#kammelna-lobby.kl-desktop .kd-connection { display: block; position: absolute; top: 27px; right: 117px; color: #f5e7c6; font-size: 13px; }
+#kammelna-lobby.kl-desktop .kd-free { display: flex; align-items: center; gap: 9px; position: absolute; top: 16px; left: 312px; height: 42px; border-radius: 24px; background: #6d5237; border: 1px solid #bca278; padding: 5px 15px; color: #fff4cb; font-size: 27px; }
+#kammelna-lobby .kd-free img { width: 29px; height: 23px; }
+
+/* A phone turned sideways uses wide controls rather than a shrunken portrait. */
+#kammelna-lobby.kl-wide-phone .kl-stage { width: 844px; height: 440px; background: #e3cba4 url('assets/shop-background.png') center / 420px auto repeat; }
+#kammelna-lobby.kl-wide-phone .kl-header { left: 0; top: 0; width: 844px; height: 72px; padding: 5px 18px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(#9c8970,#735b40); }
+#kammelna-lobby.kl-wide-phone .kl-header-button { width: 68px; height: 61px; padding: 5px 0; font-size: 13px; gap: 3px; }
+#kammelna-lobby.kl-wide-phone .kl-header-button::before { left: -6px; top: -4px; width: 80px; height: 73px; }
+#kammelna-lobby.kl-wide-phone .kl-header-button img { width: 31px; height: 31px; margin: 0; }
+#kammelna-lobby.kl-wide-phone .kl-header-button[data-action='more'] img { width: 30px; height: 14px; margin: 8px 0 6px; }
+#kammelna-lobby.kl-wide-phone .kl-logo { position: absolute; left: 404px; top: 9px; width: 105px; height: 55px; }
+#kammelna-lobby.kl-wide-phone .kl-game-selector { left: 145px; top: 18px; width: 200px; height: 44px; font-size: 21px; padding: 0 19px 3px 30px; }
+#kammelna-lobby.kl-wide-phone .kl-game-selector::before { left: -12px; top: -10px; width: 224px; height: 64px; }
+#kammelna-lobby.kl-wide-phone .kl-game-selector img { left: 16px; top: 18px; width: 13px; height: 9px; }
+#kammelna-lobby.kl-wide-phone .kl-profile-shadow, #kammelna-lobby.kl-wide-phone .kl-cards-decoration, #kammelna-lobby.kl-wide-phone .kl-rug-decoration, #kammelna-lobby.kl-wide-phone .kl-controls-background, #kammelna-lobby.kl-wide-phone .kl-nav-background, #kammelna-lobby.kl-wide-phone .kl-wallpaper-shortcut, #kammelna-lobby.kl-wide-phone .kl-mode-note { display: none; }
+#kammelna-lobby.kl-wide-phone .kl-profile { left: 28px; top: 116px; transform: scale(.38); transform-origin: top left; }
+#kammelna-lobby.kl-wide-phone .kl-play-recess { left: 313px; top: 110px; width: 212px; height: 212px; }
+#kammelna-lobby.kl-wide-phone .kl-play { left: 329px; top: 143px; width: 181px; height: 184px; font-size: 30px; padding-bottom: 35px; }
+#kammelna-lobby.kl-wide-phone .kl-play::after { left: 84px; top: 107px; width: 12px; height: 12px; }
+#kammelna-lobby.kl-wide-phone .kl-resume { left: 330px; top: 350px; width: 180px; height: 56px; font-size: 19px; border-radius: 13px; }
+#kammelna-lobby.kl-wide-phone .kl-play-status { left: 308px; top: 347px; width: 224px; height: 52px; font-size: 16px; color: #6d5230; text-shadow: none; }
+#kammelna-lobby.kl-wide-phone .kl-side-button { width: 112px; height: 88px; padding: 6px 4px; font-size: 23px; }
+#kammelna-lobby.kl-wide-phone .kl-side-button::before { left: -16px; top: -14px; width: 144px; height: 117px; }
+#kammelna-lobby.kl-wide-phone .kl-create-room { left: 568px; top: 130px; }
+#kammelna-lobby.kl-wide-phone .kl-rooms { left: 704px; top: 130px; }
+#kammelna-lobby.kl-wide-phone .kl-local { left: 568px; top: 263px; }
+#kammelna-lobby.kl-wide-phone .kl-help { left: 704px; top: 263px; }
+#kammelna-lobby.kl-wide-phone .kl-bottom-nav { left: 20px; top: 350px; width: 263px; height: 68px; padding: 0; gap: 5px; grid-template-columns: repeat(4,1fr); }
+#kammelna-lobby.kl-wide-phone .kl-nav-button { min-width: 0; width: auto; height: 68px; padding: 6px 0; font-size: 13px; gap: 5px; border-radius: 9px; background: #99794e; }
+#kammelna-lobby.kl-wide-phone .kl-nav-button img { width: 30px; height: 30px; }
+#kammelna-lobby.kl-wide-phone .kl-nav-home { background: #fff4dc; }
+#kammelna-lobby.kl-wide-phone .kl-nav-button[data-action='chat'] { grid-column: auto; }

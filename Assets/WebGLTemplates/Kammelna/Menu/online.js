@@ -12,10 +12,11 @@
   var nativeActionPending = false, lastServerWallpaper = "", desiredWallpaper = "", appliedWallpaper = "", wallpaperWork = null;
   var pending = Object.create(null), chatDrafts = Object.create(null), chatChannel = "global";
   var confirmation = null, confirmationFocus = null, sessionWork = null;
-  var assetRoot = "Menu/assets/";
+  var assetRoot = "Menu/assets/", leaderboardScope = "all";
   try { if (document.currentScript && document.currentScript.src) assetRoot = new URL("assets/", document.currentScript.src).href; } catch (_) {}
 
   function lobby() { return window.KammelnaLobby; }
+  function browserTable() { return window.KammelnaUseBrowserTable !== false && !!window.KammelnaTable; }
   function list(value) { return Array.isArray(value) ? value : []; }
   function text(value) { return value == null ? "" : String(value); }
   function number(value) { return Number.isFinite(Number(value)) ? Math.max(0, Math.floor(Number(value))) : 0; }
@@ -45,8 +46,8 @@
     if (!notice) return; notice.textContent = message || ""; notice.hidden = !message;
     notice.classList.toggle("ko-notice-error", !!error);
   }
-  function isReady() { return !!(bridge && typeof bridge.isReady === "function" && bridge.isReady()); }
-  function supportsOnline() { return capabilities.online === true && capabilities.stateAck === true && isReady(); }
+  function isReady() { return browserTable() || !!(bridge && typeof bridge.isReady === "function" && bridge.isReady()); }
+  function supportsOnline() { return browserTable() || capabilities.online === true && capabilities.stateAck === true && isReady(); }
   function roomHost() { return !!(state.room && state.user && state.room.hostId === state.user.id); }
   function roomOpen() { return !!(state.room && !state.room.game && list(state.room.players).length < 4); }
   function disabled(node, value, why) { node.disabled = !!value; if (why) node.title = why; return node; }
@@ -138,14 +139,17 @@
   function hideOverlay() {
     saveChatDraft(); dismissConfirmation(); if (root) root.hidden = true;
     var menu = document.getElementById("kammelna-lobby"); if (menu) menu.removeAttribute("inert");
+    var tableRoot = document.getElementById("kammelna-table"); if (tableRoot) tableRoot.removeAttribute("inert");
   }
   function close() {
     viewEpoch++; followRoom = false; hideOverlay();
     if (returnToTable && nativeMode) {
-      var canvas = document.getElementById("unity-canvas"); if (canvas) canvas.focus({ preventScroll: true });
+      if (browserTable()) window.KammelnaTable.show();
+      else { var canvas = document.getElementById("unity-canvas"); if (canvas) canvas.focus({ preventScroll: true }); }
     } else {
       nativeMode = false;
-      Promise.resolve(bridge && bridge.showOnlineHome ? bridge.showOnlineHome() : null).catch(function () { if (lobby()) lobby().show(); });
+      if (browserTable()) window.KammelnaTable.hide();
+      else Promise.resolve(bridge && bridge.showOnlineHome ? bridge.showOnlineHome() : null).catch(function () { if (lobby()) lobby().show(); });
       if (lobby()) lobby().show();
       if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
     }
@@ -154,8 +158,10 @@
   function open(page, payload, settings) {
     createRoot(); saveChatDraft(); dismissConfirmation(); settings = settings || {};
     if (root.hidden) { lastFocus = document.activeElement; returnToTable = !!settings.fromTable; }
+    if (returnToTable && browserTable()) window.KammelnaTable.hide();
     viewEpoch++; view = page; refs = {}; dataKey = ""; content.replaceChildren(); root.hidden = false; tell("");
     var menu = document.getElementById("kammelna-lobby"); if (menu) menu.setAttribute("inert", "");
+    var tableRoot = document.getElementById("kammelna-table"); if (tableRoot) tableRoot.setAttribute("inert", "");
     var titles = { mode: "العب بلوت", rooms: "قائمة الجلسات", create: "إنشاء جلسة", join: "دخول جلسة", room: "غرفتك", settings: "إعدادات الجلسة", friends: "الأصدقاء", leaderboard: "المتصدرون", chat: "الدردشة" };
     title.textContent = titles[page] || "بلوت"; nav.hidden = page === "mode";
     nav.querySelectorAll("[data-view]").forEach(function (tab) { tab.setAttribute("aria-current", tab.dataset.view === page ? "page" : "false"); });
@@ -179,7 +185,7 @@
     var offline = button("تدريب محلي", function () {
       busy("offline", offline, async function () {
         if (!isReady()) { tell("جارٍ تجهيز اللعبة. يمكنك فتح الجلسات والأصدقاء الآن.", true); return false; }
-        var ok = await bridge.startOfflineGame(false);
+        var ok = browserTable() && window.KammelnaInterface ? window.KammelnaInterface.startPractice(false) : await bridge.startOfflineGame(false);
         if (ok !== false) { followRoom = false; nativeMode = false; hideOverlay(); return true; }
         tell("تعذر فتح التدريب المحلي. حاول مجدداً.", true); return false;
       });
@@ -194,7 +200,14 @@
     actions.append(button("إنشاء جلسة", function () { open("create"); }, "ko-primary", "room-create.png"), button("الدخول برمز", function () { open("join"); }, "", "room-lock.png"));
     var refresh = button("تحديث", function () { busy("refresh", refresh, async function () { await ensureSession(); await service().request("/rooms", {}); tell("تم تحديث الجلسات."); }); }); actions.appendChild(refresh);
     refs.activeRoom = el("div"); refs.invitations = el("div", "ko-invitations"); refs.rooms = el("div", "ko-room-list");
-    content.append(actions, refs.activeRoom, refs.invitations, heading("الجلسات العامة"), refs.rooms);
+    var filters = el("div", "ko-room-filters"), search = input("search", "roomSearch", 60), availability = el("select", "ko-input"), lockFilter = el("select", "ko-input");
+    search.placeholder = "ابحث باسم الجلسة أو المضيف"; search.setAttribute("aria-label", "البحث عن جلسة");
+    [["all", "كل الجلسات"], ["open", "مقاعد متاحة"], ["playing", "مباريات جارية"]].forEach(function (pair) { var o = el("option", "", pair[1]); o.value = pair[0]; availability.appendChild(o); }); availability.setAttribute("aria-label", "حالة الجلسة");
+    [["all", "كل الأقفال"], ["unlocked", "بدون كلمة مرور"], ["locked", "بكلمة مرور"]].forEach(function (pair) { var o = el("option", "", pair[1]); o.value = pair[0]; lockFilter.appendChild(o); }); lockFilter.setAttribute("aria-label", "قفل الجلسة");
+    refs.roomSearch = search; refs.roomAvailability = availability; refs.roomLock = lockFilter;
+    [search, availability, lockFilter].forEach(function (n) { n.addEventListener(n === search ? "input" : "change", renderRooms); });
+    filters.append(search, availability, lockFilter);
+    content.append(actions, refs.activeRoom, refs.invitations, filters, heading("الجلسات العامة"), refs.rooms);
   }
   function privacyFields(form, room) {
     var visibility = el("select", "ko-input"); visibility.name = "visibility";
@@ -270,12 +283,18 @@
     refs.friendLists = el("div", "ko-friend-lists"); content.appendChild(refs.friendLists);
   }
   function buildLeaderboard() {
+    var tabs = group();
+    [["all", "الترتيب العام"], ["friends", "الأصدقاء"]].forEach(function (pair) { var tab = button(pair[1], function () { leaderboardScope = pair[0]; open("leaderboard"); }, leaderboardScope === pair[0] ? "ko-primary" : ""); tab.setAttribute("aria-pressed", String(leaderboardScope === pair[0])); tabs.appendChild(tab); }); content.appendChild(tabs);
     content.appendChild(el("p", "ko-hint", "تُحسب نتائج المباريات المكتملة بين أربعة لاعبين بشريين. المباريات باللاعبين الآليين أو البدائل التلقائية لا تدخل التصنيف."));
     refs.rankings = el("div", "ko-rankings"); content.appendChild(refs.rankings);
   }
   function chatKey(channel) { return channel === "room" ? "room:" + (state.room ? state.room.code : "none") : "global"; }
   function buildChat(channel) {
     if (channel) chatChannel = channel; if (chatChannel === "room" && !state.room) chatChannel = "global";
+    if (chatChannel === "global" && window.KammelnaPreferences && window.KammelnaPreferences.get().privacy.hideGlobalChat) {
+      refs.chatHidden = true; content.append(empty("الدردشة العامة مخفية على هذا الجهاز."), button("إظهار الدردشة", function () { window.KammelnaPreferences.update({ privacy: { hideGlobalChat: false } }); open("chat", { channel: "global" }); }, "ko-primary"));
+      if (state.room) content.appendChild(button("دردشة الجلسة", function () { open("chat", { channel: "room" }, { fromTable: returnToTable }); })); return;
+    }
     refs.chatTabs = group();
     ["global", "room"].forEach(function (value) {
       var tab = button(value === "global" ? "الدردشة العامة" : "دردشة الجلسة", function () { open("chat", { channel: value }, { fromTable: returnToTable }); }, "ko-chat-tab");
@@ -315,13 +334,15 @@
         row.append(label, button("عرض الدعوة", function () { open("join", { code: invite.code, name: invite.roomName }); })); refs.invitations.appendChild(row);
       });
     }
-    refs.rooms.replaceChildren(); var rooms = list(state.publicRooms).filter(function (room) { return !room.gameType || room.gameType === "baloot"; });
-    if (!rooms.length) { refs.rooms.appendChild(empty(connection.connected ? "لا توجد جلسات عامة الآن. أنشئ جلسة وادعُ أصدقاءك." : "اتصل لعرض الجلسات المتاحة.")); return; }
+    refs.rooms.replaceChildren(); var query = refs.roomSearch ? refs.roomSearch.value.trim().toLocaleLowerCase() : "", availability = refs.roomAvailability ? refs.roomAvailability.value : "all", lock = refs.roomLock ? refs.roomLock.value : "all";
+    var rooms = list(state.publicRooms).filter(function (room) { return (!room.gameType || room.gameType === "baloot") && (!query || (room.name + " " + room.hostName).toLocaleLowerCase().indexOf(query) !== -1) && (availability === "all" || availability === "open" && room.canJoin || availability === "playing" && room.status === "playing") && (lock === "all" || lock === "locked" && room.locked || lock === "unlocked" && !room.locked); });
+    if (!rooms.length) { refs.rooms.appendChild(empty(connection.connected ? query || availability !== "all" || lock !== "all" ? "لا توجد جلسات تطابق بحثك." : "لا توجد جلسات عامة الآن. أنشئ جلسة وادعُ أصدقاءك." : "اتصل لعرض الجلسات المتاحة.")); return; }
     rooms.forEach(function (room) {
       var card = el("article", "ko-room-card"), header = el("div", "ko-room-card-header");
       var info = el("div"); info.append(el("h3", "", room.name), el("small", "", "المضيف: " + room.hostName));
       header.append(info, image(room.locked ? "room-lock.png" : "room-unlock.png", "ko-room-lock"));
-      var occupants = el("p", "ko-room-occupants", list(room.players).map(function (player) { return text(player.name) + (player.bot ? " · آلي" : ""); }).join("، "));
+      var occupants = el("div", "ko-room-occupants");
+      for (var seatIndex = 0; seatIndex < 4; seatIndex++) { var player = list(room.players)[seatIndex], seatItem = el("div", "ko-mini-seat"); seatItem.append(image(player ? "avatar-default.png" : "room-seat-plus.png"), el("span", "", player ? text(player.name) + (player.bot ? " · آلي" : "") : "مقعد متاح")); occupants.appendChild(seatItem); }
       var meta = el("div", "ko-room-meta"); meta.append(el("span", "", statusLabel(room)), el("span", "", list(room.players).length + " / ٤ لاعبين"));
       var join = button(state.room && state.room.code === room.code ? "جلستك الحالية" : room.locked ? "دخول بكلمة مرور" : "انضمام", function () {
         if (state.room && state.room.code === room.code) open("room"); else open("join", { code: room.code, name: room.name, locked: room.locked });
@@ -444,7 +465,13 @@
   }
   function renderLeaderboard() {
     refs.rankings.replaceChildren(); var rows = list(state.leaderboard);
+    if (leaderboardScope === "friends") { var friendIds = new Set(list(state.friends).map(function (f) { return f.id; })); if (state.user) friendIds.add(state.user.id); rows = rows.filter(function (r) { return friendIds.has(r.id); }); }
     if (!rows.length) { refs.rankings.appendChild(empty(connection.connected ? "لا توجد نتائج مصنفة بعد. ستظهر هنا نتائج المباريات المؤهلة بعد اكتمالها." : "لم تُحمّل النتائج بعد. اتصل لعرض التصنيف.")); return; }
+    var podium = el("section", "ko-podium"); podium.setAttribute("aria-label", "متصدرو الترتيب");
+    [1, 0, 2].forEach(function (index) {
+      var player = rows[index]; if (!player) return; var medal = ["first", "second", "third"][index], item = el("article", "ko-podium-player ko-podium-" + medal);
+      item.append(image("recovered/ui/medal-" + medal + ".webp", "ko-podium-medal"), image("avatar-default.png", "ko-podium-avatar"), el("strong", "", player.name), el("span", "", number(player.wins) + " انتصار")); podium.appendChild(item);
+    }); refs.rankings.appendChild(podium);
     var table = el("table", "ko-ranking-table"), head = el("thead"), tr = el("tr");
     ["المركز", "اللاعب", "فوز", "خسارة", "مباريات"].forEach(function (label) { var th = el("th", "", label); th.scope = "col"; tr.appendChild(th); }); head.appendChild(tr);
     var body = el("tbody"); rows.forEach(function (player) {
@@ -453,6 +480,7 @@
     }); table.append(head, body); refs.rankings.appendChild(table);
   }
   function renderChat() {
+    if (refs.chatHidden) return;
     refs.chatTabs.querySelectorAll("[data-channel]").forEach(function (node) { node.disabled = node.dataset.channel === "room" && !state.room; });
     var valid = chatChannel !== "room" || !!state.room && refs.chatKey === chatKey("room");
     refs.send.disabled = !valid || !!pending["send:" + refs.chatKey];
@@ -499,11 +527,12 @@
     if (state.user) {
       var stats = state.user.stats || {};
       lobby().setProfile({ name: state.user.name, friendCode: state.user.handle, wins: number(stats.wins), games: number(stats.games), online: connection.connected });
-      lobby().setConnectionStatus(connection.connected ? "متصل · " + state.user.handle : "الاتصال متوقف · اللعب المحلي متاح");
+      lobby().setConnectionStatus(connection.connected ? "متصل · اللعب المحلي والمتصل متاحان" : "الاتصال متوقف · اللعب المحلي متاح");
       if (state.user.wallpaper && state.user.wallpaper !== lastServerWallpaper) {
         lastServerWallpaper = state.user.wallpaper;
         lobby().setWallpaper(state.user.wallpaper, { notify: false }); desiredWallpaper = state.user.wallpaper; flushWallpaper();
       }
+      if (window.KammelnaUseBrowserTable !== false && window.KammelnaInterface) window.KammelnaInterface.synchronize();
     } else lobby().setConnectionStatus(connection.status === "connecting" ? "جارٍ الاتصال…" : "لعب محلي");
   }
   async function flushWallpaper() {
@@ -547,9 +576,16 @@
         var epoch = viewEpoch, entering = !nativeMode, signature = signatureOf(room);
         if (signature !== lastPresentation || entering || showTable) {
           var nativeRoom = Object.assign({}, room, { serverTime: serverNow() });
-          var ok = await bridge.presentOnlineRoom(nativeRoom);
+          var ok;
+          if (browserTable()) {
+            if (window.KammelnaInterface) window.KammelnaInterface.synchronize();
+            var hiddenForSettings = window.KammelnaInterface && window.KammelnaInterface.isFromTable() && window.KammelnaInterface.isOpen();
+            var keepHidden = hiddenForSettings || returnToTable && root && !root.hidden;
+            ok = window.KammelnaTable.showOnline(nativeRoom, state.user && state.user.id, { show: !keepHidden });
+            if (ok !== false && lobby()) lobby().hide();
+          } else ok = await bridge.presentOnlineRoom(nativeRoom);
           if (ok === false) { if (entering || showTable) tell("تعذر فتح الطاولة الآن. حاول مجدداً.", true); return false; }
-          if (epoch !== viewEpoch && (entering || !nativeMode)) { await bridge.showOnlineHome(); return false; }
+          if (epoch !== viewEpoch && (entering || !nativeMode)) { if (browserTable()) window.KammelnaTable.hide(); else await bridge.showOnlineHome(); return false; }
           nativeMode = true; lastPresentation = signature;
           if (entering || showTable) { hideOverlay(); returnToTable = false; }
         }
@@ -571,20 +607,22 @@
       catch (failure) { error = safeError(failure); }
       finally {
         nativeActionPending = false;
-        try { await bridge.sendNative("OnlineActionFinished", error); } catch (_) {}
+        try { if (browserTable()) window.KammelnaTable.actionFinished(error); else await bridge.sendNative("OnlineActionFinished", error); } catch (_) {}
       }
     }());
     return true;
   }
   function onHome() {
+    if (browserTable()) window.KammelnaTable.hide();
     viewEpoch++; followRoom = false; nativeMode = false; returnToTable = false; hideOverlay();
-    Promise.resolve(bridge && bridge.showOnlineHome ? bridge.showOnlineHome() : null).catch(function () {}).finally(function () { if (lobby()) lobby().show(); });
+    if (browserTable()) { if (lobby()) lobby().show(); }
+    else Promise.resolve(bridge && bridge.showOnlineHome ? bridge.showOnlineHome() : null).catch(function () {}).finally(function () { if (lobby()) lobby().show(); });
     return true;
   }
   function onChat() { return open("chat", { channel: state.room ? "room" : "global" }, { fromTable: nativeMode }); }
   function onNativeReady(value) {
     value = value || {}; capabilities.online = value.online === true; capabilities.wallpaper = value.wallpaper === true; capabilities.stateAck = value.stateAck === true;
-    if (!capabilities.online) nativeMode = false;
+    if (!capabilities.online && !browserTable()) nativeMode = false;
     flushWallpaper(); render(true); maybePresent();
   }
   function onStateApplied(value) {
@@ -619,7 +657,7 @@
   function getLobbyCallbacks() {
     return {
       onPlay: function () { nativeMode = false; followRoom = false; return open("mode"); },
-      onResume: async function () { if (!bridge || !isReady()) return false; var ok = await bridge.startOfflineGame(true); if (ok !== false) { nativeMode = false; followRoom = false; hideOverlay(); } return ok; },
+      onResume: async function () { if (!isReady()) return false; var ok = browserTable() && window.KammelnaInterface ? window.KammelnaInterface.startPractice(true) : await bridge.startOfflineGame(true); if (ok !== false) { nativeMode = false; followRoom = false; hideOverlay(); } return ok; },
       onLeaderboard: function () { return open("leaderboard"); },
       onFriends: function () { return open("friends"); },
       onChat: function () { return open("chat", { channel: "global" }); },
@@ -632,6 +670,10 @@
       onWallpaperChange: changeWallpaper
     };
   }
-  var api = { connect: connect, getLobbyCallbacks: getLobbyCallbacks, onNativeReady: onNativeReady, onStateApplied: onStateApplied, onViewRejected: onViewRejected, onAction: onAction, onHome: onHome, onChat: onChat };
+  var api = { connect: connect, getLobbyCallbacks: getLobbyCallbacks, onNativeReady: onNativeReady, onStateApplied: onStateApplied, onViewRejected: onViewRejected, onAction: onAction, onHome: onHome, onChat: onChat, open: open,
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    prepareLocal: function () { viewEpoch++; followRoom = false; nativeMode = false; returnToTable = false; hideOverlay(); },
+    updateName: async function (name) { if (state.user) await service().request("/profile", { name: name }); return true; }
+  };
   window.KammelnaOnline = api;
 }());

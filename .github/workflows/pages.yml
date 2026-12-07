@@ -1,5 +1,6 @@
 # The repository root is the Unity project directory.
-# Deploys the checked-in WebGL player; it does not rebuild Unity C#.
+# Deploys the checked-in WebGL player plus an explicitly audited browser shell.
+# It does not rebuild Unity C#; shell releases retain the native export manifest.
 name: Publish Kammelna WebGL
 
 on:
@@ -7,18 +8,31 @@ on:
     branches: [main]
     paths:
       - 'Builds/WebGL/**'
+      - 'Assets/WebGLTemplates/Kammelna/**'
       - 'tools/check-webgl.mjs'
       - 'tools/check-menu-bridge.mjs'
       - 'tools/check-menu-live.cjs'
+      - 'tools/check-free-interface-live.cjs'
       - 'tools/check-online-browser.cjs'
+      - 'tools/check-browser-online-live.cjs'
       - 'tools/check-online-client.mjs'
       - 'tools/import-cloud-build.py'
       - 'tools/prepare-webgl.py'
+      - 'tools/package-web-shell.py'
+      - 'tools/validate-published-webgl.py'
+      - 'tools/update-web-shell.py'
+      - 'tools/test-web-shell-package.py'
+      - 'tools/test-import-cloud-build.py'
+      - 'tools/build-baloot-browser.py'
+      - 'tools/check-table-game.cjs'
+      - 'tools/check-interface-preferences.cjs'
+      - 'server/kammelna-cloud.js'
+      - 'server/kammelna-cloud.test.cjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
     inputs:
       verify_online:
-        description: 'Verify the rebuilt player with four temporary Unity guests before deployment'
+        description: 'Verify native and browser tables with isolated temporary guests before deployment'
         type: boolean
         default: false
 
@@ -34,7 +48,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -52,6 +66,11 @@ jobs:
       - name: Validate the exported WebGL player and launcher
         run: |
           python3 tools/prepare-webgl.py
+          python3 tools/test-import-cloud-build.py
+          python3 tools/test-web-shell-package.py
+          python3 tools/build-baloot-browser.py --check
+          node --test tools/check-table-game.cjs
+          node --test tools/check-interface-preferences.cjs
           node tools/check-webgl.mjs Builds/WebGL "$RUNNER_TEMP/web-check.json"
           node tools/check-menu-bridge.mjs
           node tools/check-online-client.mjs
@@ -66,6 +85,12 @@ jobs:
           CHROME_BIN: /usr/bin/google-chrome
         run: node tools/check-menu-live.cjs Builds/WebGL "$RUNNER_TEMP/kammelna-menu-live"
 
+      - name: Verify the free interface and complete local browser match
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/kammelna-browser-check/node_modules/playwright-core
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node tools/check-free-interface-live.cjs Builds/WebGL "$RUNNER_TEMP/kammelna-free-interface-live"
+
       - name: Verify online Unity tables against the real service
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.verify_online) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verify online]')) }}
         env:
@@ -73,6 +98,15 @@ jobs:
           CHROME_BIN: /usr/bin/google-chrome
           ONLINE_LIVE_TEST: '1'
         run: node tools/check-online-browser.cjs Builds/WebGL "$RUNNER_TEMP/kammelna-online-live"
+
+      - name: Verify default browser tables against the real service
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.verify_online) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verify online]')) }}
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/kammelna-browser-check/node_modules/playwright-core
+          CHROME_BIN: /usr/bin/google-chrome
+          ONLINE_LIVE_TEST: '1'
+          BROWSER_ONLINE_TEST_OUTPUT: ${{ runner.temp }}/browser-online-table
+        run: node tools/check-browser-online-live.cjs
 
       - name: Preserve browser verification evidence
         if: always()
@@ -89,6 +123,24 @@ jobs:
         with:
           name: kammelna-online-browser-check
           path: ${{ runner.temp }}/kammelna-online-live
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Preserve free interface verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kammelna-free-interface-browser-check
+          path: ${{ runner.temp }}/kammelna-free-interface-live
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Preserve default online table verification evidence
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.verify_online) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verify online]'))) }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kammelna-default-online-browser-check
+          path: ${{ runner.temp }}/browser-online-table
           retention-days: 7
           if-no-files-found: warn
 

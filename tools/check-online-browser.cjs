@@ -160,7 +160,9 @@ async function main(){
     await step('new native capability and real service client load in isolated contexts',async()=>{
       for(let i=0;i<4;i++){
         const context=await browser.newContext({viewport:{width:709,height:1536},deviceScaleFactor:1,locale:'ar',hasTouch:true,reducedMotion:'reduce'});contexts.push(context);const page=await context.newPage();pages.push(page);observe(page,'player-'+i);page.setDefaultTimeout(20000);
-        await page.goto(baseUrl+(i<nativeCount?'':'__service'),{waitUntil:'domcontentloaded'});
+        // Keep this gate explicitly on the unchanged native presentation. The
+        // default browser table has a separate interaction/engine test suite.
+        await page.goto(baseUrl+(i<nativeCount?'?table=native':'__service'),{waitUntil:'domcontentloaded'});
         if(i<nativeCount){
           await page.waitForFunction(()=>['ready','error'].includes(window.kammelnaStatus?.phase),null,{timeout:180000});
           assert.equal(await page.evaluate(()=>window.kammelnaStatus.phase),'ready');

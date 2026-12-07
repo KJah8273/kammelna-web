@@ -4,10 +4,67 @@
 
 **Source:** [KJah8273/kammelna-web](https://github.com/KJah8273/kammelna-web)
 
-A WebAssembly reconstruction of Kammelna Baloot, using the supplied Unity project
+A browser reconstruction of Kammelna Baloot, using the supplied Unity project
 and original artwork, fonts, audio and recovery evidence from the 3.10.1 XAPK.
+The default game uses the port's audited Baloot JavaScript engine. The compiled
+Unity table remains available at [`?table=native`](https://kjah8273.github.io/kammelna-web/?table=native).
 
-## Current release
+## Enhanced browser interface
+
+The current source includes a complete local match and the port's online rooms,
+with a responsive browser table and free customization. Its release is gated by
+[Publish Kammelna WebGL](https://github.com/KJah8273/kammelna-web/actions/workflows/pages.yml):
+the checked-in package is published only after its required checks pass.
+
+- **Playable matches:** bidding, Sun/Hokm/Ashkal, doubles, melds, Eika, legal card
+  play, trick collection, round scores and a winner at the match target. Three
+  bots complete the other seats in practice. The browser and online service use
+  the same engine source, verified by its extraction check.
+- **Actual game presentation:** original card faces and recovered table artwork,
+  fanned hands, visible turn and contract, animated trick collection, score
+  details, results, and recovered effects/music. Portrait and landscape layouts
+  use the selected artwork. Desktop adds a gray score/chat sidebar.
+- **Original voice choices:** eight verified actors and all 216 original voice
+  clips, with selected-actor calls for supported public bids and declarations.
+  There are MP3 compatibility versions for all voice clips and the seven OGG
+  effects, so the audio does not require recent iOS Vorbis support.
+- **Original interface references:** a three-column desktop lobby, portrait main
+  menu, compact More menu, two-column desktop settings, original panel sprites,
+  profile editor, room filters, friends, chat and ranked podium.
+- **Everything packaged is free:** seven wallpapers, three distinct card backs,
+  seven profile pattern choices, preset or uploaded avatars, and editable titles
+  and biography. There are no purchases, subscription requirements or rentals.
+  The free indicator is not a balance on the original Kammelna service.
+- **Persistent controls:** sound/effects/voices/music, legal-card highlighting,
+  confirmation, automatic or manual hand order, practice speed, suit staggering,
+  turn emphasis, supported-device vibration, reduced motion and local privacy
+  options. Finishing a match records its actual score and round details in the
+  local archive; an unfinished practice hand can be resumed after reload.
+- **Phone and tablet layout:** portrait and landscape styles, safe-area insets,
+  a dedicated wide phone lobby, touch card controls, and orientation-aware
+  wallpaper artwork. The browser release gate checks 390 × 844, 844 × 390,
+  768 × 1024 and 1024 × 768 while preserving the same active hand. These viewport
+  checks do not claim a physical iPhone/iPad Safari run.
+- **Online separation:** private hands and legal actions come from this port's
+  authoritative service. Local practice results do not add ranked wins. Names
+  synchronize with the guest profile; the new avatar, biography, title and extra
+  cosmetic choices are local to this browser.
+
+The enhanced table can run when Unity/WebGL is unavailable. This browser release
+does **not** claim a new native Unity compilation: it preserves the existing
+native export and its manifest, with separate source/output hashes for the web
+interface. See [browser packaging](tools/BROWSER_SHELL_RELEASE.md) and
+[artwork provenance](RecoveryReports/free-interface-art.json).
+Voice identity and conversion evidence is recorded in
+[original voice provenance](RecoveryReports/baloot-voices.json) and
+[audio compatibility](RecoveryReports/audio-compatibility.json).
+
+The original live web game was inspected in the user's Brave browser. Its newer
+premium store previews do not establish that their standalone assets were
+recovered. Only the distinct artwork present in the supplied files is included;
+complete original-service and visual parity is not claimed.
+
+## Verified native baseline
 
 **The rebuilt online WebAssembly player is live.** Release
 [`269ce1c`](https://github.com/KJah8273/kammelna-web/commit/269ce1ca28e299a4941b8fa8fbc0b9cdda4c247f)
@@ -59,7 +116,7 @@ literal server fixtures. The [first build record](BuildReports/cloud-build-1.md)
 and earlier [offline gameplay](BuildReports/live-smoke-test.md)/[menu](BuildReports/menu-smoke-test.md)
 records remain historical evidence for the previous player.
 
-## Features in the live build
+## Features of the native baseline
 
 - **Online Baloot:** named rooms, public/private visibility, optional password
   protection for public rooms and required passwords for private rooms. Four
@@ -204,13 +261,15 @@ useful evidence, but do not establish full algorithm recovery.
 Six original native rank/points/declaration/team tables were verified against
 the XAPK. Original gameplay rule parity, advanced auction/declaration behavior,
 Hokom/Ekkah details and bot orchestration still need comparison and testing.
-Offline and online rule implementations are separate and should not be assumed
-identical. The current native table remains a portrait 1080 × 1920 stage; the
-original wider tablet scene has not been fully restored.
+The native C# implementation is separate from the JavaScript engine. The new
+default browser table and online service use exactly the same extracted engine;
+that identity is checked independently. The older native table remains a
+portrait 1080 × 1920 stage, while the enhanced browser table supports landscape.
 
-The rebuilt release is published. Remaining validation includes a complete
-online match, full-match scoring, longer sessions, browser/device restart
-reconnection, and physical iPad/Safari play. Original account sign-in and
+The native baseline is published. The enhanced local engine has completed
+50 simulated matches with card-conservation and scoring checks. Remaining
+external validation includes a complete four-human online match, longer
+sessions, browser/device restart reconnection, and physical iPad/Safari play. Original account sign-in and
 complete original-game parity remain outside the current implementation.
 Recovered inputs remain outside this compact repository.
 

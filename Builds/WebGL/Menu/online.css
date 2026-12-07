@@ -192,6 +192,21 @@
 #kammelna-online .ko-confirm-layer { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; background: #382711a6; padding: 22px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 #kammelna-online .ko-confirm { width: min(100%, 430px); max-height: 90%; overflow: auto; padding: 32px; border: 1px solid transparent; border-image: url("assets/room-dialog-panel.png") 130 135 140 135 fill / 32px / 0 stretch; box-shadow: 0 10px 45px #291b0b66; text-align: center; font-size: 19px; }
 #kammelna-online .ko-confirm .ko-actions { justify-content: center; margin: 23px 0 0; }
+#kammelna-online { color-scheme: light; }
+#kammelna-online .ko-room-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin: 20px 0; }
+#kammelna-online .ko-room-filters .ko-input { font-size: 15px; min-width: 0; min-height: 43px; padding: 8px 11px; }
+#kammelna-online .ko-room-occupants { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+#kammelna-online .ko-mini-seat { display: flex; flex-direction: column; gap: 6px; align-items: center; font-size: 11px; text-align: center; min-width: 0; }
+#kammelna-online .ko-mini-seat img { width: 40px; height: 40px; border: 2px solid #f9efd5; border-radius: 50%; background: #baa078; padding: 3px; }
+#kammelna-online .ko-mini-seat span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#kammelna-online .ko-podium { display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding: 25px 12px 15px; min-height: 240px; background: #e8d7b5; }
+#kammelna-online .ko-podium-player { width: 28%; max-width: 150px; min-height: 172px; display: flex; position: relative; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px 8px; background: #cfb583; border-radius: 17px 17px 4px 4px; text-align: center; }
+#kammelna-online .ko-podium-first { min-height: 210px; background: #d9bb71; }
+#kammelna-online .ko-podium-third { min-height: 150px; background: #c6a17b; }
+#kammelna-online .ko-podium-medal { position: absolute; top: -15px; width: 66px; height: 70px; }
+#kammelna-online .ko-podium-avatar { width: 65px; height: 65px; border: 3px solid #ffefd0; border-radius: 50%; background: #ddd5c6; margin-bottom: 8px; }
+#kammelna-online .ko-podium-player strong { max-width: 100%; font-size: 16px; overflow-wrap: anywhere; }
+#kammelna-online .ko-podium-player span { font-size: 13px; color: #765a32; }
 @media (max-width: 620px) {
   #kammelna-online { padding: max(7px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right)) max(7px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left)); font-size: 16px; }
   #kammelna-online .ko-shell { border-radius: 19px; }
@@ -237,6 +252,10 @@
   #kammelna-online .ko-message-text { font-size: 16px; }
   #kammelna-online .ko-chat-form { gap: 10px; }
   #kammelna-online .ko-chat-form > .ko-button { min-width: 66px; padding: 9px 12px; }
+  #kammelna-online .ko-room-filters { grid-template-columns: 1fr 1fr; gap: 9px; }
+  #kammelna-online .ko-room-filters input { grid-column: 1 / -1; }
+  #kammelna-online .ko-podium { gap: 9px; }
+  #kammelna-online .ko-podium-player strong { font-size: 13px; }
 }
 @media (max-width: 350px) {
   #kammelna-online .ko-header { grid-template-columns: 67px minmax(0, 1fr) 67px; }

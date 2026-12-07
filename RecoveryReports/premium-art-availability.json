@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUtc": "2026-12-07T14:43:31.763702+00:00",
+  "purpose": "Check whether original local Unity bundles contain premium artwork omitted from the exported PNG/sprite files before finalizing the free catalog.",
+  "sourceArchive": {
+    "name": "recovery(1).zip",
+    "bytes": 393666195,
+    "sha256": "278de817e5eceaf1e85f51e96b07329550086ef9d19f5e2dabe178264ff40946"
+  },
+  "tool": {
+    "library": "UnityPy",
+    "version": "1.25.4",
+    "versionFallback": "6000.3.8f1 (recovered project version)"
+  },
+  "scope": "All local sprite-atlas bundles and card-back/theme stores; metadata only, no execution of game code",
+  "bundleCount": 36,
+  "comparison": {
+    "distinctPackedNames": 1865,
+    "distinctSpriteNames": 1770,
+    "exportedNames": 2013,
+    "namesAbsentFromExport": []
+  },
+  "xapkComparison": {
+    "apkBundledAssetCount": 763,
+    "sameSizeAndCRCAsRecoveryInput": 763,
+    "different": [],
+    "absentFromRecoveryInput": []
+  },
+  "relevantSpriteNames": [
+    "JackarooBoardRoomTheme",
+    "SportTeamCelebrationAddon_RoomTheme_Base",
+    "SportTeamCelebrationAddon_RoomTheme_C1",
+    "SportTeamCelebrationAddon_RoomTheme_C2",
+    "Tablet_SportTeam_RoomTheme_Base",
+    "Tablet_SportTeam_RoomTheme_C1",
+    "Tablet_SportTeam_RoomTheme_C2",
+    "White_alpha_pattern_0",
+    "cardback_BorderMask",
+    "cardback_FireMask",
+    "cardback_default",
+    "cardback_ft_lv1",
+    "cardback_ft_lv2",
+    "defaultRoomTheme_FT_LV1_theme",
+    "defaultRoomTheme_FT_LV1_theme_tablet",
+    "defaultRoomTheme_FT_LV2_theme",
+    "defaultRoomTheme_FT_LV2_theme_tablet",
+    "defaultRoomTheme_gamePlay",
+    "defaultRoomTheme_gamePlay_Nokhba",
+    "defaultRoomTheme_gamePlay_tablet",
+    "defaultRoomTheme_header",
+    "defaultRoomTheme_miniGame",
+    "defaultRoomTheme_miniGame_tablet",
+    "defaultRoomTheme_tutorial",
+    "defaultRoomTheme_tutorial_tablet",
+    "official_tournament_pattern_panel",
+    "pattern_privatechat_0",
+    "ring_pattern",
+    "roomTheme_abhaMountain",
+    "roomTheme_abhaMountain_tablet",
+    "roomTheme_bytShaar",
+    "roomTheme_bytShaar_blurred",
+    "roomTheme_bytShaar_tablet",
+    "roomTheme_majlis",
+    "roomTheme_majlis_tablet",
+    "roomTheme_park",
+    "roomTheme_park_tablet",
+    "suits_pattern_dark_brown_0"
+  ],
+  "bundles": [
+    {
+      "path": "recovery/input/aa/Android/duplicateassetisolation_assets_assets_sprites_spritestores_cardsbackssprites.asset_e1037f2fb36141a94bfb726262a3b468.bundle",
+      "bytes": 128905,
+      "sha256": "ab56e2784af255ebaa477c4201eb458985725b011f0dfd64f1067717b58d7143",
+      "packedSpriteNameCount": 0,
+      "spriteObjectCount": 3,
+      "textureCount": 3
+    },
+    {
+      "path": "recovery/input/aa/Android/duplicateassetisolation_assets_packages_com.yasirkula.ingamedebugconsole_plugins_ingamedebugconsole_sprites_ingamedebugconsolespriteatlas.spriteatlas_c95d645cf2c0f8405d64ff2149a92dd9.bundle",
+      "bytes": 3625,
+      "sha256": "11d12378f19b49ce65ffb52e6e8fbd9ad7cbc5793e6fe26c1785c0a0cc74d7b2",
+      "packedSpriteNameCount": 14,
+      "spriteObjectCount": 0,
+      "textureCount": 0
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_06tstore_06store_menupopups.spriteatlas_97b6dd04cb31f5bc3a5eab932defb4da.bundle",
+      "bytes": 1364505,
+      "sha256": "5cd338704030aafb6b673906a447040b57c6d845943351abd65240f7cc57beeb",
+      "packedSpriteNameCount": 58,
+      "spriteObjectCount": 58,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_clans.spriteatlas_c5f0655e2c7b8b5b1b91c1706d9f167e.bundle",
+      "bytes": 3876188,
+      "sha256": "eabb9b7d5351de8437fb530d20cf9411ccc22d29606ef3cb429c54ed8ffc9cd7",
+      "packedSpriteNameCount": 67,
+      "spriteObjectCount": 67,
+      "textureCount": 2
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_clans_menupopups.spriteatlas_c7102f899dac55ceb797e3f62e543626.bundle",
+      "bytes": 1477164,
+      "sha256": "c6c5a50df063f5e7b19b8279f7d09382c5593ea1c8809c0c047c68c6c4c072e7",
+      "packedSpriteNameCount": 33,
+      "spriteObjectCount": 33,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_friendlychallenge_gamepopups.spriteatlas_f37019fb823335fd7893ad2bda79adc3.bundle",
+      "bytes": 4219218,
+      "sha256": "e0b9cae665177263b5185908d5e4daccf4d9003fadb1fcf4e6659cf2cc6a1145",
+      "packedSpriteNameCount": 220,
+      "spriteObjectCount": 220,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_gamepopups.spriteatlas_e33d23221847af4ee730413039ae0210.bundle",
+      "bytes": 2476022,
+      "sha256": "4ac8c92a93aeb58e09a7b1910b027d47dc741131db7a8a8feb35a95320a1f7c4",
+      "packedSpriteNameCount": 72,
+      "spriteObjectCount": 72,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_menupopups.spriteatlas_effda907ad206a080dfbd7274ade0548.bundle",
+      "bytes": 5824249,
+      "sha256": "6cecd4686b410d31437cab4a67dc5f952485c48077cec0e9d0fad7095a32ff91",
+      "packedSpriteNameCount": 84,
+      "spriteObjectCount": 84,
+      "textureCount": 2
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(10).spriteatlas_2e5d0376d226f22a703f1a1765771e44.bundle",
+      "bytes": 427800,
+      "sha256": "17646d4beebdee014de2e9b1799b943d0ce0e8952c50e88b2c826f784b996577",
+      "packedSpriteNameCount": 30,
+      "spriteObjectCount": 30,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(13).spriteatlas_c3e638730f55235eec75da0b3a7e54d0.bundle",
+      "bytes": 1436269,
+      "sha256": "7057cb9679a4a954fc61e866abb25e3ce8f3d040f12abde50541ffadc7718a92",
+      "packedSpriteNameCount": 30,
+      "spriteObjectCount": 30,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(16).spriteatlas_ec7255e139594f032e7ca3635dc79487.bundle",
+      "bytes": 241245,
+      "sha256": "cc0ff3350d7fa432bb231dbe3190a077fa07704f86e1a0d1a29696b0dc2f1f54",
+      "packedSpriteNameCount": 29,
+      "spriteObjectCount": 29,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(17).spriteatlas_5fa303d129d948562250d8806a302a5a.bundle",
+      "bytes": 916781,
+      "sha256": "79407a03f3715609b7bffe6e1578ce4f68fc2e142c04e800c9efc916fe2dc6e0",
+      "packedSpriteNameCount": 38,
+      "spriteObjectCount": 38,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(20).spriteatlas_e6069d83e7c3f590cd104305d10c259f.bundle",
+      "bytes": 1652409,
+      "sha256": "4a0ce8e12f1a7dbf0893c8b8ec4acade7569a20bcaf854fe33513e5da3d38281",
+      "packedSpriteNameCount": 23,
+      "spriteObjectCount": 23,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(20)1.spriteatlas_b4a2585d4d23746bcb2089503f1a6e11.bundle",
+      "bytes": 2077382,
+      "sha256": "e860994e87807fb80731ac9d5b1efd27b16266cad118379fc6bb8e3cede50014",
+      "packedSpriteNameCount": 24,
+      "spriteObjectCount": 24,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(21).spriteatlas_341edb50871a9161ad5102a0053e1f29.bundle",
+      "bytes": 633613,
+      "sha256": "301266dceb7a45a84cd20e6245a14c574dc4abc6c88ebe29568395fe1fc7067e",
+      "packedSpriteNameCount": 32,
+      "spriteObjectCount": 32,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(21)1.spriteatlas_91fd2f09ce93eda9faf32faa5e3c8bc4.bundle",
+      "bytes": 1640852,
+      "sha256": "faa46cb27424cc424d4857a87a277bdbe6bc38f0b6830e51ec320758ac586bf4",
+      "packedSpriteNameCount": 33,
+      "spriteObjectCount": 33,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(23).spriteatlas_e5998f860c4a90e4f1e44b453176b447.bundle",
+      "bytes": 125084,
+      "sha256": "acfcb53039c378a31da9eb79f787fe7e4c3f02b21e3d5d037602c6dc9e463da0",
+      "packedSpriteNameCount": 33,
+      "spriteObjectCount": 33,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(23)1.spriteatlas_3e31caa1812d56a56d1bfe914d51f6ee.bundle",
+      "bytes": 4989,
+      "sha256": "45e29e960769eb3047321bccff89db384623f8a61f91c64b8c85e59a66e263d3",
+      "packedSpriteNameCount": 37,
+      "spriteObjectCount": 0,
+      "textureCount": 0
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(24).spriteatlas_cd4ada3be6a5a4bac550ad464a4802b1.bundle",
+      "bytes": 3145250,
+      "sha256": "ca6783fe61b26d70d42422cfda8f7c5a17ab97a9e1e2fa6c286da70550dd7270",
+      "packedSpriteNameCount": 89,
+      "spriteObjectCount": 89,
+      "textureCount": 2
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(24)1.spriteatlas_70afc423b9c0a95299992d4a6ac7a9d9.bundle",
+      "bytes": 611891,
+      "sha256": "bd7afee01fdf5a7d6dadbc266a06dbf47fbd0a544a8b2bd561409fee2bd763f0",
+      "packedSpriteNameCount": 62,
+      "spriteObjectCount": 62,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(25).spriteatlas_326d5144226b1278f293c20f5fe5efaf.bundle",
+      "bytes": 640891,
+      "sha256": "75a6e5dd9a6f012559c2fe67064e1d9dea58c1519e4de7a5d50ce2bd4a2252c4",
+      "packedSpriteNameCount": 40,
+      "spriteObjectCount": 40,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(25)1.spriteatlas_a924c0ebbb35a93bc7b73584cc35961b.bundle",
+      "bytes": 1205648,
+      "sha256": "f213c1305af1f87a53ff94bff4e49fc88e2de12210c43883ca29c6c02125aec9",
+      "packedSpriteNameCount": 36,
+      "spriteObjectCount": 36,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(26).spriteatlas_15b31e5a5e4ebe31509f4231cede65eb.bundle",
+      "bytes": 1197503,
+      "sha256": "fd5bcb59c405554cb5871767a47347119fdc6ef3f37632fc2857842b6937f511",
+      "packedSpriteNameCount": 40,
+      "spriteObjectCount": 40,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(26)1.spriteatlas_3874e1c961ce7bc2ea437240cdbe1023.bundle",
+      "bytes": 362887,
+      "sha256": "fa32e05758ce4237d39856bb8ddc4ad8e1b86ef00601838e20b6695e5c12e398",
+      "packedSpriteNameCount": 25,
+      "spriteObjectCount": 25,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(26)2.spriteatlas_cbc056b85ff5f068390d852102ebcdfb.bundle",
+      "bytes": 1346955,
+      "sha256": "fe6db135e31a9a64fd4d42b01eef8e84e59c1f20374ac37d85b99b162b9c34ce",
+      "packedSpriteNameCount": 26,
+      "spriteObjectCount": 26,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(27).spriteatlas_ab8dcedce66bfb0492e502704744fa35.bundle",
+      "bytes": 1331598,
+      "sha256": "1b28e491c8f73a02e7bbccd3cc359bab265a612d152db53237575643f12d6f60",
+      "packedSpriteNameCount": 49,
+      "spriteObjectCount": 49,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(27)1.spriteatlas_2e24d440bc5657be49923014db7c2108.bundle",
+      "bytes": 5881,
+      "sha256": "b9d974bb4d070ce422ef761b35ac8f00a8ca00e23e8f5b3bd06f86fccb18b8ca",
+      "packedSpriteNameCount": 46,
+      "spriteObjectCount": 0,
+      "textureCount": 0
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(29).spriteatlas_c36a0d345ccc7424fd8eb24fca3d12dc.bundle",
+      "bytes": 3380743,
+      "sha256": "6df471c5f6ad1fbcea369c4be5569530de95e1ccb0eeec4df06783d6c5d21f83",
+      "packedSpriteNameCount": 80,
+      "spriteObjectCount": 80,
+      "textureCount": 2
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(30).spriteatlas_181614e382b9df0acc4c59232b413a89.bundle",
+      "bytes": 663303,
+      "sha256": "f8ba24c54dc44082be6d1dc6c701674b0e2853fab79738423b1a72fbae786c0d",
+      "packedSpriteNameCount": 41,
+      "spriteObjectCount": 41,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(35).spriteatlas_89d987e8fa4690ef05bff460df3d1e9f.bundle",
+      "bytes": 3754511,
+      "sha256": "9da7f58f3e4b2dea021dbc6b6e9279ef913ad310724c427947dfc3546256ee47",
+      "packedSpriteNameCount": 90,
+      "spriteObjectCount": 90,
+      "textureCount": 3
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(4).spriteatlas_7270726fa9bad081023bb11e55ef47ae.bundle",
+      "bytes": 684393,
+      "sha256": "d5c811fcda82e7e6d2419e6217c68fd2b7b5476a4679469cc5e0550718ce7f8d",
+      "packedSpriteNameCount": 25,
+      "spriteObjectCount": 25,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(6).spriteatlas_d368635a7b87f2264c2632a69f39d82b.bundle",
+      "bytes": 4747553,
+      "sha256": "3a9298d18346d6fdb3d85c951fc9a3aa6d4dcaa1857c720422ad2375f086214f",
+      "packedSpriteNameCount": 80,
+      "spriteObjectCount": 80,
+      "textureCount": 2
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_multiplebundles(62).spriteatlas_100af65c4d4f919e025e13df02a1162b.bundle",
+      "bytes": 7954974,
+      "sha256": "bfd3483beb76101b6170912b32a62b0f652c8349ac60f414b9db063dc6240448",
+      "packedSpriteNameCount": 196,
+      "spriteObjectCount": 195,
+      "textureCount": 3
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_preloginpopups.spriteatlas_a992c623cbf0a34e7797d889fe4c6acf.bundle",
+      "bytes": 4308278,
+      "sha256": "2271fa0692bec45b1dcd726b2514bc0c2c986b078ffa1fcf7f39abd61faafaa6",
+      "packedSpriteNameCount": 26,
+      "spriteObjectCount": 26,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_readwriteenabledsprites(bundles).spriteatlas_45c9c427b3b72a86f01dcd4bb3c5c1ec.bundle",
+      "bytes": 908714,
+      "sha256": "17481f6363c1e310e0cfefe3943a91b3b86fcc18c6b98ddc205efd9afc2f7e4a",
+      "packedSpriteNameCount": 41,
+      "spriteObjectCount": 41,
+      "textureCount": 1
+    },
+    {
+      "path": "recovery/input/aa/Android/spriteatlases_assets_assets_sprites_spriteatlas_tabletpopups_gamepopups.spriteatlas_4fe8662cf0e195dd6de3a2850323076e.bundle",
+      "bytes": 182597,
+      "sha256": "4a6084fa471d29b017bda0209e050c6a31ef14113b8d3c877f63bb0ef4329b3d",
+      "packedSpriteNameCount": 36,
+      "spriteObjectCount": 36,
+      "textureCount": 1
+    }
+  ],
+  "conclusion": "No additional distinct card-back, premium wallpaper or profile-pattern artwork was found in the targeted bundled source metadata. Every recovered packed sprite name already exists in the previously inspected export. The release catalog remains seven wallpapers and three card backs.",
+  "premiumAvailability": {
+    "cardBacksNotRecovered": [
+      "camel",
+      "lion",
+      "horse",
+      "football jerseys"
+    ],
+    "roomThemesNotRecovered": [
+      "amusement-park cabin",
+      "yacht",
+      "plane",
+      "caravan",
+      "office"
+    ],
+    "note": "These store designs are visible in the user-provided screenshots and/or the official live browser. Their standalone asset bytes have not been recovered; they are not claimed as included."
+  },
+  "publicWebAccess": {
+    "source": "Root agent observed221 public asset URLs in the official web game.",
+    "plainHttp": {
+      "settings": "https://kammelna.com/baloot/StreamingAssets/aa/settings.json",
+      "catalog": "https://kammelna.com/baloot/StreamingAssets/aa/catalog.bin",
+      "result": "HTTP403 Forbidden; Cloudflare challenge response (cf-mitigated: challenge, HTMLtitle Just a moment...). No gameasset bytes downloaded."
+    },
+    "browserTransfer": "Supported pageAssets.bundle rejected the observed catalog/settings asset IDs: Asset bundle request included unsupported asset kinds.",
+    "boundary": "No browser cookies, credentials or challenge clearance copied; no purchasing, protected-access bypass or screenshot crops substituted as recovered assets."
+  }
+}

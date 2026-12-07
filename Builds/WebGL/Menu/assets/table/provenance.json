@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "engineSource": "server/kammelna-cloud.js",
+  "engineSha256": "1e3409bd9e4550eecb80d783ea839f9bf95cebcbe02e4b598aca5821f8b4c1e9",
+  "method": "Exact engine extraction and byte-identical existing recovered media copies",
+  "upstreamArtProvenance": [
+    "Assets/Resources/Art/Table/provenance.json",
+    "RecoveryReports/audio-provenance.json"
+  ],
+  "nativeUnityRebuilt": false,
+  "files": [
+    {
+      "source": "Assets/Resources/Art/cards/back.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/back.png",
+      "sha256": "556087c0af1f652fb469d06ddcce7a4ef2835fe9619d5ac9812f1c1e1de60f3e",
+      "bytes": 11220
+    },
+    {
+      "source": "Assets/Resources/Art/cards/c10.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/c10.png",
+      "sha256": "2ecae19d1c4183045c46b824fe5513262d8316ddc8d900d95b5b998684551657",
+      "bytes": 52492
+    },
+    {
+      "source": "Assets/Resources/Art/cards/c7.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/c7.png",
+      "sha256": "a8b8c268e0aa4b1c8012c7e3b16f4677f9ac583091441ca6b01bf94ae28ba6f8",
+      "bytes": 45884
+    },
+    {
+      "source": "Assets/Resources/Art/cards/c8.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/c8.png",
+      "sha256": "6ceb103726fffb838571f382e339ebb144941421122ffef7b33cc9220ea27920",
+      "bytes": 51036
+    },
+    {
+      "source": "Assets/Resources/Art/cards/c9.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/c9.png",
+      "sha256": "ebcabc2e7b00e4b697a9fe37975fdd1ee1e188a2521ff33b38457e5b15239644",
+      "bytes": 51639
+    },
+    {
+      "source": "Assets/Resources/Art/cards/ca.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/ca.png",
+      "sha256": "b782e42790038cc4f6009e41d9d9d59f22af4ec4c6dc80b5f77fa89635a28492",
+      "bytes": 33485
+    },
+    {
+      "source": "Assets/Resources/Art/cards/cj.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/cj.png",
+      "sha256": "088dc33ca4a0382480314c9698b5a545cdd7ef01d23eb0aa89cbed5ee605d281",
+      "bytes": 110647
+    },
+    {
+      "source": "Assets/Resources/Art/cards/ck.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/ck.png",
+      "sha256": "2c401624fd0ce87c9cd57d4de6cb03fbae967679575b915d9b188b945845a1ba",
+      "bytes": 106690
+    },
+    {
+      "source": "Assets/Resources/Art/cards/cq.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/cq.png",
+      "sha256": "401ed64e88812164d55864db0a971fee8848c88465576a22711f514c6aa241f5",
+      "bytes": 112213
+    },
+    {
+      "source": "Assets/Resources/Art/cards/d10.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/d10.png",
+      "sha256": "fe98ac6c31f1ffa2a0bc685100eb9790d6d2b3e3c263c60376d698967bc70b00",
+      "bytes": 51999
+    },
+    {
+      "source": "Assets/Resources/Art/cards/d7.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/d7.png",
+      "sha256": "7e1e5d96b30c64c557f23a89f9799697926cf6ee401913e16866f6bc78325e1a",
+      "bytes": 45122
+    },
+    {
+      "source": "Assets/Resources/Art/cards/d8.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/d8.png",
+      "sha256": "bfce23dfdc39cea08170e9fda12741e324d4103fb035a1df3dd6d50b2baec2f6",
+      "bytes": 48900
+    },
+    {
+      "source": "Assets/Resources/Art/cards/d9.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/d9.png",
+      "sha256": "d32b3606a42d1683b3df43b20e30da3e5042742b7ce6a897235fe036d390c880",
+      "bytes": 51638
+    },
+    {
+      "source": "Assets/Resources/Art/cards/da.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/da.png",
+      "sha256": "b75c341d424e37066d476b6dde3999615b4476cc54bb73830cc6b5b62c153ba1",
+      "bytes": 32767
+    },
+    {
+      "source": "Assets/Resources/Art/cards/dj.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/dj.png",
+      "sha256": "cf3bc3025a9549c60b9c1d5bca9339d3c8a6cf648b092d502be87689114bc5af",
+      "bytes": 117604
+    },
+    {
+      "source": "Assets/Resources/Art/cards/dk.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/dk.png",
+      "sha256": "455ba9b1b83f0343b494e9a723b4b1821eab47b2751ad3e11dc0007ee9ceea7a",
+      "bytes": 115423
+    },
+    {
+      "source": "Assets/Resources/Art/cards/dq.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/dq.png",
+      "sha256": "5a4cf793a4340641acc23fd16a123bdc57f70cccc5b02d1b1bfd3357cf9b0eb9",
+      "bytes": 115562
+    },
+    {
+      "source": "Assets/Resources/Art/cards/glow.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/glow.png",
+      "sha256": "d15d31ca9ade7da4d8c226d9a4b6a31437d50c2fa705e8eb145df2315dfd248f",
+      "bytes": 11347
+    },
+    {
+      "source": "Assets/Resources/Art/cards/h10.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/h10.png",
+      "sha256": "1eef53570ff89d44ae1a1c5eb26dc9a18011b3905f6a0cd080477abf5e266ebc",
+      "bytes": 62409
+    },
+    {
+      "source": "Assets/Resources/Art/cards/h7.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/h7.png",
+      "sha256": "1262d748a7635f3ff055f678964d2bba2e99f691fd744c8d392baec4c982be88",
+      "bytes": 52312
+    },
+    {
+      "source": "Assets/Resources/Art/cards/h8.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/h8.png",
+      "sha256": "b15ba45de9a1da3af8b8978e4e612b360faa24899e685db0649dd3d4eaec5291",
+      "bytes": 57225
+    },
+    {
+      "source": "Assets/Resources/Art/cards/h9.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/h9.png",
+      "sha256": "e7a164da1cb1714f21d5209e0830352587bd5b8e599da74f72cc466a4b698539",
+      "bytes": 60544
+    },
+    {
+      "source": "Assets/Resources/Art/cards/ha.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/ha.png",
+      "sha256": "dea90c399b4d64e2c2dc5002b1584c44c7551c6e72b63660aa6322b214a2a363",
+      "bytes": 35450
+    },
+    {
+      "source": "Assets/Resources/Art/cards/hj.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/hj.png",
+      "sha256": "5127f7950cf444b6c2619362cb7af93b9a28a291c0743597d87a4e6629163df9",
+      "bytes": 120350
+    },
+    {
+      "source": "Assets/Resources/Art/cards/hk.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/hk.png",
+      "sha256": "200c4a2302af5338dd2e33ffcf92fea520c75a8482e815f473ddfacbe98e18d9",
+      "bytes": 113623
+    },
+    {
+      "source": "Assets/Resources/Art/cards/hq.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/hq.png",
+      "sha256": "b3b0f4ba7fff6a7eb6330a7fec02d48f0cf63d0b626c4fb8a5d7a40bbdeab106",
+      "bytes": 117301
+    },
+    {
+      "source": "Assets/Resources/Art/cards/s10.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/s10.png",
+      "sha256": "ee62af89a66abd287bbb8dbba2dd3557d19b8bac0478dffd72de05ede2d34d39",
+      "bytes": 49197
+    },
+    {
+      "source": "Assets/Resources/Art/cards/s7.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/s7.png",
+      "sha256": "0e7ca339af671b7bea9d5fce1197e65ad0fb1e5694089aa91490a3ec25a1b67e",
+      "bytes": 43087
+    },
+    {
+      "source": "Assets/Resources/Art/cards/s8.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/s8.png",
+      "sha256": "7d4f701a18550f37f1715c1493ff9e148721aee3d9828645f87398b6db836856",
+      "bytes": 46474
+    },
+    {
+      "source": "Assets/Resources/Art/cards/s9.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/s9.png",
+      "sha256": "2e37dcaf4e63aa590c7fc86918501b85c544bb622be9ce69cb766d2a5a0e77cf",
+      "bytes": 48415
+    },
+    {
+      "source": "Assets/Resources/Art/cards/sa.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/sa.png",
+      "sha256": "12b695237444e08264dd84cf31a79d75ee685e2754a06b32485be854abe7820f",
+      "bytes": 78816
+    },
+    {
+      "source": "Assets/Resources/Art/cards/sj.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/sj.png",
+      "sha256": "b05a01620380003169f3a2aae0c36a8433546fc9ecf7ec2cf8c32be2114e3316",
+      "bytes": 112665
+    },
+    {
+      "source": "Assets/Resources/Art/cards/sk.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/sk.png",
+      "sha256": "52ec0727b3a0b4fea5b3b63ff37afbc148aa3f79320b09b27461820cd27bd006",
+      "bytes": 112994
+    },
+    {
+      "source": "Assets/Resources/Art/cards/sq.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/cards/sq.png",
+      "sha256": "875cf054627def6a8254c57b317018da6be57ea700df75ece7b515264187dafa",
+      "bytes": 121435
+    },
+    {
+      "source": "Assets/Resources/Art/Table/avatar-frame.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/avatar-frame.png",
+      "sha256": "7dbc60246ea8f25683e7320a05bf5d5a6dbef7810e88a0c183cf6aeb1e7a8cc8",
+      "bytes": 18907
+    },
+    {
+      "source": "Assets/Resources/Art/Table/avatar-holder.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/avatar-holder.png",
+      "sha256": "a017a9da93626f61f2178d35a73906c1f43c40ab9bf2a1d0af0fd389ff1b0ab5",
+      "bytes": 22495
+    },
+    {
+      "source": "Assets/Resources/Art/Table/bubble.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/bubble.png",
+      "sha256": "ea0c4e01e77960dc020434c3a4d435b52036f808b883312c1ba7f6eac1c9b0e3",
+      "bytes": 3003
+    },
+    {
+      "source": "Assets/Resources/Art/Table/button-cancel.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/button-cancel.png",
+      "sha256": "88366523037d99b6419af58308cbd7cf33773154574fabddf530bf12107de229",
+      "bytes": 21139
+    },
+    {
+      "source": "Assets/Resources/Art/Table/button-confirm.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/button-confirm.png",
+      "sha256": "0f9425f8a7ad1428b414f48a98d06cbaf1c00ffe0d6b732c45b255a102641888",
+      "bytes": 30677
+    },
+    {
+      "source": "Assets/Resources/Art/Table/button.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/button.png",
+      "sha256": "9c966ea4d8db05ef26cb71a27db9b20a86d06f71d8de208320b0727c9b1c4162",
+      "bytes": 8567
+    },
+    {
+      "source": "Assets/Resources/Art/Table/counter.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/counter.png",
+      "sha256": "a0fa646270ff5ece5dec223eff5558e8ee48b291099e5adf42be4b6de782549e",
+      "bytes": 1273
+    },
+    {
+      "source": "Assets/Resources/Art/Table/dealer.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/dealer.png",
+      "sha256": "9a0498399600c4e30440fdd012efed8e8e884914c8044d474c9185be51c6221c",
+      "bytes": 1770
+    },
+    {
+      "source": "Assets/Resources/Art/Table/icon-chat.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/icon-chat.png",
+      "sha256": "395733bef7535f52252159bf6fe73616817e117b6dcfef2ec7b24d689e6605d2",
+      "bytes": 2874
+    },
+    {
+      "source": "Assets/Resources/Art/Table/icon-home.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/icon-home.png",
+      "sha256": "70c76bf1920865ec110f0153ca0989ee1fea6981ad82d0a0fc2066ecc6dd4725",
+      "bytes": 2098
+    },
+    {
+      "source": "Assets/Resources/Art/Table/icon-settings.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/icon-settings.png",
+      "sha256": "303100838002225decc8a2d72fd93801dc59be55937078d4ee63d5825936105c",
+      "bytes": 5001
+    },
+    {
+      "source": "Assets/Resources/Art/Table/icon-sound.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/icon-sound.png",
+      "sha256": "7885d7f84b8dffe4624b87582cfb9a1b259ede8d6039ce4c54e2396d4d07bab4",
+      "bytes": 5105
+    },
+    {
+      "source": "Assets/Resources/Art/Table/nameplate.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/nameplate.png",
+      "sha256": "cbcc41dbc9b4ba5491a15aa98c30f2c9bb8853f6a59ed7d26137ac3f1002d179",
+      "bytes": 2026
+    },
+    {
+      "source": "Assets/Resources/Art/Table/online-dot.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/online-dot.png",
+      "sha256": "528ff744218097150e25a4bebdf4929390b29b919234116a6f7aa277c8f0b76b",
+      "bytes": 6878
+    },
+    {
+      "source": "Assets/Resources/Art/Table/panel.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/panel.png",
+      "sha256": "c07da4b02f94e2d9bbbf0dd74d7e43b233ed13a55abb27d4aefbe3e54bb3d462",
+      "bytes": 39939
+    },
+    {
+      "source": "Assets/Resources/Art/Table/result-panel.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/result-panel.png",
+      "sha256": "58fc56ebb1646054c93ec59e54ec233d820a3d90562081b6f850c57f986f3b41",
+      "bytes": 32642
+    },
+    {
+      "source": "Assets/Resources/Art/Table/score-row.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/score-row.png",
+      "sha256": "75f9f31c8f2274a43c16dbb40cd0aab706d928451d71dc295e0480988756e743",
+      "bytes": 1042
+    },
+    {
+      "source": "Assets/Resources/Art/Table/score.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/score.png",
+      "sha256": "cb1a793df4c049f5e0938f853d540f5218508b4b09ab65d21ff9862f456dca39",
+      "bytes": 90158
+    },
+    {
+      "source": "Assets/Resources/Art/Table/topbar.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/topbar.png",
+      "sha256": "3b1fbb8952e068f7469ce43a4a87cd74e907cb53d58baf15ef3706215097654c",
+      "bytes": 19835
+    },
+    {
+      "source": "Assets/Resources/Art/Table/tray.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/tray.png",
+      "sha256": "505e47669d96bb35c145d3641eb35531ccf26bb951714e5c0073fcb8afe451ad",
+      "bytes": 2248
+    },
+    {
+      "source": "Assets/Resources/Art/Table/turn-ring.png",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/ui/turn-ring.png",
+      "sha256": "6288c9fc3926b66c70071ce786f3ae574a53a332a781a15850c5929868c63ab8",
+      "bytes": 7467
+    },
+    {
+      "source": "Assets/Resources/Audio/card1.ogg",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/card1.ogg",
+      "sha256": "9ef170568d14d4c1a3dfc93d69f10736cddada4039acbc3fd17dea544f774294",
+      "bytes": 5296
+    },
+    {
+      "source": "Assets/Resources/Audio/card2.ogg",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/card2.ogg",
+      "sha256": "28a84c75a4beea617e49b856682cc250e683540d9ed0b96c4f5cd63243acc201",
+      "bytes": 5850
+    },
+    {
+      "source": "Assets/Resources/Audio/card3.ogg",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/card3.ogg",
+      "sha256": "e802e1dcc64a9a28de9e1de256a1d0dc240bfca7b90ffcfb70374a3acff9fe4a",
+      "bytes": 5202
+    },
+    {
+      "source": "Assets/Resources/Audio/card4.ogg",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/card4.ogg",
+      "sha256": "44f06817a06f5b073c43d863f1a6c99aa1420e682369e014464ae401be901709",
+      "bytes": 5449
+    },
+    {
+      "source": "Assets/Resources/Audio/card5.ogg",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/card5.ogg",
+      "sha256": "c4ee21ce3de6c0bf82c1718373811c1935bd7dcff10898724f7717a90ce4d287",
+      "bytes": 5897
+    },
+    {
+      "source": "Assets/Resources/Audio/card6.ogg",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/card6.ogg",
+      "sha256": "c1d2f5566256e616cf26369dc5d8a93d2d620d256b8e4a8e171b65c9ef8cba2e",
+      "bytes": 5528
+    },
+    {
+      "source": "Assets/Resources/Audio/click.wav",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/click.wav",
+      "sha256": "59fabd99d987e8f23ab124c8276af1d1636aa43fc7ce3b8330fb6a69510064c8",
+      "bytes": 11694
+    },
+    {
+      "source": "Assets/Resources/Audio/kaboot.wav",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/kaboot.wav",
+      "sha256": "24a90c4550f62c790acdcf9d753c6c22ef6949053a72251f6d4a12ff4235d1c8",
+      "bytes": 246830
+    },
+    {
+      "source": "Assets/Resources/Audio/lose-game.wav",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/lose-game.wav",
+      "sha256": "6a5854053b652815775bd695baa48b4142393a95cbeaa56b8796a5818337a12c",
+      "bytes": 299054
+    },
+    {
+      "source": "Assets/Resources/Audio/lose-round.wav",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/lose-round.wav",
+      "sha256": "bd897a4f33d7340f7e0dc429a926a97507420ba73421df278bd8eb64f44b54ff",
+      "bytes": 185646
+    },
+    {
+      "source": "Assets/Resources/Audio/main-theme.wav",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/main-theme.wav",
+      "sha256": "a49a655b8031e734b08356fbc6c85dcb6351e669fb6080878aae1f588d589cab",
+      "bytes": 392750
+    },
+    {
+      "source": "Assets/Resources/Audio/play-now.wav",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/play-now.wav",
+      "sha256": "37327023e360fcd0087ef82ac7d0de1f52f0c6674a483fd2f81acf246e96fe44",
+      "bytes": 240302
+    },
+    {
+      "source": "Assets/Resources/Audio/win-game.wav",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/win-game.wav",
+      "sha256": "e483b8ef3f8ab21819634ee8b04fa876e2d5569a332dceb2ea57fac15850d9f6",
+      "bytes": 513198
+    },
+    {
+      "source": "Assets/Resources/Audio/win-round.wav",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/win-round.wav",
+      "sha256": "11cecc89955b66d079a5cefb75f145d431ea98e12827b2cbf9bc9f7258829f33",
+      "bytes": 238126
+    },
+    {
+      "source": "Assets/Resources/Audio/your-turn.ogg",
+      "output": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/audio/your-turn.ogg",
+      "sha256": "69ab5dfe6335ddb06a6f0cf0c4421f3deca281efd5fd87090f7cab10d0a8df55",
+      "bytes": 13201
+    }
+  ]
+}

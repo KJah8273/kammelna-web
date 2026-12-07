@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Built-in Node modules; rebuilt manifests share the Python import validator.
+// Built-in Node modules; original exports and explicit shell overlays each have
+// a strict validator. A shell overlay never counts as a new Unity compilation.
 // Checks integrity and launcher control flow, not browser rendering or gameplay.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -103,7 +104,8 @@ function harness(options = {}) {
   };
   const logs = [];
   const sandbox = {
-    document, location: { protocol: options.protocol || 'https:', reload() { reloads++; } },
+    document, location: { protocol: options.protocol || 'https:', search: options.browserTable ? '' : '?table=native', reload() { reloads++; } },
+    URL, URLSearchParams,
     devicePixelRatio: options.devicePixelRatio || 2,
     WebAssembly: options.wasm === false ? undefined : { instantiate() {} },
     console: { warn(...args) { logs.push(args.join(' ')); } },
@@ -113,6 +115,13 @@ function harness(options = {}) {
     clearTimeout: id => timers.delete(id), clearInterval: id => timers.delete(id),
   };
   sandbox.window = sandbox;
+  if (options.browserTable) {
+    sandbox.KammelnaTable = {};
+    // The real interface marks the lobby ready after mounting the browser table.
+    sandbox.KammelnaInterface = { mount() { sandbox.KammelnaLobby.setReady(true); } };
+    sandbox.KammelnaLobby = { setReady(value) { sandbox.browserLobbyReady = value; } };
+    sandbox.KammelnaBridge = { mount() {}, fail() {}, connect() { return Promise.resolve(); } };
+  }
   const instance = { Quit() { quits++; return Promise.resolve(); } };
   let call = null, resolveUnity, rejectUnity;
   if (!options.missingFactory) sandbox.createUnityInstance = (canvas, config, progress) => {
@@ -167,7 +176,7 @@ await check('HTML template variables resolved and element IDs unique', () => {
   return { inlineScripts: inlineScripts.length, elementIds: ids.length, htmlSha256: digest(html) };
 });
 
-await check('Unity rebuild status is backed by a validated export manifest', async () => {
+await check('Native export and browser release provenance are validated', async () => {
   const manifestPath = path.join(buildRoot, 'build-manifest.json');
   try { await fs.access(manifestPath); }
   catch (error) {
@@ -176,23 +185,43 @@ await check('Unity rebuild status is backed by a validated export manifest', asy
   }
   const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
   let result;
+  let shellOverlay = false;
+  try { await fs.access(path.join(buildRoot, 'shell-release.json')); shellOverlay = true; }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const validator = shellOverlay ? 'validate-published-webgl.py' : 'import-cloud-build.py';
+  const arguments_ = shellOverlay
+    ? [buildRoot, '--project-root', projectRoot]
+    : [buildRoot, '--validate-only', '--artifacts-only'];
   try {
-    result = execFileSync(python, [path.join(projectRoot, 'tools/import-cloud-build.py'), buildRoot,
-      '--validate-only', '--artifacts-only'], { encoding: 'utf8', timeout: 120000, maxBuffer: 1024 * 1024 });
+    result = execFileSync(python, [path.join(projectRoot, 'tools', validator), ...arguments_],
+      { encoding: 'utf8', timeout: 120000, maxBuffer: 1024 * 1024 });
   } catch (error) {
     throw new Error(String(error.stderr || error.message).trim());
   }
   const verification = JSON.parse(result);
   assert.equal(verification.validated, true);
-  assert.equal(verification.unityRebuilt, true);
-  report.unityRebuilt = true;
+  if (shellOverlay) {
+    assert.equal(verification.nativeBuildReused, true);
+    assert.equal(verification.unityRebuiltThisRelease, false);
+    assert.equal(verification.unityRebuilt, false);
+  } else assert.equal(verification.unityRebuilt, true);
+  report.unityRebuilt = verification.unityRebuilt;
+  report.nativeBuildReused = shellOverlay;
   report.buildMetadata = verification;
   return verification;
 });
 
 await check('Inline, Unity and recovered-menu JavaScript parse', async () => {
   new vm.Script(launcherSource, { filename: 'index.html:inline' });
-  const scripts = [compiledArtifact('.loader.js'), compiledArtifact('.framework.js'), 'Menu/menu.js', 'Menu/bridge.js'];
+  const scripts = [compiledArtifact('.loader.js'), compiledArtifact('.framework.js')];
+  async function menuScripts(directory) {
+    for (const entry of await fs.readdir(path.join(buildRoot, directory), { withFileTypes: true })) {
+      const relative = directory + '/' + entry.name;
+      if (entry.isDirectory()) await menuScripts(relative);
+      else if (entry.isFile() && entry.name.endsWith('.js')) scripts.push(relative);
+    }
+  }
+  await menuScripts('Menu');
   for (const name of ['Menu/online-client.js', 'Menu/online.js']) {
     try { await fs.access(path.join(buildRoot, name)); scripts.push(name); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -359,6 +388,35 @@ await check('Tablet render scale respects configured pixel budget', async () => 
 await check('Fullscreen control remains hidden when unsupported', async () => {
   const h = harness({ fullscreen: false }); await h.load(); assert.equal(h.elements.get('fullscreen').hidden, true);
 });
+
+if (html.includes('KammelnaUseBrowserTable')) {
+  await check('Default browser table remains usable without WebGL2', () => {
+    const h = harness({ browserTable: true, webgl: false });
+    assert.equal(h.window.KammelnaUseBrowserTable, true);
+    assert.equal(h.window.kammelnaStatus.browserReady, true);
+    assert.equal(h.window.browserLobbyReady, true);
+    assert.equal(h.elements.get('error-panel').hidden, true);
+    assert.equal(h.elements.get('loading').hidden, true);
+    assert.equal(h.loader, undefined);
+  });
+  await check('Default browser table starts without a native download or WebAssembly', async () => {
+    const h = harness({ browserTable: true, wasm: false, webglThrows: true });
+    h.elements.get('unity-canvas').emit('webglcontextlost');
+    assert.equal(h.window.kammelnaStatus.browserReady, true);
+    assert.equal(h.window.kammelnaStatus.phase, 'ready');
+    assert.equal(h.window.browserLobbyReady, true);
+    assert.equal(h.document.body.dataset.state, 'ready');
+    assert.equal(h.elements.get('error-panel').hidden, true);
+    assert.equal(h.elements.get('loading').hidden, true);
+    assert.equal(h.loader, undefined);
+    assert.equal(h.call, null);
+    assert.equal(h.probeReleased, false);
+    assert.equal(h.timers.size, 0);
+    assert.equal(h.elements.get('fullscreen').hidden, false);
+    h.elements.get('fullscreen').emit('click');
+    assert.equal(h.document.fullscreenElement, h.document.documentElement);
+  });
+}
 
 report.passed = report.tests.filter(test => test.passed).length;
 report.failed = report.tests.length - report.passed;

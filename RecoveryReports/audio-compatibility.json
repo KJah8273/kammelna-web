@@ -1,0 +1,2056 @@
+{
+  "schemaVersion": 1,
+  "method": "MP3 compatibility derivatives of original packaged OGG files; all originals retained unchanged. ffmpeg/libmp3lame VBR quality 4 with metadata removed and bitexact flags. Each derivative is decoded fully with ffmpeg -xerror before publication.",
+  "encoderVersion": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "encodingCommand": [
+    "ffmpeg",
+    "-nostdin",
+    "-v",
+    "error",
+    "-xerror",
+    "-i",
+    "{source}",
+    "-map",
+    "0:a:0",
+    "-map_metadata",
+    "-1",
+    "-vn",
+    "-sn",
+    "-dn",
+    "-codec:a",
+    "libmp3lame",
+    "-q:a",
+    "4",
+    "-fflags",
+    "+bitexact",
+    "-flags:a",
+    "+bitexact",
+    "-id3v2_version",
+    "0",
+    "-write_id3v1",
+    "0",
+    "-write_xing",
+    "1",
+    "-f",
+    "mp3",
+    "{destination}"
+  ],
+  "selection": "Runtime uses the original OGG where Audio.canPlayType reports Vorbis support; otherwise it selects this MP3 mapping. WAV effects and music retain their existing format.",
+  "originalVoiceProvenance": "RecoveryReports/baloot-voices.json",
+  "originalEffectsProvenance": "RecoveryReports/audio-provenance.json",
+  "files": [
+    {
+      "source": "recovered/audio/turki/fifty.ogg",
+      "sourceSha256": "6c7999a0524d0fa28b4f5a38af5dfa756ac03b50ffed630f990120c92ba9e71d",
+      "sourceBytes": 10721,
+      "file": "recovered/audio/turki/fifty.mp3",
+      "sha256": "c18deb0ee88b043b55d34358803d6b619f3223e4518ea07e3e09233ed5cd0846",
+      "bytes": 10402,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/hundred.ogg",
+      "sourceSha256": "7612beb5d489b24338bad5bb5e59eca77c1371aa066693e4974889655c794236",
+      "sourceBytes": 7773,
+      "file": "recovered/audio/turki/hundred.mp3",
+      "sha256": "fdc9457d36eb2f50b755c9eb37e053880f962d1ef21725080007b7b1141ae558",
+      "bytes": 5945,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/fourHundred.ogg",
+      "sourceSha256": "fa8dc7897ebce9d7fbfb8704d1c251c01d44a84914a357b1e58fb031999b4525",
+      "sourceBytes": 10428,
+      "file": "recovered/audio/turki/fourHundred.mp3",
+      "sha256": "c0f4d740ed414a7d71578547c7e35aee9b886fbdfb92db5898303d645fe0426c",
+      "bytes": 8342,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/ashkal.ogg",
+      "sourceSha256": "132c7c6b9ca8519d7ddf8e8f24045e5bdbd258a7757b56212aacf927a40e7ebd",
+      "sourceBytes": 10244,
+      "file": "recovered/audio/turki/ashkal.mp3",
+      "sha256": "7a231d9d0c74527f5e5d796013bb82ba695a29bc8b1c98c6f629aa24d13997b1",
+      "bytes": 9622,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/first.ogg",
+      "sourceSha256": "a2cc1d54a38ff78709ef76082877b567d9dcc72ab7b0f081f33b5bfc628d0ddd",
+      "sourceBytes": 8232,
+      "file": "recovered/audio/turki/first.mp3",
+      "sha256": "820253e7b0fda417c1b82134925efaff3c8624ad8752becd62837f57a510b0da",
+      "bytes": 6179,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/baloot.ogg",
+      "sourceSha256": "717bc34951c01d1210e8df5948e640d5b6fd504c241d58883b7158a014acf841",
+      "sourceBytes": 8614,
+      "file": "recovered/audio/turki/baloot.mp3",
+      "sha256": "ed5cebbd5f6a01c94c8086e58962634d0eb83e6a7355e2cb91e09abe371dd8db",
+      "bytes": 6099,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/beforeYou.ogg",
+      "sourceSha256": "0fb8b81cf1d6d6d9760eb548ba8b7a0052e842cc815ba0f1af739dfa8fd1f6fe",
+      "sourceBytes": 8903,
+      "file": "recovered/audio/turki/beforeYou.mp3",
+      "sha256": "17c9dba10beb3cf34428bdc2349e18c36a24739229045aae37088215892d02e8",
+      "bytes": 6332,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/clubs.ogg",
+      "sourceSha256": "9590ec1269bc957db9ba46ca7c4c4f3416d6a0974224825312b05dbfaa6963a3",
+      "sourceBytes": 8707,
+      "file": "recovered/audio/turki/clubs.mp3",
+      "sha256": "c77ace0886c78879e82fc70be754d117f591789d93a7cadc2973a27aafc1fd4b",
+      "bytes": 7273,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/diamonds.ogg",
+      "sourceSha256": "bdc6f8c089eb8773c00ee980f64b02ac662b4cb9499638db0217ab87d81fcc92",
+      "sourceBytes": 10027,
+      "file": "recovered/audio/turki/diamonds.mp3",
+      "sha256": "8964fc60b2ebe99140f1f404febbdbccce85eca49b753627a24557b9cbd219e3",
+      "bytes": 8342,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/double.ogg",
+      "sourceSha256": "c135e073a5a6952ddf2422726b42da2919082f92a6c36e56ab4292ce63981d4f",
+      "sourceBytes": 8362,
+      "file": "recovered/audio/turki/double.mp3",
+      "sha256": "281ada8045903c0894e9be1b44e73c83c797a9782813b9e7941d7f3c99e52a74",
+      "bytes": 5863,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/four.ogg",
+      "sourceSha256": "c4b73824f8ea15818088f0eda96b7453e0c2c04d353597672c02e0ac3961e4f5",
+      "sourceBytes": 8722,
+      "file": "recovered/audio/turki/four.mp3",
+      "sha256": "8e0f6846a4b3221498197855e0598113aa7a4a962fe9bde4baf7b37ae2454f59",
+      "bytes": 6831,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/hearts.ogg",
+      "sourceSha256": "0207f3475329e9d036cb50c3b8c98f1253be1bff22a4762bed8c93a52164b95f",
+      "sourceBytes": 9638,
+      "file": "recovered/audio/turki/hearts.mp3",
+      "sha256": "75152f2bde44215fabb0af753b1ecdd5265d69b01fb76009800eafffd08954b8",
+      "bytes": 7431,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/hokm.ogg",
+      "sourceSha256": "401690166ca3b01110ff684f0dbde82c6149517b6417fb344eec82709056824c",
+      "sourceBytes": 10470,
+      "file": "recovered/audio/turki/hokm.mp3",
+      "sha256": "5f1f80102823ac94a87800b7b9bda041ea5620814ba2cbe655cd9ba470c5420b",
+      "bytes": 8889,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/hokmSecond.ogg",
+      "sourceSha256": "4094d1b311689b12111f326fa3694097502627145ab9c7d96ce132bc1602e0cf",
+      "sourceBytes": 11369,
+      "file": "recovered/audio/turki/hokmSecond.mp3",
+      "sha256": "37c19ace9f624e4cb5b8c76df381cbc8404b6ddd97cd21f5608a65f29f667421",
+      "bytes": 10324,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/hokmClosed.ogg",
+      "sourceSha256": "532ad4e45066c91228296badc9c994fdb3417e880058ff3ac11cf8d4c84b67ab",
+      "sourceBytes": 10375,
+      "file": "recovered/audio/turki/hokmClosed.mp3",
+      "sha256": "a8d496fe5f419581ec81c5f6840c04d2bc5aa97bce9dc939fc7a98b97341198e",
+      "bytes": 8446,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/hokmOpen.ogg",
+      "sourceSha256": "c949f0300ad03092e2583ff93047ca4aacfe68a42838fac50bea3bc6d4c02485",
+      "sourceBytes": 10710,
+      "file": "recovered/audio/turki/hokmOpen.mp3",
+      "sha256": "33e5baab7e6bd2161e5782ad66c8863562176d5d3b30d5784e17fe582464fbf9",
+      "bytes": 8866,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/eika.ogg",
+      "sourceSha256": "256728ed420fc90eacb8c607d34e1b4189a214fee116a244c526869f110d630a",
+      "sourceBytes": 9845,
+      "file": "recovered/audio/turki/eika.mp3",
+      "sha256": "ec4b292af37f44cabd767ed7b985e62abbfb0811981c43f1741f71ba482faca2",
+      "bytes": 7480,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/pass.ogg",
+      "sourceSha256": "bb10ce23df2f0b9ce17deab7f1d840e81d29739fe00b343101271e668ae77fdc",
+      "sourceBytes": 8844,
+      "file": "recovered/audio/turki/pass.mp3",
+      "sha256": "ba28381185dccd74d3402d3bd3ff6875cabf82be059a393ff213110f6abce1ec",
+      "bytes": 6854,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/coffee.ogg",
+      "sourceSha256": "31aa675c0d4cf953c3609c6a8dd9f300a430370298c0ee2965d1a9d8675381aa",
+      "sourceBytes": 9565,
+      "file": "recovered/audio/turki/coffee.mp3",
+      "sha256": "3bf79cc0ebcda855834ad087129515840f868b0cc4c7241659f931e53a6da6a4",
+      "bytes": 7692,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/sira.ogg",
+      "sourceSha256": "039096d4794523a17543165ae8ba90e2a8b54e2e857bb87803610a8c23b752f4",
+      "sourceBytes": 9826,
+      "file": "recovered/audio/turki/sira.mp3",
+      "sha256": "0b6c2d8cc94aaae6cca7a4e6c3ef6a03b80dd21edd4e9dd2e2332befd28294bf",
+      "bytes": 8187,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/spades.ogg",
+      "sourceSha256": "4da486d4d2900dbaaf035b2def337f6cd98b82f4f03a65d12665efd0ce64ee7d",
+      "sourceBytes": 9019,
+      "file": "recovered/audio/turki/spades.mp3",
+      "sha256": "d302659ed7e8ba230da3d31ace6dad330cf3e4291becef89400397600e19c52c",
+      "bytes": 7481,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/sun.ogg",
+      "sourceSha256": "7d84044807ae99c59d5b8899427b545d5ad0fab00efe2408999e8236eb78ae26",
+      "sourceBytes": 8626,
+      "file": "recovered/audio/turki/sun.mp3",
+      "sha256": "d86bc0dede90e330557a78012c7ff12b72d8582bb2b90c98b2e68cc63da080ea",
+      "bytes": 7218,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/second.ogg",
+      "sourceSha256": "cad01a44a990a1118b2ba00bc180b0526ee78e3ce17974c5eaf276476a5bb4f8",
+      "sourceBytes": 9208,
+      "file": "recovered/audio/turki/second.mp3",
+      "sha256": "ac3fb5a1a7b979373b97a1ac02009298dca30518f4ec2495c9425fb311dfb272",
+      "bytes": 7402,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/triple.ogg",
+      "sourceSha256": "9e0387bab72de4e5bf06636307f86dfea3993f5f0fa9ce86c7e2df4e9d528e06",
+      "sourceBytes": 8576,
+      "file": "recovered/audio/turki/triple.mp3",
+      "sha256": "73bdcf8c1bde7ef192924ed0c2f86e4454255ef36fbbee10ec14739624998074",
+      "bytes": 6728,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/turnToSun.ogg",
+      "sourceSha256": "194eafcebc355f5cca087f9652d9256142b6ce0aaf04c69c8dcd115f47e5dd88",
+      "sourceBytes": 11546,
+      "file": "recovered/audio/turki/turnToSun.mp3",
+      "sha256": "2c0227dbb7331d2711f37c1d479cdd652bc9a7565e74e03deac09f7c63b51fad",
+      "bytes": 10690,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/wala.ogg",
+      "sourceSha256": "038e85ade80af64c763bfacf6508a49c5c3b656d37ce1984e63be837a60e97de",
+      "sourceBytes": 6892,
+      "file": "recovered/audio/turki/wala.mp3",
+      "sha256": "814441680438a37782644b10ec2f2b4fdc39a4dc37bc7d936b2cbcaba07cd43c",
+      "bytes": 4770,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/turki/cards.ogg",
+      "sourceSha256": "132c1a027bcb8d10e2f72a3f6a8a64902cb470ab9356b771b653b2c130bedd44",
+      "sourceBytes": 8426,
+      "file": "recovered/audio/turki/cards.mp3",
+      "sha256": "77a2e1cfc839785498c74f0d13c375058ef8b6170f0a238ef227cb8e846732c3",
+      "bytes": 6750,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/fifty.ogg",
+      "sourceSha256": "a80f7aa8f32e51553efa04a6cb68c2fb9fb14c2683a932056c42c38607ea8fd6",
+      "sourceBytes": 11018,
+      "file": "recovered/audio/majeed/fifty.mp3",
+      "sha256": "63bf7d27f95f3a1a016ea4317aa8b555e944389803e15b35e1efe0e1308fedb3",
+      "bytes": 9489,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/hundred.ogg",
+      "sourceSha256": "2bdc6512cd4a26dc9c4a1183b4303584b114d25e64738296811088da2b744b06",
+      "sourceBytes": 10012,
+      "file": "recovered/audio/majeed/hundred.mp3",
+      "sha256": "3ffece0fc154d06c24d2986574302b47e97a3ba0bc4b537fb32996f148d71cb2",
+      "bytes": 7195,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/fourHundred.ogg",
+      "sourceSha256": "16b195911a3b25b03ddb45ce9f84defa2aa80750c0599ba7c40a2846f35f2e19",
+      "sourceBytes": 15748,
+      "file": "recovered/audio/majeed/fourHundred.mp3",
+      "sha256": "64ef477872f226a2a35db5855c47a385b010b0b9e163a0fd85099335cd2c75c8",
+      "bytes": 13297,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/ashkal.ogg",
+      "sourceSha256": "1fcfba36c5ff0775d8dd466ce64c06b99d52e9a14a6469a3a186fc22830adfe5",
+      "sourceBytes": 11821,
+      "file": "recovered/audio/majeed/ashkal.mp3",
+      "sha256": "96177bf16b6dcdeee834879349d161e56b6c367cd1a87f16a4386edec192a5cc",
+      "bytes": 8496,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/first.ogg",
+      "sourceSha256": "94f9bbed2f89429ef792fe9e08ee5541541979b0dba4ae6ba9aa43231b6b4370",
+      "sourceBytes": 10832,
+      "file": "recovered/audio/majeed/first.mp3",
+      "sha256": "d0efdef7dde869c2f489cc99a8bf83bc8af4c40922a15d9e34456363dd299d85",
+      "bytes": 8131,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/baloot.ogg",
+      "sourceSha256": "e5c5a89062b793e5ce61f56a1d855b61b411fb6433cd479b1f3dbb232c1b0524",
+      "sourceBytes": 11649,
+      "file": "recovered/audio/majeed/baloot.mp3",
+      "sha256": "654db823e05ff85a6ce34df072d7ef506fbc8c82d3f463ec167b4460aac47076",
+      "bytes": 9431,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/beforeYou.ogg",
+      "sourceSha256": "e38bb5a9fb800fbdb5a1bbce489ab48cafdd42ce9665015088807cc941d6269f",
+      "sourceBytes": 9698,
+      "file": "recovered/audio/majeed/beforeYou.mp3",
+      "sha256": "a259a57291c8bca98659a8d320f977a9b36ae958d9c827a79f185bf919fda062",
+      "bytes": 8418,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/clubs.ogg",
+      "sourceSha256": "48b867ed67a1e7bd6d8cfece03f38862f61f7408d150409bd847432b36e3f36e",
+      "sourceBytes": 10212,
+      "file": "recovered/audio/majeed/clubs.mp3",
+      "sha256": "7df0f657f787be96379eff4ead17c79e346e895b0a7970aab3b0d03f8155110c",
+      "bytes": 8133,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/diamonds.ogg",
+      "sourceSha256": "06b29c0fda6d4906cc061e2a0c9f554656e051bf4302a3b6086331886d34615a",
+      "sourceBytes": 11091,
+      "file": "recovered/audio/majeed/diamonds.mp3",
+      "sha256": "2d765cfb387030efc443c8f8ecddae8a10763fca9726b1eb523ff6d62e8f9f22",
+      "bytes": 8444,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/double.ogg",
+      "sourceSha256": "c8e8f04b74aa579811ce32a7d7e0faa9ddff82f188ee0b2b2b10f46a6b3faa0f",
+      "sourceBytes": 10810,
+      "file": "recovered/audio/majeed/double.mp3",
+      "sha256": "aebfa169d1459557394a27d9c20a99fe1cb6139c631fb17d3cc01491e306bd18",
+      "bytes": 8415,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/four.ogg",
+      "sourceSha256": "2d747567aec516f8af640bf2a14d58b3ec4ca6a078808eba951eac11feee6f47",
+      "sourceBytes": 9858,
+      "file": "recovered/audio/majeed/four.mp3",
+      "sha256": "97e60f29f0c04f1a14eb6e303c93e570813b50e6daa54aeb89932761f70a1aaf",
+      "bytes": 7508,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/hearts.ogg",
+      "sourceSha256": "8ec329930fb8c20445a4a3a1bcf8929bad2cd11228a800aa0cf4cf56362c6e68",
+      "sourceBytes": 10948,
+      "file": "recovered/audio/majeed/hearts.mp3",
+      "sha256": "088590d025ef36ac1ee371a4b05d5bdbd9626c5975519e439aa3bacc79aba1bf",
+      "bytes": 10245,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/hokm.ogg",
+      "sourceSha256": "d16074e47b69103b499d6ddc8dfbf2ad97c22adbf7da5301ad79438af256174d",
+      "sourceBytes": 11347,
+      "file": "recovered/audio/majeed/hokm.mp3",
+      "sha256": "20f8125517072f73eeebd6851de9312337aed4fe8cf27afc75b2f4ffc25e0b8d",
+      "bytes": 8522,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/hokmSecond.ogg",
+      "sourceSha256": "07b8712ea5eb9fec4c890bdc0ab7073882fd8ac97f44c55420f3ba4a3b75a818",
+      "sourceBytes": 12381,
+      "file": "recovered/audio/majeed/hokmSecond.mp3",
+      "sha256": "41fcdb045e7ed0f6f38834e23ac830b69482b562b74e3f2c9d57ec00e028c3db",
+      "bytes": 11470,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/hokmClosed.ogg",
+      "sourceSha256": "0bb2eb8ba5f97fbc57c0d2680e2dfca83fa0e36deb4572f1efcf204e9957bfbf",
+      "sourceBytes": 10839,
+      "file": "recovered/audio/majeed/hokmClosed.mp3",
+      "sha256": "ef130d1bad82a84b788f4b56735183e73ac764cb8f68faee8c8cb165d29c0004",
+      "bytes": 8548,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/hokmOpen.ogg",
+      "sourceSha256": "fc359eee713ed37c468e4877ccec479f52fe3cb7fb9edfe08daed89622c5cd07",
+      "sourceBytes": 11386,
+      "file": "recovered/audio/majeed/hokmOpen.mp3",
+      "sha256": "41d8b30e5f8c8427dc43242ababec74e66614473094edbc14badaf12544d945a",
+      "bytes": 9801,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/eika.ogg",
+      "sourceSha256": "a5b2391a967d8ae4dbcdcc6a0718ede02332a637d55c450302ed99efc16daa94",
+      "sourceBytes": 10826,
+      "file": "recovered/audio/majeed/eika.mp3",
+      "sha256": "0b152fea848c7c48960916642e8261c013ee77c3f846649adb7194497d7ba635",
+      "bytes": 8992,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/pass.ogg",
+      "sourceSha256": "749af9f5f11b0d906e313b15eaf93b703ee7f31e9d0bb4fc0f3299befbbdb92a",
+      "sourceBytes": 10328,
+      "file": "recovered/audio/majeed/pass.mp3",
+      "sha256": "5b0f2d3088b8307c41acee979e3a1a4e4833c045ae6bdf53aa7ab1e93c940196",
+      "bytes": 11006,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/coffee.ogg",
+      "sourceSha256": "f308b8856d479e3d6eb652bfb046fcc78a058af54c0b598c722950637f28b42a",
+      "sourceBytes": 10850,
+      "file": "recovered/audio/majeed/coffee.mp3",
+      "sha256": "8c3a18d087b7ec5ff8a6ec1a4396eec3f70954bc214c285328869b5f483c98d1",
+      "bytes": 7947,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/sira.ogg",
+      "sourceSha256": "3e056cc5f724ee0417a627d16e8db7a7d72628308acbfc8bcce8b220f260e023",
+      "sourceBytes": 10860,
+      "file": "recovered/audio/majeed/sira.mp3",
+      "sha256": "ae23a3a6149277744559005a88ec2af312b9f5a58c3862dd2e08674249dde69d",
+      "bytes": 9646,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/spades.ogg",
+      "sourceSha256": "820f8f4c6188fd882923ce7d682e7c7dff8ed426adc2edb6dbf23058441001c2",
+      "sourceBytes": 10342,
+      "file": "recovered/audio/majeed/spades.mp3",
+      "sha256": "4452eb28039c6d281bd46d9380ccb85b6610e3d14619b648f68ed66bbbda0af1",
+      "bytes": 10088,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/sun.ogg",
+      "sourceSha256": "20df53e247a58d867aa9498af26ddda4c961c9a66450ea4f11d4704f9bfd9a71",
+      "sourceBytes": 9872,
+      "file": "recovered/audio/majeed/sun.mp3",
+      "sha256": "9c260de310a650927a53c3e64e8ee73989e875685f97cd5a4b8d77ed6880633e",
+      "bytes": 7949,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/second.ogg",
+      "sourceSha256": "2a04e512a36b660dc494833c402f913cd2cf3ae1437cdc20744a1c1cd35c9f89",
+      "sourceBytes": 12866,
+      "file": "recovered/audio/majeed/second.mp3",
+      "sha256": "22a5afe5b676a26f26297abde262a7178745dceb3f00bfd2e312d0398dda6e47",
+      "bytes": 10400,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/triple.ogg",
+      "sourceSha256": "80945f28ce4c8ec6e100cb8deefcfe0ba1085d4b7cd8128bc6cea3933caf095d",
+      "sourceBytes": 10544,
+      "file": "recovered/audio/majeed/triple.mp3",
+      "sha256": "77850d0f9a219d3b1f42dcc6243017028f23643d729d9015debf47cc8855c394",
+      "bytes": 7950,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/turnToSun.ogg",
+      "sourceSha256": "4ef678f17c0ba6ce18cea8e0be243a0ae627704728e57c9692d5b7bda6f2dc23",
+      "sourceBytes": 13684,
+      "file": "recovered/audio/majeed/turnToSun.mp3",
+      "sha256": "c3ce643ec2e56209c512956149fe09f8f55da814e194c9412368444736b62b28",
+      "bytes": 11965,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/wala.ogg",
+      "sourceSha256": "a264458c0714740d6f13dac1d9f0529113c9b6122f0833cfe1dbe5f4e348f392",
+      "sourceBytes": 10057,
+      "file": "recovered/audio/majeed/wala.mp3",
+      "sha256": "2179367f3189882f47b3cfecd742046510b194e58b96368a94fc66942d5935bf",
+      "bytes": 7349,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/majeed/cards.ogg",
+      "sourceSha256": "05efc661f0be8f4e44d2486f0abff7072d0776a137c3c0fc56af220c4237bcfd",
+      "sourceBytes": 9497,
+      "file": "recovered/audio/majeed/cards.mp3",
+      "sha256": "93ea5bc84f4a3816b77a106a9303967e48430874435fe456fa3d4f8fa5c6dbf8",
+      "bytes": 7142,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/fifty.ogg",
+      "sourceSha256": "233b8990b2c07187e9b29cdee6a18de14f9c8c56e0f17aadae2526688aac2544",
+      "sourceBytes": 12084,
+      "file": "recovered/audio/ahmad/fifty.mp3",
+      "sha256": "81b6de2ab59374a81085ea36c8ed5d43133e8b02a2aac3fb410994f6a4e6ddf4",
+      "bytes": 8421,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/hundred.ogg",
+      "sourceSha256": "cafe96cfbd3280ba43976e08910670450a8000b90acbbf9f05442b0b0ca7a2db",
+      "sourceBytes": 12651,
+      "file": "recovered/audio/ahmad/hundred.mp3",
+      "sha256": "a763547246387c0c5c2f8156f310221b4e01efd1451af8439f7aa01bb9f3062f",
+      "bytes": 7327,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/fourHundred.ogg",
+      "sourceSha256": "5c2bc2ed77a7d44491d6aabf0e5a4b7eaddf5628ce0a18ac1f4e9d1e5d08cfb0",
+      "sourceBytes": 22467,
+      "file": "recovered/audio/ahmad/fourHundred.mp3",
+      "sha256": "1d9e48371caee4f3fe6a4f4bc8f0c40e6bf3487e866a9f7204fb59e14bdeb93f",
+      "bytes": 11471,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/ashkal.ogg",
+      "sourceSha256": "4767a58ed3647923f0d4d57e6aa8c40bf52eb93cc4bd7e04b77c1e51346bb95a",
+      "sourceBytes": 11351,
+      "file": "recovered/audio/ahmad/ashkal.mp3",
+      "sha256": "7752ccf7eccabe267dd02575d0aaa3ba5e590f57d6538bbef8eb0312bfe6c43e",
+      "bytes": 6203,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/first.ogg",
+      "sourceSha256": "408c7cccec8dcbba2cf27628fa12e2644e300f675aae9eae1df522e226c7be1b",
+      "sourceBytes": 11100,
+      "file": "recovered/audio/ahmad/first.mp3",
+      "sha256": "3c952314b82ce63cea863c4acda4f6ad70fe10d6fb2a2ba4f441fad5c2b62c5d",
+      "bytes": 6441,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/baloot.ogg",
+      "sourceSha256": "a3e31c79a637250d850c0c9ce6cf449ebea6b20d911a21a2806320e49d818367",
+      "sourceBytes": 12243,
+      "file": "recovered/audio/ahmad/baloot.mp3",
+      "sha256": "dae6707d6fb05b163384feecd4b1928dd78e6487b89c4f7bbe62be8eb80c7d6c",
+      "bytes": 7510,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/beforeYou.ogg",
+      "sourceSha256": "a13daaf056e04d2191d6d60708b1984981ac3fe7e2ece961bbfdf3ca59a0571c",
+      "sourceBytes": 15148,
+      "file": "recovered/audio/ahmad/beforeYou.mp3",
+      "sha256": "e712087309318fd69750212fa5bec0f6d05d6e9eca0487a34df15b0185fb93ce",
+      "bytes": 10145,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/clubs.ogg",
+      "sourceSha256": "3fd2ceb179cc8fa31c26783ccda7be112866cdd11744b28986fb610eebf196c3",
+      "sourceBytes": 14040,
+      "file": "recovered/audio/ahmad/clubs.mp3",
+      "sha256": "c913594b4d50f85303936ee5a939e47c90b3f8fedf5aabb48e936da1764b334c",
+      "bytes": 10511,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/diamonds.ogg",
+      "sourceSha256": "da23b2a158c761058b0838c5c78e1b54e09f1fb35b937f3b160a9333f2eb071d",
+      "sourceBytes": 12504,
+      "file": "recovered/audio/ahmad/diamonds.mp3",
+      "sha256": "3dcef80945f391e1c63ce98c49304614610446a1c4badd57457926556c566cc6",
+      "bytes": 6178,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/double.ogg",
+      "sourceSha256": "5d75c47b5ec98ded9bed57b4778aeb90493c16092596a093f5b18e1d31557d98",
+      "sourceBytes": 11609,
+      "file": "recovered/audio/ahmad/double.mp3",
+      "sha256": "759cb62dc957f50c850fcd2245e0ce5d3ec34bfdb8222d5800513754d765c746",
+      "bytes": 6255,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/eika.ogg",
+      "sourceSha256": "503e0af7d1b80dbec633780d7abeec148120641b53e7ecf4fd352c86a64f5fe9",
+      "sourceBytes": 12643,
+      "file": "recovered/audio/ahmad/eika.mp3",
+      "sha256": "ada54053532dd78187f251c7ff4ad95219a002de2adc87e888d08b1a93449f44",
+      "bytes": 7375,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/four.ogg",
+      "sourceSha256": "ae8d0df480b34131756761db99910e3dfb0dfd01140e09050cebdb4727f82770",
+      "sourceBytes": 10682,
+      "file": "recovered/audio/ahmad/four.mp3",
+      "sha256": "88a5548cc4d02ee704eb97b89ee11e7247818e2420ce0e715f26954fab727f9f",
+      "bytes": 7012,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/hearts.ogg",
+      "sourceSha256": "b71ce5d6fe54653dfc63bd08b26cd33cfe536c87be63a5c4e81b4b2f2d253852",
+      "sourceBytes": 12416,
+      "file": "recovered/audio/ahmad/hearts.mp3",
+      "sha256": "95bb60a9332c814669e6e5a95cdccd204c347cd9bfc678cc13b308af2aa4fc1f",
+      "bytes": 10013,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/hokm.ogg",
+      "sourceSha256": "810bc58695525920416537703731f94a0bc5be0634bf51e8e512360942dbcb8d",
+      "sourceBytes": 10869,
+      "file": "recovered/audio/ahmad/hokm.mp3",
+      "sha256": "fc124d1006a89225affe055b6c6fffccc7fc4f9c6dd0a4b8dbdceb96e6877735",
+      "bytes": 6827,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/hokmSecond.ogg",
+      "sourceSha256": "70bd2f748dd7b317ede03d758ef14d46f44d4db5666add8d531882b2db5f22ed",
+      "sourceBytes": 13921,
+      "file": "recovered/audio/ahmad/hokmSecond.mp3",
+      "sha256": "86e60798e94f61a34972c0715e4bd5cb6537170258b404e4dacc838f724273d2",
+      "bytes": 9464,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/hokmClosed.ogg",
+      "sourceSha256": "838e0997521bb16d8b2d4ae68cd447a64ab7cf69f9dcac3a1cc8b46ca7dae86b",
+      "sourceBytes": 11556,
+      "file": "recovered/audio/ahmad/hokmClosed.mp3",
+      "sha256": "8d4229eb82e89953b622cd9a162f71f90f599b2f44c493902ff2bdd42ac2e2cd",
+      "bytes": 7273,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/hokmOpen.ogg",
+      "sourceSha256": "2c2fb6a146f151f63d3acb2975bcefb2b4263989b7f808069ac2b0e55d122ff1",
+      "sourceBytes": 13103,
+      "file": "recovered/audio/ahmad/hokmOpen.mp3",
+      "sha256": "d296dc5b5bc397da117b5e6def5a2211c2036eb67c4aa7dd2a9e8ce38141e335",
+      "bytes": 8294,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/pass.ogg",
+      "sourceSha256": "9627944f92bde4dd2456750e0929586055da72b3333f5949e12bbdddad82e2e9",
+      "sourceBytes": 14087,
+      "file": "recovered/audio/ahmad/pass.mp3",
+      "sha256": "bf333972e5314e096ef34ae89cd6a3ad571db3875f9ba49a8cd87d9753db27ae",
+      "bytes": 8214,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/coffee.ogg",
+      "sourceSha256": "b6abbf3c735ba041346f9d6afb1178a6eb381eaf90451ac90e44585b25e51318",
+      "sourceBytes": 13649,
+      "file": "recovered/audio/ahmad/coffee.mp3",
+      "sha256": "5c0e7ac7c81d04bbd07b955ef53da12e02c22d3b273c2c1273f2065489723803",
+      "bytes": 8165,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/sira.ogg",
+      "sourceSha256": "3e40539287fe1eb06377adbbd14a7f5167480fde2fea3b79f9e9a559f153f211",
+      "sourceBytes": 11890,
+      "file": "recovered/audio/ahmad/sira.mp3",
+      "sha256": "ce7bdb610a24ef8b3182205f20a6b64172dd12f9778d5211bde2ab0d5dc5b5cf",
+      "bytes": 7352,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/spades.ogg",
+      "sourceSha256": "7c141c45136bc37eaa221b474eb3df8ce0c6a35e2cf75734ad87258579c7586b",
+      "sourceBytes": 14312,
+      "file": "recovered/audio/ahmad/spades.mp3",
+      "sha256": "b7e83c7747b117dd75e3e5b085747bfdb5a2c9a72881bf9490f8dbc0b4b2902c",
+      "bytes": 10065,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/sun.ogg",
+      "sourceSha256": "baf8008f4bd331a348803c675573a62b41c9a2898b5759821c4a675df74fb7a9",
+      "sourceBytes": 10626,
+      "file": "recovered/audio/ahmad/sun.mp3",
+      "sha256": "8e0d6f852e90bef942f4358d85bc828c4f6ba03163b80f2002313f2cc040d91a",
+      "bytes": 5785,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/second.ogg",
+      "sourceSha256": "1ae727593db53824a29a655320615f65aca6ec196638e99075ff0b00ec71b0c5",
+      "sourceBytes": 10575,
+      "file": "recovered/audio/ahmad/second.mp3",
+      "sha256": "e1094d7e758340658a8fa1726312f24c0f420766575b1d5a57b9d93ff481ceda",
+      "bytes": 7432,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/triple.ogg",
+      "sourceSha256": "c2d57eac425d0c7d49a99d61eb576afaaf516f4cc9bf8d0aa1798ba3bc2c3863",
+      "sourceBytes": 14394,
+      "file": "recovered/audio/ahmad/triple.mp3",
+      "sha256": "a64469faf4c7ee8136de1862506f6e52554270addbbf1698cc32add6e9f1be0e",
+      "bytes": 7326,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/turnToSun.ogg",
+      "sourceSha256": "f9cbb9f0912394b0e2e9b4feb609830fbaeceaa13248f9da54b11fd1f64ffda7",
+      "sourceBytes": 14145,
+      "file": "recovered/audio/ahmad/turnToSun.mp3",
+      "sha256": "2c3e571234beefc9a35f04b52181c3c745a822ccf0eed47331861fbb2308324c",
+      "bytes": 8420,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/wala.ogg",
+      "sourceSha256": "f7bcdcf437f35bd8a7b2ffab10b8986652982107f02d8b7b42579594546ba4b3",
+      "sourceBytes": 9621,
+      "file": "recovered/audio/ahmad/wala.mp3",
+      "sha256": "3babc0e4a76eb07f4bbee108cc5102aa36b46cca41884f2c2ad39e4d091b913c",
+      "bytes": 4979,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/ahmad/cards.ogg",
+      "sourceSha256": "784fa7ce07c3339692ad0c0284bfe99b03e7d45bff522b8a8a68881bdf736587",
+      "sourceBytes": 10826,
+      "file": "recovered/audio/ahmad/cards.mp3",
+      "sha256": "19cfd5971f9f106b41e64fce8360a78e10ae694246f143c857f8b9d7b84ee974",
+      "bytes": 6414,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/fifty.ogg",
+      "sourceSha256": "07ea806710433e0538781e33fab2c7287d639877dfcf1a1cebd3c635a7367305",
+      "sourceBytes": 11223,
+      "file": "recovered/audio/faisal/fifty.mp3",
+      "sha256": "8fec2ed62ef178497f163825bc43650dff8d48b3a2868a73b67c1fb5ba26b9fa",
+      "bytes": 7981,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/hundred.ogg",
+      "sourceSha256": "c45ec31ba420905ede8baed8af582a6874d4af938fabdacfaca1589df33e3fbf",
+      "sourceBytes": 12621,
+      "file": "recovered/audio/faisal/hundred.mp3",
+      "sha256": "77033230d56297d55a3fc81d04817ef4b32e47a51fc503510eaf77472fc508cc",
+      "bytes": 8969,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/fourHundred.ogg",
+      "sourceSha256": "afec50f92eb119a3ddd50585256b9cd8cf6e439130641e7bbd4fc3582f3036b3",
+      "sourceBytes": 16358,
+      "file": "recovered/audio/faisal/fourHundred.mp3",
+      "sha256": "685694945d79893eff528611986408cda0eb7f18c5617611c59c872b2a1f211e",
+      "bytes": 12964,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/ashkal.ogg",
+      "sourceSha256": "732d975adb2896cdbca864886522a55c7837b8953e438b96a51803c4fa02c454",
+      "sourceBytes": 10311,
+      "file": "recovered/audio/faisal/ashkal.mp3",
+      "sha256": "2f943ea00f730f813b4742c16661333fdc849988ba46e18b5f5d22321b927f9c",
+      "bytes": 6597,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/first.ogg",
+      "sourceSha256": "8f328ae52f15ee7f2b8b7a0e10965d3742ecd72503c71ceeaa208b3d78de2ef7",
+      "sourceBytes": 10273,
+      "file": "recovered/audio/faisal/first.mp3",
+      "sha256": "1e8d4e6ccf3c379dc26a7548013c14976671f60ed2489ab30285e53ff4f77278",
+      "bytes": 6334,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/baloot.ogg",
+      "sourceSha256": "ffd8209a13a7eb054f994a0cd0973dcd5b4c4b45b1701d0866501973f29a9a6a",
+      "sourceBytes": 12175,
+      "file": "recovered/audio/faisal/baloot.mp3",
+      "sha256": "963eda5e249aefeaf21bc57c8b683ac4f45233e34ac41dc9696f8702aed62832",
+      "bytes": 8447,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/beforeYou.ogg",
+      "sourceSha256": "3e0075dada39dd071a541bd57df63f76e57d7e90e4ac1ebbb0b8c87d285c6369",
+      "sourceBytes": 12812,
+      "file": "recovered/audio/faisal/beforeYou.mp3",
+      "sha256": "7243ecc023efda6ac9e628b938f9214a7399ad6f3d568fc9f226700e2e10c073",
+      "bytes": 9569,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/clubs.ogg",
+      "sourceSha256": "972d69329aaa38aec875abf19b052f62711e01cf90a7cddefc58c31d6448d6e2",
+      "sourceBytes": 13043,
+      "file": "recovered/audio/faisal/clubs.mp3",
+      "sha256": "01ed8142e73667b125ac32c7d08c210c8ccfca7a65da572b53e682418149ad35",
+      "bytes": 9727,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/diamonds.ogg",
+      "sourceSha256": "595eeb4dd07cec854a4f1b6696f081d03214406ff19d2d2264a2294c3cc759a5",
+      "sourceBytes": 12427,
+      "file": "recovered/audio/faisal/diamonds.mp3",
+      "sha256": "26c27c8316ea8edab1fe49952d7b1322544f7f55a51112b93d2c92a9913e4d6b",
+      "bytes": 8998,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/double.ogg",
+      "sourceSha256": "8f8f855716729431975fc76b38596060187348e246d9cfd60b45dc7c8717dfc7",
+      "sourceBytes": 11619,
+      "file": "recovered/audio/faisal/double.mp3",
+      "sha256": "e7daed7efd954c69db02fa2ad78558c7a6cc05abf4d57f4fd1a6422c35d774c7",
+      "bytes": 7797,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/eika.ogg",
+      "sourceSha256": "daa478d39d717d3de1de0f06accf3c814d3fa7a460d898777670c0e888967960",
+      "sourceBytes": 11539,
+      "file": "recovered/audio/faisal/eika.mp3",
+      "sha256": "d24206c930103b65355e6a1b3b5f0ab9361e184ddfa217461fe9b3265d1bf8b1",
+      "bytes": 8240,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/four.ogg",
+      "sourceSha256": "77b7d45f5116b6d57d6ef003c49a9fc267d1a95e447fd4a1002d1afb1998f0bf",
+      "sourceBytes": 12248,
+      "file": "recovered/audio/faisal/four.mp3",
+      "sha256": "f127c5ad15e5966fa671e4ae3d7466e0878451cde744282a2ad65dfee6b80d14",
+      "bytes": 9572,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/hearts.ogg",
+      "sourceSha256": "aa7439c6b59f229af231620606b1703963315b3fdf2f21d23186652edb5b6b60",
+      "sourceBytes": 12404,
+      "file": "recovered/audio/faisal/hearts.mp3",
+      "sha256": "62c14d9f84a3d50411a4a086224834e4afa9c6d8652000c3362fb7337c5fc6b7",
+      "bytes": 10093,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/hokm.ogg",
+      "sourceSha256": "d4105563389d0620837927e3f856aa961a9c3c10dc5d7076f3d95a96f89fcc8d",
+      "sourceBytes": 10622,
+      "file": "recovered/audio/faisal/hokm.mp3",
+      "sha256": "ac2dea86693fb7a7f9895ff8e469cfcce1eb85fee7141d128477246f05856532",
+      "bytes": 7275,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/hokmSecond.ogg",
+      "sourceSha256": "6a4e0bed5e3f06393ceaf478d59862d6287e597b3ec7ff95dd2a86d8d8c208cc",
+      "sourceBytes": 14284,
+      "file": "recovered/audio/faisal/hokmSecond.mp3",
+      "sha256": "2942e934f7a6bace730a0f951ae51054e540460104a67ff44c2a1867100c51a8",
+      "bytes": 11498,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/hokmClosed.ogg",
+      "sourceSha256": "26df2cf680e2164313708f1144dee43c61db4e062d7ae193a8f158cd66c4db83",
+      "sourceBytes": 13497,
+      "file": "recovered/audio/faisal/hokmClosed.mp3",
+      "sha256": "9b76a3c5cba7c7a948060fb8ef20f8d54681faa60bddb93c03b20c1d4966d517",
+      "bytes": 10041,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/hokmOpen.ogg",
+      "sourceSha256": "06354a439a8c255198dba64e9f3e3406a3627b6a0e44f2e7d15d528936752487",
+      "sourceBytes": 11961,
+      "file": "recovered/audio/faisal/hokmOpen.mp3",
+      "sha256": "021d9207cf05b4f387a87a680f294d20ce02972c67849cead44d72d7b39978f3",
+      "bytes": 9049,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/pass.ogg",
+      "sourceSha256": "f0366a6b48c4f8cc028acbc84fc8ab2e52a17e22f705112a661436bff20a1e24",
+      "sourceBytes": 12309,
+      "file": "recovered/audio/faisal/pass.mp3",
+      "sha256": "c941c7d60db6bf6f6211c28c19eb9a3c6d328df781c35c79a6c3b17b2af57985",
+      "bytes": 9257,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/coffee.ogg",
+      "sourceSha256": "eb8729c51da39fe81dcbbd8f9cf095b4a3081aa1ec12ef08a232bdcc152901dd",
+      "sourceBytes": 11035,
+      "file": "recovered/audio/faisal/coffee.mp3",
+      "sha256": "e6ad4ba545bc5d5ab1797b13caa7abf0d02414add49057353cc4b5a0cdae0d14",
+      "bytes": 7898,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/sira.ogg",
+      "sourceSha256": "9fed99a6c00038bd5afb541c023bf4a18258bec9e789268be6939e326848eb01",
+      "sourceBytes": 10422,
+      "file": "recovered/audio/faisal/sira.mp3",
+      "sha256": "76e3e072176e689fecbf480fd142430b1cdcf1e42fd8480e39b33c748d757d02",
+      "bytes": 8059,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/spades.ogg",
+      "sourceSha256": "b7fae2a3308ae0e82943824d3ddfd6508a893479fc0a1a30f04ab02723339c9a",
+      "sourceBytes": 12638,
+      "file": "recovered/audio/faisal/spades.mp3",
+      "sha256": "9a1dfbe8faa28764e22f4ac3bc50f0704aa97ccafc89f083d1fcc0e4b5c4814e",
+      "bytes": 9674,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/sun.ogg",
+      "sourceSha256": "64aaa73a646e78604bcc39735b1e69789a09b285b9813262c9b0e4b27c942ad7",
+      "sourceBytes": 12081,
+      "file": "recovered/audio/faisal/sun.mp3",
+      "sha256": "3bad8bffb7e7a20f80f0f112f75c8f2d0b6e964a75f3f6899b17771cb4dfbfb8",
+      "bytes": 8944,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/second.ogg",
+      "sourceSha256": "9cf642c20c22c164ad850dc874b889d5bd68c80f33dc3f6e45b6ced109039ea5",
+      "sourceBytes": 11107,
+      "file": "recovered/audio/faisal/second.mp3",
+      "sha256": "504d4f9fa0200fcf5e881bac13f9634917266d28d7916f9e9bf8e72c63d5cb8a",
+      "bytes": 6390,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/triple.ogg",
+      "sourceSha256": "f50084f36549ab5d5923acd85b5a45a939fe7597525f8c4f9f6f653e747f4f15",
+      "sourceBytes": 11802,
+      "file": "recovered/audio/faisal/triple.mp3",
+      "sha256": "5dd3cf5d1b6e0f2f0a6d65db45a362ed80606bd31ff1c6501f11776fae33ebd6",
+      "bytes": 8005,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/turnToSun.ogg",
+      "sourceSha256": "a7e42e7bd152f25fd78d00fe04d12f971d55996d06c3b17453e9df3f702001fd",
+      "sourceBytes": 15112,
+      "file": "recovered/audio/faisal/turnToSun.mp3",
+      "sha256": "5a7507274904aee9e6437e3048f8ebe341a826435cc0c7b67fb12a72c4827f1d",
+      "bytes": 12934,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/wala.ogg",
+      "sourceSha256": "aad8578576513d1968a8f733acb288efd99f22be210719fad9526606ee68f40e",
+      "sourceBytes": 10761,
+      "file": "recovered/audio/faisal/wala.mp3",
+      "sha256": "4445c1e5b83c5469b6ad91ebb4c796a2667e31b0359b75affcd52435026e9177",
+      "bytes": 7694,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/faisal/cards.ogg",
+      "sourceSha256": "dd61152a3d97b58f94c4d94b5163dce9269cacc3e4365b25db368ac63d5f29ee",
+      "sourceBytes": 11995,
+      "file": "recovered/audio/faisal/cards.mp3",
+      "sha256": "03ec6f923d08e7523641db84723e16a3a1ed1f6f5b1d5a072e869d27c62e8b1e",
+      "bytes": 7246,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/fifty.ogg",
+      "sourceSha256": "c3ace6e2a50d00d8321255165859c6ab1e7178065d7b87e4100a93aa2286244c",
+      "sourceBytes": 12719,
+      "file": "recovered/audio/anod/fifty.mp3",
+      "sha256": "5459973939150f338bba7fb111499c0fcac325afa5291f0b78fc5c2f8180e653",
+      "bytes": 8603,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/hundred.ogg",
+      "sourceSha256": "4ea3bd2421686b30257407e2fa361e78f8cdcc3fb3b81db7c50348a3b2efb7c3",
+      "sourceBytes": 10673,
+      "file": "recovered/audio/anod/hundred.mp3",
+      "sha256": "f690c97ea80e9d0aa0399a67163388d35660aaec797f2fef2e753397a7a029de",
+      "bytes": 6622,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/fourHundred.ogg",
+      "sourceSha256": "371ca91e697697cf225714b6f481fb7fb11338f2083d9f82a42df94bd67cfd8f",
+      "sourceBytes": 15523,
+      "file": "recovered/audio/anod/fourHundred.mp3",
+      "sha256": "14ae48b28ab5446c54fe60196abadc541101f8c4609e5e51bda5c46b8b02d8c3",
+      "bytes": 10299,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/ashkal.ogg",
+      "sourceSha256": "263a2387b4bf8080b48a4b4a57ed8e4337acf1d9dbaed1113d85a00b49325a36",
+      "sourceBytes": 10667,
+      "file": "recovered/audio/anod/ashkal.mp3",
+      "sha256": "bc2cbec1c91f488db499568f8a2b2625789975208737e74f8fcf2941535ca740",
+      "bytes": 6127,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/first.ogg",
+      "sourceSha256": "6987836109d3fc28e7eedc88e2df87ae7d6e5dfc3eef5f4a9c42366644ffea45",
+      "sourceBytes": 10611,
+      "file": "recovered/audio/anod/first.mp3",
+      "sha256": "47b8ddd97f00766008d305eb06918e6b309f6ca0aa62bec8e6a587cffb731ca7",
+      "bytes": 6387,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/baloot.ogg",
+      "sourceSha256": "4c78d909fcf90a11bca74348ffff4d3c5821f7545db2f053042bffb96ebe111c",
+      "sourceBytes": 11339,
+      "file": "recovered/audio/anod/baloot.mp3",
+      "sha256": "e29495d044c10731906333a317e1fa812f6bd22bcdb07fbc97abb33d08f2fa65",
+      "bytes": 7066,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/beforeYou.ogg",
+      "sourceSha256": "ed0cb60e11217f683e628498bc2ddb00e5b01f5ec4eea8df290b299979386f32",
+      "sourceBytes": 13596,
+      "file": "recovered/audio/anod/beforeYou.mp3",
+      "sha256": "07a3b9e353f19edd1a98e0bf1555fe8b95a6a08ed65823d91190906efafcfe1e",
+      "bytes": 8523,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/clubs.ogg",
+      "sourceSha256": "54d2c7504240d3611cd74699facf3517ac97125744a400c78ec6d05171348e64",
+      "sourceBytes": 11301,
+      "file": "recovered/audio/anod/clubs.mp3",
+      "sha256": "6cccda7a9aec33605b20973af5ac5f2f626c99eeebc1943f443f670c56abf2e7",
+      "bytes": 6441,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/diamonds.ogg",
+      "sourceSha256": "c68079d883cb5b1098a5775f1788851ad4f7cf137feb9d521297e2490216eb4e",
+      "sourceBytes": 10930,
+      "file": "recovered/audio/anod/diamonds.mp3",
+      "sha256": "75ceba6a69906354879e26cf9e0a1151063f00a3a8482aaf3dbe5d4a0939ce99",
+      "bytes": 6258,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/double.ogg",
+      "sourceSha256": "38b1be817d3f761c146b6529704c930fa54764c49b7e2cfe7d9fb3a0e59ea163",
+      "sourceBytes": 8715,
+      "file": "recovered/audio/anod/double.mp3",
+      "sha256": "aea89ded383dad23badf3d8b27813133436877b39d1cae4a2982ba61f5dabf8d",
+      "bytes": 5138,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/eika.ogg",
+      "sourceSha256": "db9724e8e84163d2c1359e79493f1ef3c54fef8b4f61229dd3e30ed26b31d326",
+      "sourceBytes": 11389,
+      "file": "recovered/audio/anod/eika.mp3",
+      "sha256": "5e39a220126b3c7d47c254a56ca0fdfdac60d004915e3e6955b8e4b030caa8ad",
+      "bytes": 6750,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/four.ogg",
+      "sourceSha256": "c43a20ec938ce9ea068a60a11413c78192342ccd3666e7c15ab5300b6f0d7bb5",
+      "sourceBytes": 10877,
+      "file": "recovered/audio/anod/four.mp3",
+      "sha256": "a0a2c97c495b50c1f6c092116f3fe4982ccc2ea2cda76ad5916592a4e19bca94",
+      "bytes": 6910,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/hearts.ogg",
+      "sourceSha256": "316dc99c1646126d3d9d7c3c63905b37efa6ecfb40ee4a264a3ed023df97bb9b",
+      "sourceBytes": 10536,
+      "file": "recovered/audio/anod/hearts.mp3",
+      "sha256": "4221a6bf0868502b305948804e4e8dbedabb385e9ca2fdf8c5e66998bb9e7c49",
+      "bytes": 6650,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/hokm.ogg",
+      "sourceSha256": "1b3405254f92aec764174cd513e93ff5b9066a4efd4d353687deed85b36dace5",
+      "sourceBytes": 11475,
+      "file": "recovered/audio/anod/hokm.mp3",
+      "sha256": "89e606cd628865a5b3ee976dedc74085dea67739db33e8e31b7587ae78cbd1ed",
+      "bytes": 6882,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/hokmSecond.ogg",
+      "sourceSha256": "61cb860e3c6431bb70a64445c1f1ae6b1b8bef7da6ac36a0e8adba0a3196d985",
+      "sourceBytes": 15953,
+      "file": "recovered/audio/anod/hokmSecond.mp3",
+      "sha256": "90776283acd08373f20a8218494bad6cb9a5ce72de43e2cd2335f9ea85ab6313",
+      "bytes": 10614,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/hokmClosed.ogg",
+      "sourceSha256": "25b64878d647c80623667c57f94d5a694f3aeaa923e6a0122dbd06a4926f2e24",
+      "sourceBytes": 11605,
+      "file": "recovered/audio/anod/hokmClosed.mp3",
+      "sha256": "dbb2329ab1d0f89dede7aecfa0923a96da8837690ceaa21908c4f90884131121",
+      "bytes": 6960,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/hokmOpen.ogg",
+      "sourceSha256": "a1932fb71cb77cc53160ffb98b7ca02f26f518ee4af5f9b5f235fa01beff6a7e",
+      "sourceBytes": 13865,
+      "file": "recovered/audio/anod/hokmOpen.mp3",
+      "sha256": "68c538a564ddd327775ba144cef2403e41b755f8f615f491b77d55bc3b3d4b1f",
+      "bytes": 9155,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/pass.ogg",
+      "sourceSha256": "f284c52af5603b9dc3ff37ce1b4c9dcbfc33ea9f90bcf9ced7044233184861d5",
+      "sourceBytes": 11374,
+      "file": "recovered/audio/anod/pass.mp3",
+      "sha256": "845de03ce71588f5558f27672cbbf2984a309f245e1589ebcbf8b2fe967fdb31",
+      "bytes": 7094,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/coffee.ogg",
+      "sourceSha256": "9a8b5a18c386c88f6a825071f5e1fc1e54d83924129a5c154772351dc403a877",
+      "sourceBytes": 10121,
+      "file": "recovered/audio/anod/coffee.mp3",
+      "sha256": "3899944058efe10ce3e2824dc9a388809ff532be285504287f1d56c102701572",
+      "bytes": 5683,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/sira.ogg",
+      "sourceSha256": "ecee130f74e7e5e1074d0b30d019cdfa1fcf1e55740620a3f844484afd8fba4c",
+      "sourceBytes": 11080,
+      "file": "recovered/audio/anod/sira.mp3",
+      "sha256": "6f7a24c1623b64405d5e0c8460e5d2835e482691ca0032db0b39556ae5b29146",
+      "bytes": 7639,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/spades.ogg",
+      "sourceSha256": "58fc584ccf411330ecedf896b67837292f4cf7981a7384fd950cf89352327647",
+      "sourceBytes": 12728,
+      "file": "recovered/audio/anod/spades.mp3",
+      "sha256": "593e58da63d752adf0829b9fc881d91309164200ef3876ab4f29389bfd3dfcc3",
+      "bytes": 9229,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/sun.ogg",
+      "sourceSha256": "1703d291b170d0c6c774719918289bf306568ff6e45bfff2b6aec299d1920b14",
+      "sourceBytes": 9917,
+      "file": "recovered/audio/anod/sun.mp3",
+      "sha256": "72021fca63c5a68233b55fdaa276dd706147b373a2d7d8fd7bc347af507714fd",
+      "bytes": 5889,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/second.ogg",
+      "sourceSha256": "2e6072f0e67251f71ce60a1af13c1a6f973b52d869933dd32cbf4e23a9c6c9ab",
+      "sourceBytes": 10861,
+      "file": "recovered/audio/anod/second.mp3",
+      "sha256": "6daae977fda4e84290d3dfb07433eed8e2a8a222b10643c33a0bc71bfe17846d",
+      "bytes": 6022,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/triple.ogg",
+      "sourceSha256": "a0460d2a261c671916caff0e3f29c6357f49078789ec66333fa425f3bbbe8aa8",
+      "sourceBytes": 12144,
+      "file": "recovered/audio/anod/triple.mp3",
+      "sha256": "adef1568d9078e875405e6c7ae724e84a41d1104c9eb930dc12497c550c7bb61",
+      "bytes": 7143,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/turnToSun.ogg",
+      "sourceSha256": "5975fbd602d4ae075bac46256e56f26e2e1e48438acef35916c546895db65a37",
+      "sourceBytes": 14525,
+      "file": "recovered/audio/anod/turnToSun.mp3",
+      "sha256": "05d76ac0a12188657c64895ba2ba90c99dbba07508451fb8f75c398dc2af6163",
+      "bytes": 9904,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/wala.ogg",
+      "sourceSha256": "3b719fd2ea2b37691e78c55cccb1f9d2c5617f752f77984d02599de536f78715",
+      "sourceBytes": 9951,
+      "file": "recovered/audio/anod/wala.mp3",
+      "sha256": "f6d971330a0ba81bb644224873ef45ed63ac5170b7caceb2d7092e8faeb4fdc9",
+      "bytes": 5003,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/anod/cards.ogg",
+      "sourceSha256": "dc2e07fc3456acd36cf2a65725afb8fb0bc22bfce6a9b13192aaa4a08fe41ec1",
+      "sourceBytes": 10035,
+      "file": "recovered/audio/anod/cards.mp3",
+      "sha256": "6c4dd177582e891230d5b8050729868e6e6f8b94a15091b61e713d2625c0ab1c",
+      "bytes": 5812,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/fifty.ogg",
+      "sourceSha256": "e37b1a082c848ce9bb894e7b9cd5a112e1da06baac13944fe3ba4ac0cb0472f0",
+      "sourceBytes": 12466,
+      "file": "recovered/audio/abeer/fifty.mp3",
+      "sha256": "2e29269c70cc29cfb06b2ed6be78c3ee95ae40a982185f515db3f9dbe7d9b918",
+      "bytes": 7715,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/hundred.ogg",
+      "sourceSha256": "b26f0af6d62041f42a8783dc90b950ab504a881d274347b49c25de815c925cb5",
+      "sourceBytes": 12095,
+      "file": "recovered/audio/abeer/hundred.mp3",
+      "sha256": "cfc1edb86b77d4da5440c390e12f5088ef18d1f30f23f7b92aad924d1ab39f3c",
+      "bytes": 7692,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/fourHundred.ogg",
+      "sourceSha256": "724debf927e305176109694a901a2131327dcdf20935563461f0113a1ebf660a",
+      "sourceBytes": 19180,
+      "file": "recovered/audio/abeer/fourHundred.mp3",
+      "sha256": "473ad03be8b4fdc402d7eb83b6099a2ce011f0dcf3e18de938d373d9de8037d3",
+      "bytes": 13114,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/ashkal.ogg",
+      "sourceSha256": "57f5003561fb8ccbff181e8d852f4f3140e7706042a3f4b4cd98c0add02f511f",
+      "sourceBytes": 15868,
+      "file": "recovered/audio/abeer/ashkal.mp3",
+      "sha256": "020d8f30ed3d27fe57e4e09a190a9ce56c5d72ca0a65a63fcd185be73fd9921b",
+      "bytes": 10140,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/first.ogg",
+      "sourceSha256": "d62351ca799a47dd9b272e2c1543cd165adaa6524f48a58bd4f3c24fb100fbf5",
+      "sourceBytes": 10157,
+      "file": "recovered/audio/abeer/first.mp3",
+      "sha256": "5fe3100e2346f1e5b6ed9126f2ba982d370667f757b0b32851f082be1cd65713",
+      "bytes": 6100,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/baloot.ogg",
+      "sourceSha256": "74359acdff740ee19d49a56ea85c7419bc3451cb16801391ff0b5c4184a47c3c",
+      "sourceBytes": 12396,
+      "file": "recovered/audio/abeer/baloot.mp3",
+      "sha256": "3f4bc9528fc40a44eb10dcee355fdff4e6c6e735df4f7f3c04daa8f5ace0e6ea",
+      "bytes": 8156,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/beforeYou.ogg",
+      "sourceSha256": "5ee3f8d974ca207166832143d0738ef2a2dcd86f91eab5c9f0a7860dbebb1892",
+      "sourceBytes": 13789,
+      "file": "recovered/audio/abeer/beforeYou.mp3",
+      "sha256": "d4e8a45b0409049720aa22bfc7e00e4f00d30df1decb3edf2346105d8b6d2c5d",
+      "bytes": 9309,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/clubs.ogg",
+      "sourceSha256": "fa2fba8b8dda52a89cac0f9a3bd1a13f0f9944d5744d0b75b7ebbb95806ca38a",
+      "sourceBytes": 14378,
+      "file": "recovered/audio/abeer/clubs.mp3",
+      "sha256": "0ad498b0fcec79e61cf31bc81e1fac1a1b3e73213621631aa0709580fa26f43e",
+      "bytes": 9828,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/diamonds.ogg",
+      "sourceSha256": "bd91deeaa841d20a61d9088a8809e3d24d42fc310c3c042e61b8518e36adc88c",
+      "sourceBytes": 13224,
+      "file": "recovered/audio/abeer/diamonds.mp3",
+      "sha256": "9826743d7ac0cd3c9490a9284e516eb7fb8a40564ad010628b41d9e5bf9878b1",
+      "bytes": 8233,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/double.ogg",
+      "sourceSha256": "e507612b991cafa0f901ea69b3d7a7dbd9e46f0b104458c271bda26ff39b7521",
+      "sourceBytes": 11854,
+      "file": "recovered/audio/abeer/double.mp3",
+      "sha256": "860d737d3b9792738d928ec4bfdc22896140b2fcd908a7ba30a522c31dac93b0",
+      "bytes": 7875,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/eika.ogg",
+      "sourceSha256": "1e06362bae8c066760f753f6e7d0a370676cd37b5f20b93fa81f1e7b13d09f37",
+      "sourceBytes": 14756,
+      "file": "recovered/audio/abeer/eika.mp3",
+      "sha256": "8dcc5fe812bfe970bbc1b4e8da261909b6c48344aea436ed4ca760440a6d4c5c",
+      "bytes": 8840,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/four.ogg",
+      "sourceSha256": "e9086c40b5931c473c3b6af1f8a41e23118239e67826562822c12dddc2db9d39",
+      "sourceBytes": 9958,
+      "file": "recovered/audio/abeer/four.mp3",
+      "sha256": "82d988b307730a71ff37221c69a46b7be224da86ee6b93b8b63553a3f8a4fb25",
+      "bytes": 6025,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/hearts.ogg",
+      "sourceSha256": "abd381d4b0696fe2bbab860dde5c00609255492e08b79dcc51320b48bab326a4",
+      "sourceBytes": 11651,
+      "file": "recovered/audio/abeer/hearts.mp3",
+      "sha256": "bc78b8e7a5990061dc82f89d4235827b1f6f173f19604427a786d856195924d4",
+      "bytes": 8004,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/hokm.ogg",
+      "sourceSha256": "fcc00b4de8ac6d6f5bba9435d6f6169886b2de926ec72020be66d818c51430f2",
+      "sourceBytes": 11458,
+      "file": "recovered/audio/abeer/hokm.mp3",
+      "sha256": "37d32b8e0d5aac7c1d59bd16c70fb4c7b996539501296845de207f35028920b6",
+      "bytes": 7195,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/hokmSecond.ogg",
+      "sourceSha256": "2b6e3161f648320b55c0028b22c5fa6aca2190d173cf8b55a0bdc8694805cd34",
+      "sourceBytes": 16637,
+      "file": "recovered/audio/abeer/hokmSecond.mp3",
+      "sha256": "1a12127d9e6cfabbd0fad4366c2840dd48d7884cc116a4dc4454f34b3462966b",
+      "bytes": 10092,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/hokmClosed.ogg",
+      "sourceSha256": "b922b4fa6fe71f71784a695234e7b4a2a371c9cadcb2e314f10e17dc9c5919e9",
+      "sourceBytes": 16165,
+      "file": "recovered/audio/abeer/hokmClosed.mp3",
+      "sha256": "3b9bdb639e77678c8e90b1521e35aa51dacdd8d2ecddbf14352682f0bebbf3d7",
+      "bytes": 10557,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/hokmOpen.ogg",
+      "sourceSha256": "1e9ca22ac127998d3ffd881e9b1e144d0762ad818188747eb664f7dc36118362",
+      "sourceBytes": 14796,
+      "file": "recovered/audio/abeer/hokmOpen.mp3",
+      "sha256": "52357974147ba239fab3095f50a042ab3458f6e84ed8819fdc4250f12bc7b064",
+      "bytes": 9595,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/pass.ogg",
+      "sourceSha256": "4c714f171e744ca171f9ff8af764a3ba0a12dba5b27690f09b9a7566be92deb0",
+      "sourceBytes": 11364,
+      "file": "recovered/audio/abeer/pass.mp3",
+      "sha256": "c04f21367d5fc3f43ebb9c53d3480fc1a269426c6a64f29a4821b831b7de2d2b",
+      "bytes": 7561,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/coffee.ogg",
+      "sourceSha256": "bc50783de3391f3de47ee4d2027f7e651c9fa8461325f7286e72fe50a6922144",
+      "sourceBytes": 14059,
+      "file": "recovered/audio/abeer/coffee.mp3",
+      "sha256": "b5c9630ba955b2a9cdf2c4634ad0c0ca2b55488010c72d4f5d109d7ee5631735",
+      "bytes": 8393,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/sira.ogg",
+      "sourceSha256": "0a346c092e2321c3efa4390206b5af7db6539e3cd682f4f028f3621d1c4f2f11",
+      "sourceBytes": 13601,
+      "file": "recovered/audio/abeer/sira.mp3",
+      "sha256": "d67063ab39adda8d5c410903bc08f7e09494900666f70d354514536a50ba4b1a",
+      "bytes": 9304,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/spades.ogg",
+      "sourceSha256": "973ccb880c76db1f453ee5a202a33f259d7ac1d658f490bf50940452d47b8e01",
+      "sourceBytes": 14415,
+      "file": "recovered/audio/abeer/spades.mp3",
+      "sha256": "134242dd0e045eb90cbef4d2449bd475dabbe6c4e4071531a54bcddf9f51b9c8",
+      "bytes": 9956,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/sun.ogg",
+      "sourceSha256": "2438a909c2b7074b8a299131c8aad070cc5ecb5543f991973efd7a84bf7fe601",
+      "sourceBytes": 10438,
+      "file": "recovered/audio/abeer/sun.mp3",
+      "sha256": "6cc16c9598f72f0bc5be417599f0087867f64b0a0c664e71004e1ab6ed839d71",
+      "bytes": 6517,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/second.ogg",
+      "sourceSha256": "f2fff78ffbe772838b7390f57e086c843be92eed31295b11a59b47f1d67d8698",
+      "sourceBytes": 10948,
+      "file": "recovered/audio/abeer/second.mp3",
+      "sha256": "074057208e6e7830f06653bfa2df656f77adb361f8a5103eeffe36ea7b47c9ce",
+      "bytes": 6542,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/triple.ogg",
+      "sourceSha256": "c96e87733127a76d15b605ddc768334ffd7b997fd3104b489e58df94650c7dfc",
+      "sourceBytes": 10245,
+      "file": "recovered/audio/abeer/triple.mp3",
+      "sha256": "44dd0ff1239c36c4ad2a7662a3957005ba8b5ef51f79aea0740158fbce855915",
+      "bytes": 5840,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/turnToSun.ogg",
+      "sourceSha256": "d13c754a70fb879e2eb0d654ea5e0ba9fa95f2f293db93165bd3055a911e888c",
+      "sourceBytes": 16414,
+      "file": "recovered/audio/abeer/turnToSun.mp3",
+      "sha256": "2d4f96a2069fa60dbac6246660600bc6da1eb8e5b9791d46b060b1be3f5bf681",
+      "bytes": 11287,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/wala.ogg",
+      "sourceSha256": "b365cdb785d371cfecd3405bc9ff2358f6e635fdb670ad9a366d2fb85d0a47a8",
+      "sourceBytes": 10162,
+      "file": "recovered/audio/abeer/wala.mp3",
+      "sha256": "8d4933bf814344d599324b6f02ff749ad51f9fcf6c4ea563b1e0906eb9b35e74",
+      "bytes": 6048,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/abeer/cards.ogg",
+      "sourceSha256": "3fdfff970691288daea9549db487289aa44a7ddcdce1ac68fa7036c2fc354a05",
+      "sourceBytes": 11399,
+      "file": "recovered/audio/abeer/cards.mp3",
+      "sha256": "ad1c751b98bfd6f2ffa481d2e26a48ac20f82fcca00ea4660be381a4521b72c4",
+      "bytes": 6907,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/fifty.ogg",
+      "sourceSha256": "04ef1b0a41730e5ca0e13d98ac7ff0a64ee08e4da14738c5f805fe212da59cb5",
+      "sourceBytes": 13465,
+      "file": "recovered/audio/sarah/fifty.mp3",
+      "sha256": "e426c4e465df43bb9dab0f17fbffb1daa2fe4fbcec31d2bc1934542a912d4e14",
+      "bytes": 9388,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/hundred.ogg",
+      "sourceSha256": "718dbb97278b6348cc431151551bb9f27cc8856407e0f02bddf29250d49d9c11",
+      "sourceBytes": 11566,
+      "file": "recovered/audio/sarah/hundred.mp3",
+      "sha256": "b8c3c2dfa9d9aba5b85115b4f7be8329a9eea07badfce8e2fb5aa7852d7f4261",
+      "bytes": 6857,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/fourHundred.ogg",
+      "sourceSha256": "e01a4f2baee67d93c3ef526281e3f3ca80309ab3bf720b8951aa724904e29c88",
+      "sourceBytes": 15611,
+      "file": "recovered/audio/sarah/fourHundred.mp3",
+      "sha256": "a439bf4f9c7d9289343bf2204a7d1e9b002ecbc6f6010e6c0f471491a684ebc5",
+      "bytes": 11214,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/ashkal.ogg",
+      "sourceSha256": "267f2358854a9614c103294eff73caba8c9257913b012fd4e9277d4790f84ebc",
+      "sourceBytes": 11778,
+      "file": "recovered/audio/sarah/ashkal.mp3",
+      "sha256": "972fd709c1c98afc594c7686595f6ca76cae01c3656cfd24081625c28cfbe211",
+      "bytes": 7248,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/first.ogg",
+      "sourceSha256": "8fe69302301610c2aa3b678ab572e7eb735940035701db94d119cbd9e9af8908",
+      "sourceBytes": 11101,
+      "file": "recovered/audio/sarah/first.mp3",
+      "sha256": "64765a9220346f3a9aee193b297553ce4ee1ad85f13c3ab24fc45e46ee304fab",
+      "bytes": 6464,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/baloot.ogg",
+      "sourceSha256": "ab0440ce01039fe5faf146f3797f1707c029909db19ea0fb47fe7bf73b8621d5",
+      "sourceBytes": 13348,
+      "file": "recovered/audio/sarah/baloot.mp3",
+      "sha256": "92137c35fff5f728766142529cd046747c71df903a4dadb96794f83eb8b54bab",
+      "bytes": 8706,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/beforeYou.ogg",
+      "sourceSha256": "7ced4bd81b29f5b769288ef7edb1d11eacbc08582a51a4b4bade978cfbcaf1fb",
+      "sourceBytes": 12267,
+      "file": "recovered/audio/sarah/beforeYou.mp3",
+      "sha256": "4c049c77b0c305ef8624193cc8d192206dd99e8d859c07052f07e1bff0d2cf2a",
+      "bytes": 6805,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/clubs.ogg",
+      "sourceSha256": "fe094f19ebbf445efbcdf10e49dc345f4ae05bb92906cf296738ae47b72c9cfc",
+      "sourceBytes": 13688,
+      "file": "recovered/audio/sarah/clubs.mp3",
+      "sha256": "3feea363c4adea4db68db2307549582edc0f2b155149362d3587c571287fce95",
+      "bytes": 9414,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/diamonds.ogg",
+      "sourceSha256": "efd37abfecb7198b719d4634a092d904019b918cad9190c8e6bcf4feef358f54",
+      "sourceBytes": 12293,
+      "file": "recovered/audio/sarah/diamonds.mp3",
+      "sha256": "007ff061d41706a48eabf4e28d5da14b31cbbc5285e1dec36b8ddb912ff4b61f",
+      "bytes": 7635,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/double.ogg",
+      "sourceSha256": "1ac441869dcaaafa1453c4ae5101f2f4c254f7c03342aadd13b5e74fd86146be",
+      "sourceBytes": 11707,
+      "file": "recovered/audio/sarah/double.mp3",
+      "sha256": "a3d370d125ad31affcc41d6fdc928783344d916e976a7ec4ca294d1a4bf2d9b6",
+      "bytes": 7038,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/eika.ogg",
+      "sourceSha256": "045ad8b8366c64d7ff6c64e9eb88ff1fd26ffd5deaedfc959a25ec7169ea547d",
+      "sourceBytes": 11944,
+      "file": "recovered/audio/sarah/eika.mp3",
+      "sha256": "267171a0a927d65e586afdaa177f0bf901cc04311c81b46c45fd912aa3ac2701",
+      "bytes": 7246,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/four.ogg",
+      "sourceSha256": "27efaf67bfacf5de5981b1314e13233aceef13a93a4d7bda00ba8b67fbf12705",
+      "sourceBytes": 12201,
+      "file": "recovered/audio/sarah/four.mp3",
+      "sha256": "f6d70d5b48dabb074ae94340a2666f38c8e5a36767f665680bf1da8965797aaa",
+      "bytes": 7040,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/hearts.ogg",
+      "sourceSha256": "2badc0e962267ee6fc74c413739df39fa3ecfd30c1b02845a4d5a2b8a6431ba6",
+      "sourceBytes": 13170,
+      "file": "recovered/audio/sarah/hearts.mp3",
+      "sha256": "8e73585cef58549959b5cacaeddc1eb9131996d7a5b2e16bfc0b79214e43b914",
+      "bytes": 9049,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/hokm.ogg",
+      "sourceSha256": "43c53767d399dd8b2debf6ea53a548f60e500bed8144ec0c9da898ce3cb36191",
+      "sourceBytes": 13431,
+      "file": "recovered/audio/sarah/hokm.mp3",
+      "sha256": "889d4adbeeafad01d99aa4a2e5db74ff410162a8be0152da3ddf51aa105a038d",
+      "bytes": 8784,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/hokmSecond.ogg",
+      "sourceSha256": "d04fcf96ad239c5a6eae7a36283cd13e305d7af2eb9185b09ff1738d5f17d6c3",
+      "sourceBytes": 15212,
+      "file": "recovered/audio/sarah/hokmSecond.mp3",
+      "sha256": "5f681fd0da8d0ddc9829858a4ef168713e3bac7572aba5221b0570fefd1c562d",
+      "bytes": 10042,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/hokmClosed.ogg",
+      "sourceSha256": "784c32e7ad94f5f3963a7dfa9ff0b998568430cbf5f59356cceaf6e1a303e3e3",
+      "sourceBytes": 12735,
+      "file": "recovered/audio/sarah/hokmClosed.mp3",
+      "sha256": "e7efaa1da8c59e45042fdafbd1e7c7a8d25d657799d4ef1b1ea954149bc3fb25",
+      "bytes": 7824,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/hokmOpen.ogg",
+      "sourceSha256": "558d28585772d5c97d12ceb3183628c87af2baf5468f5e331e4da22d2ee614aa",
+      "sourceBytes": 13880,
+      "file": "recovered/audio/sarah/hokmOpen.mp3",
+      "sha256": "f6e2cf7489983e98c06178ed864d90714d250c03b327ebaadc7590d86f072469",
+      "bytes": 9333,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/pass.ogg",
+      "sourceSha256": "b4e9b89737efb8cdcaa6dcb2b79ffff0424c29eee359c82d8d1dd4e2708fd8da",
+      "sourceBytes": 12188,
+      "file": "recovered/audio/sarah/pass.mp3",
+      "sha256": "0662f2c43bcf97e94716f7cb1d035e180893a18557a22ea1bee879c5d48cb784",
+      "bytes": 8367,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/coffee.ogg",
+      "sourceSha256": "a645ff83fcbbacf6273e82049b484f1a623f7fa06581c9c9836483c38c13dad5",
+      "sourceBytes": 10235,
+      "file": "recovered/audio/sarah/coffee.mp3",
+      "sha256": "03bb7e8263d916d4a2ca0e279da647e41142b164fedb82ceb54ebd8b3f297c2b",
+      "bytes": 6025,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/sira.ogg",
+      "sourceSha256": "309c8283231d80241d6051c68468d3d0dbb273791884f2be8ff6fd2513c8bbc7",
+      "sourceBytes": 10955,
+      "file": "recovered/audio/sarah/sira.mp3",
+      "sha256": "ceb4d65e41ca87d285b15a4365b2ffecc566c536cebfb08b8e3827fbe4d4729e",
+      "bytes": 6701,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/spades.ogg",
+      "sourceSha256": "2531f4e513dfc704f4f0b222cb10c8b184625d67b5d57247f3263fe7b7b39544",
+      "sourceBytes": 13073,
+      "file": "recovered/audio/sarah/spades.mp3",
+      "sha256": "9a0c13d3d3fca9dd5445bab8810606f3c9197f61de56ba3bb942e75a6eaa4c97",
+      "bytes": 9336,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/sun.ogg",
+      "sourceSha256": "4e3f169f9a8f281520f9f7715e68f31cb8887e9352322f95c268e63161a70e1a",
+      "sourceBytes": 11319,
+      "file": "recovered/audio/sarah/sun.mp3",
+      "sha256": "7b86b9498ed8acef8d4a87fb1082cb742c54920c05049be4986103451b2c8fe8",
+      "bytes": 7532,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/second.ogg",
+      "sourceSha256": "145a630cda9766388a45b0dce555971bca2324b1dc06a9a658576d0a533363a9",
+      "sourceBytes": 11777,
+      "file": "recovered/audio/sarah/second.mp3",
+      "sha256": "32d14fb52c998def8da4104c0883667d782cabf664c1eaf235266be9d08f50b3",
+      "bytes": 7457,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/triple.ogg",
+      "sourceSha256": "895959d535450d3ebb547ccd0112078ac5e92a40aa023505155d3667f57569d6",
+      "sourceBytes": 10888,
+      "file": "recovered/audio/sarah/triple.mp3",
+      "sha256": "cc325c0cd0640af7e17d1347c0971b81e9247b1e168fc773d232bcf6c77ad205",
+      "bytes": 7015,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/turnToSun.ogg",
+      "sourceSha256": "1c7c58a8ee1936482b1985b536b48a75d6824ed5a9b3160ca7fc4b56bb4e34ea",
+      "sourceBytes": 17941,
+      "file": "recovered/audio/sarah/turnToSun.mp3",
+      "sha256": "3b023a81a926526b7c62c74b13afd25f8770bbc16b102f77d13e7cf0ffb5eabc",
+      "bytes": 12252,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/wala.ogg",
+      "sourceSha256": "5003770a4c4d0940064a332820cd3bb0189c9a68a61fd204bbbddc5713cc0894",
+      "sourceBytes": 11241,
+      "file": "recovered/audio/sarah/wala.mp3",
+      "sha256": "dc36f34690a8ec70d535aebf47e4612cb3d11daa775e6825e459a51fbb74d33d",
+      "bytes": 6959,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/sarah/cards.ogg",
+      "sourceSha256": "27a5ff28f7e88e6f468c8753efe72df87b5100d13be15ea893c793d9297063e3",
+      "sourceBytes": 11060,
+      "file": "recovered/audio/sarah/cards.mp3",
+      "sha256": "eebef3550d8e8e948eeec3e22a454b275239003150b3895b7051977ced24f026",
+      "bytes": 6907,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/fifty.ogg",
+      "sourceSha256": "68f97a16d0d71b44ded2aab570a8ad07c32fdd89c2d46f1d8c7ff01c972cf87c",
+      "sourceBytes": 12229,
+      "file": "recovered/audio/soad/fifty.mp3",
+      "sha256": "8a6640c965579c578595ea2deb320e435fc657395d4f5b3094943bede24a1d79",
+      "bytes": 8421,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/hundred.ogg",
+      "sourceSha256": "95f66f5e48cbc125cffaf5e5104c34d6314c26be2a23670b81e4c8669172a509",
+      "sourceBytes": 11892,
+      "file": "recovered/audio/soad/hundred.mp3",
+      "sha256": "08e755b56f89991b2bca760321cd90e9219ffcafed84c7b04b1aa8ed73d63b0e",
+      "bytes": 7326,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/fourHundred.ogg",
+      "sourceSha256": "77afb3ad58711ece869d0877b24f53334102fb5d0f35624bd012dcac2b5aa9e8",
+      "sourceBytes": 17858,
+      "file": "recovered/audio/soad/fourHundred.mp3",
+      "sha256": "cacdecf018c7e458a98b58482ab19c2ddb761f8ce0d4f0d26d67ca3e42f64cd1",
+      "bytes": 11469,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/ashkal.ogg",
+      "sourceSha256": "df09439fa8b5a639c109937711e4ef6d4b667effe23ac468749a6e36631b3a51",
+      "sourceBytes": 12806,
+      "file": "recovered/audio/soad/ashkal.mp3",
+      "sha256": "aa4d85dec5161616d1509924ed4eca4119033a327843104a1985410effe40217",
+      "bytes": 8028,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/first.ogg",
+      "sourceSha256": "f4ead774cc0eb777307c134bc9d09dcab31d20513fab59edd701878e775600eb",
+      "sourceBytes": 14021,
+      "file": "recovered/audio/soad/first.mp3",
+      "sha256": "a164fa80218b729c7bb7954849dacc550363c678a129a7684a962efc59bf0b81",
+      "bytes": 9102,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/baloot.ogg",
+      "sourceSha256": "ea30aa4ad1c87fe54d7e23d8d113e01b1f37c781564ab71acfd28c427598f981",
+      "sourceBytes": 14621,
+      "file": "recovered/audio/soad/baloot.mp3",
+      "sha256": "e89678149c9ff555045628b8f8fbd4aa56f032ad0967c9f419320fc56c98b08c",
+      "bytes": 9172,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/beforeYou.ogg",
+      "sourceSha256": "93422f42c30bf0220e44dc68ac53b677a5d4dbf5fbe54126fe4eda1c51bd0a31",
+      "sourceBytes": 15328,
+      "file": "recovered/audio/soad/beforeYou.mp3",
+      "sha256": "60ee92fcd75d22621a4710c0540c0d23a77e513790e620e90ccc637710998058",
+      "bytes": 10663,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/clubs.ogg",
+      "sourceSha256": "e364c633c7b56cdb7b8daf1627a9f3c736c91d9d60fa4701329429206f5cb76a",
+      "sourceBytes": 13982,
+      "file": "recovered/audio/soad/clubs.mp3",
+      "sha256": "446a274e9a001f728c99426a8559cc598621fa02fd45c4868ee280c03c08a3f6",
+      "bytes": 10145,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/diamonds.ogg",
+      "sourceSha256": "41979ab29a15e448d67d321b66f4184524cd1e96be1649b3c941676beb4c1055",
+      "sourceBytes": 14545,
+      "file": "recovered/audio/soad/diamonds.mp3",
+      "sha256": "fd864ff383fe18e241153c05df0c80709913214a0c02c6a75d1ee3d5dcca4132",
+      "bytes": 8263,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/double.ogg",
+      "sourceSha256": "0b24ad9561e578da749973c9e6869d7f4ad2788c19180e8c4af15d676fae11d4",
+      "sourceBytes": 12654,
+      "file": "recovered/audio/soad/double.mp3",
+      "sha256": "f5af065643c610486b58b9d7e1bdc4e8e7817682017e8b91b08e874e0efca237",
+      "bytes": 7948,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/eika.ogg",
+      "sourceSha256": "77379fe9fc9624d7207cf9d170503a4f9dd77bd04274dabfcf90d74cf5ac8ec5",
+      "sourceBytes": 11091,
+      "file": "recovered/audio/soad/eika.mp3",
+      "sha256": "427b08c5ee3aa0e4cd2b9e83bcfde5c0e67df4e32e268463c5fb712638f87fa5",
+      "bytes": 6383,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/four.ogg",
+      "sourceSha256": "2a6ed8f601bc6eea19fa1a7c857e3e99566a2be19402c53919ae652637bf3db9",
+      "sourceBytes": 13892,
+      "file": "recovered/audio/soad/four.mp3",
+      "sha256": "5aef9c15b9e3b6668d625a760e453bca431bf8200df868e9b5aa5e945b3abe02",
+      "bytes": 8762,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/hearts.ogg",
+      "sourceSha256": "4d12df0b2aa9e2f2622ad54da22e788199a84f18efecce442b3094315e01e97f",
+      "sourceBytes": 11655,
+      "file": "recovered/audio/soad/hearts.mp3",
+      "sha256": "ddfbc650d113ee55d7af104150e63fd4149a2f9bb0ef98a50f185d9d0539c59e",
+      "bytes": 8007,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/hokm.ogg",
+      "sourceSha256": "159fb559f142b67b180ab5ee91d3740158dfdc0100e2d002df70b3b94d486523",
+      "sourceBytes": 13605,
+      "file": "recovered/audio/soad/hokm.mp3",
+      "sha256": "800527b8731de726d23786bd7c0c03029b33f380c2916bf9b247d9b53a1d57b9",
+      "bytes": 9152,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/hokmSecond.ogg",
+      "sourceSha256": "75eced9d534dd5b1bc75e57e0489bc4e6843eeff4e6fc2ecb91a23cc3e7add2a",
+      "sourceBytes": 17762,
+      "file": "recovered/audio/soad/hokmSecond.mp3",
+      "sha256": "70a3fc0b832060bbc289de2f38f694e73e7e840976e9249c85e520bb92730b8e",
+      "bytes": 12047,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/hokmClosed.ogg",
+      "sourceSha256": "beaef54b12e57d55efd58a3e8e54c6f4a248e59851bbe34e1bea3ef49923f7c2",
+      "sourceBytes": 14101,
+      "file": "recovered/audio/soad/hokmClosed.mp3",
+      "sha256": "996ced50bba48810bc1e03bd8e6a98e27128edd322ed1504c359418dd1967aa7",
+      "bytes": 8919,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/hokmOpen.ogg",
+      "sourceSha256": "9b5dc505dbcddc1ee6fd31a21811a100aae5501a9f9c7d93174f42978f414fda",
+      "sourceBytes": 14809,
+      "file": "recovered/audio/soad/hokmOpen.mp3",
+      "sha256": "6abb5c50cbe26fff1479e3c2ba3d81ad9640ccb865d201dc08298839eaa594f0",
+      "bytes": 8917,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/pass.ogg",
+      "sourceSha256": "bacbc256bcbc43ee1854feb4e769825988629dac22a64e373cdab23202d52411",
+      "sourceBytes": 13032,
+      "file": "recovered/audio/soad/pass.mp3",
+      "sha256": "7a13592d5cad22f37189f6d949145c60e6ef2301cbce37222c8f4ba18afb76b0",
+      "bytes": 8679,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/coffee.ogg",
+      "sourceSha256": "8f1cfe243c43b5d3abd35939053e353103aa9064352a508da225131291978021",
+      "sourceBytes": 13671,
+      "file": "recovered/audio/soad/coffee.mp3",
+      "sha256": "bdb725cfae36a75b2cb9adda82a89b274dc004a6b599f9797fc25e0e114a09c0",
+      "bytes": 8788,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/sira.ogg",
+      "sourceSha256": "1c878782f302837feeee5d13905a30d0e0e949f7c15a39b67b3f76083894a49e",
+      "sourceBytes": 9671,
+      "file": "recovered/audio/soad/sira.mp3",
+      "sha256": "2ebd3a07291482bf21690ba093b5e7257a013e74701564cd29bb530797793be8",
+      "bytes": 6127,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/spades.ogg",
+      "sourceSha256": "33883cab3c4fe7f47149a460584ead9fded0d47832ebfa06f769985bf24cfa28",
+      "sourceBytes": 14370,
+      "file": "recovered/audio/soad/spades.mp3",
+      "sha256": "4c2c73e579792afefbebfb9794db46552d8580bd4685e6d993120b1c28d56dff",
+      "bytes": 9802,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/sun.ogg",
+      "sourceSha256": "0886c1b9eca71ab13cfaa426af961d872de242f46a62c2a2a5dbab28f2481ff2",
+      "sourceBytes": 11626,
+      "file": "recovered/audio/soad/sun.mp3",
+      "sha256": "eb16ab96449b5e991786a7c18e4dde59492f4c2e9173d02ca66109b115c65404",
+      "bytes": 7350,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/second.ogg",
+      "sourceSha256": "7c39d8e3f1fd5fe6441a8dcae1f0dfe1f3df5f18442ee70f57f832af88f3449a",
+      "sourceBytes": 12374,
+      "file": "recovered/audio/soad/second.mp3",
+      "sha256": "355e9663c7a0a14b63be16d1b3c8af7b7be42abf2ac2243bbfb2b7d7b1f9641e",
+      "bytes": 7611,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/triple.ogg",
+      "sourceSha256": "2268774afaf09789bb8bb0182a41686e8e124b5c68c331f329284946bdc0d5d3",
+      "sourceBytes": 11906,
+      "file": "recovered/audio/soad/triple.mp3",
+      "sha256": "02846742a1207006dc9c8d0d49251344dfddf723fa4817c44aa3f0d259281fd7",
+      "bytes": 8816,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/turnToSun.ogg",
+      "sourceSha256": "f1e7bc915d632d8481dd335d23058d0356978138fcf3b1055a560fa499f0c501",
+      "sourceBytes": 14868,
+      "file": "recovered/audio/soad/turnToSun.mp3",
+      "sha256": "14a268c414c056cbb53b458d1761dd9bc3f4c19e22e12d18dc3c44087347de4b",
+      "bytes": 10326,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/wala.ogg",
+      "sourceSha256": "487941bddd0ec72437ec1f4b88b361868501d64010b58a134a367c58eedf8b27",
+      "sourceBytes": 11313,
+      "file": "recovered/audio/soad/wala.mp3",
+      "sha256": "434ff21218daff9f6b3eb1cee8f2ebbe22da4643c0c0004da8428710156eaf34",
+      "bytes": 6935,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "recovered/audio/soad/cards.ogg",
+      "sourceSha256": "e68650e09e72411aa76e45af71dfab466c1d7ee3a5720dda466a55adb5f15893",
+      "sourceBytes": 10506,
+      "file": "recovered/audio/soad/cards.mp3",
+      "sha256": "9e6624ab76eb743d5688c6ed9a63ece736c21a4655904a84bd62a05b14ba8929",
+      "bytes": 6649,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "table/audio/card1.ogg",
+      "sourceSha256": "9ef170568d14d4c1a3dfc93d69f10736cddada4039acbc3fd17dea544f774294",
+      "sourceBytes": 5296,
+      "file": "recovered/audio-compat/card1.mp3",
+      "sha256": "9461def6d52ed5587479ad4f92abf1c5c6eac72c5fee18d490ea984e88219330",
+      "bytes": 3701,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "table/audio/card2.ogg",
+      "sourceSha256": "28a84c75a4beea617e49b856682cc250e683540d9ed0b96c4f5cd63243acc201",
+      "sourceBytes": 5850,
+      "file": "recovered/audio-compat/card2.mp3",
+      "sha256": "1b21bf186102dde3c067c50993f476e536dda12ef8c06d9e1e5e856f2730a7ff",
+      "bytes": 4300,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "table/audio/card3.ogg",
+      "sourceSha256": "e802e1dcc64a9a28de9e1de256a1d0dc240bfca7b90ffcfb70374a3acff9fe4a",
+      "sourceBytes": 5202,
+      "file": "recovered/audio-compat/card3.mp3",
+      "sha256": "5e3405ea934728b4987f3d9b7237293f9c30e57d90325b277b77e8846a4c205b",
+      "bytes": 3493,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "table/audio/card4.ogg",
+      "sourceSha256": "44f06817a06f5b073c43d863f1a6c99aa1420e682369e014464ae401be901709",
+      "sourceBytes": 5449,
+      "file": "recovered/audio-compat/card4.mp3",
+      "sha256": "10a42a79f345f6a4785397e48ed232de6aa3198fe52af4811d707e953e6cd493",
+      "bytes": 3858,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "table/audio/card5.ogg",
+      "sourceSha256": "c4ee21ce3de6c0bf82c1718373811c1935bd7dcff10898724f7717a90ce4d287",
+      "sourceBytes": 5897,
+      "file": "recovered/audio-compat/card5.mp3",
+      "sha256": "b5b4095060001fee1d6b1e04325d12fb8e515fc411fd2f567d6f96a2077c6ffc",
+      "bytes": 4432,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "table/audio/card6.ogg",
+      "sourceSha256": "c1d2f5566256e616cf26369dc5d8a93d2d620d256b8e4a8e171b65c9ef8cba2e",
+      "sourceBytes": 5528,
+      "file": "recovered/audio-compat/card6.mp3",
+      "sha256": "3a347aa2ffca0cd2fda180e9e3d5183cb225ca23dd08280ee14c1585ade56829",
+      "bytes": 3936,
+      "decodedSuccessfully": true
+    },
+    {
+      "source": "table/audio/your-turn.ogg",
+      "sourceSha256": "69ab5dfe6335ddb06a6f0cf0c4421f3deca281efd5fd87090f7cab10d0a8df55",
+      "sourceBytes": 13201,
+      "file": "recovered/audio-compat/your-turn.mp3",
+      "sha256": "9e09c312dadc34611c197a47c6a5c822951edbe73814f51782fcb48c5335dbc5",
+      "bytes": 8832,
+      "decodedSuccessfully": true
+    }
+  ],
+  "counts": {
+    "voiceFallbacks": 216,
+    "effectFallbacks": 7,
+    "files": 223,
+    "bytes": 1809164
+  }
+}

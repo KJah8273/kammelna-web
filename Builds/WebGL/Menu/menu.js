@@ -120,7 +120,11 @@
     if (!root || root.hidden) return;
     var viewport = root.querySelector(".kl-viewport");
     var bounds = viewport.getBoundingClientRect();
-    var scale = Math.min(bounds.width / 709, bounds.height / 1536);
+    var desktop = window.KammelnaUseBrowserTable !== false && bounds.width >= 1000 && bounds.height >= 600;
+    var widePhone = window.KammelnaUseBrowserTable !== false && bounds.width > bounds.height && bounds.height < 600;
+    root.classList.toggle("kl-desktop", desktop);
+    root.classList.toggle("kl-wide-phone", widePhone);
+    var scale = desktop ? Math.min(bounds.width / 1100, bounds.height / 820) : widePhone ? Math.min(bounds.width / 864, bounds.height / 460) : Math.min(bounds.width / 709, bounds.height / 1536);
     stage.style.setProperty("--kl-scale", String(Math.max(.1, scale)));
   }
 
@@ -170,7 +174,7 @@
     root.querySelector(".kl-viewport").setAttribute("inert", "");
     root.querySelector(".kl-dialog-title").textContent = title;
     root.querySelector(".kl-dialog-body").innerHTML = content;
-    root.querySelector(".kl-dialog").classList.toggle("kl-dialog-shop", kind === "shop");
+    root.querySelector(".kl-dialog").classList.toggle("kl-dialog-shop", kind === "shop" || kind === "settings");
     hydrateAssets(root.querySelector(".kl-dialog-body"));
     var actionRow = root.querySelector(".kl-dialog-actions");
     actionRow.textContent = "";
@@ -357,7 +361,7 @@
         asset("wallpapers/" + item.id + "-thumb.webp", "kl-wallpaper-swatch", item.name) +
         '<span class="kl-wallpaper-option-name">' + item.name + '</span><span class="kl-wallpaper-selected" hidden>المختارة</span></button>';
     }).join("");
-    dialog("المتجر · خلفيات الطاولة", '<p class="kl-shop-intro">اختر خلفيتك من رسوم اللعبة الأصلية</p>' +
+    dialog("المتجر · خلفيات الطاولة", '<p class="kl-shop-intro">جميع الخلفيات المتاحة مجانية وبدون مدة تأجير</p>' +
       '<div class="kl-shop-layout"><section class="kl-shop-preview" aria-label="معاينة الخلفية">' +
       '<div class="kl-shop-preview-frame" data-orientation="portrait"><img class="kl-shop-preview-image" alt="" draggable="false"><span class="kl-shop-preview-label">معاينة</span></div>' +
       '<h3 class="kl-shop-preview-name"></h3><div class="kl-shop-orientations" aria-label="حجم المعاينة">' +
@@ -369,10 +373,14 @@
     renderShopPreview();
   }
 
+  function settings() {
+    dialog("الإعدادات", '<div class="kl-dialog-list"><h3>ملف اللاعب</h3><button type="button" data-action="profile">تعديل اسم اللاعب</button><h3>تصميم خلفية الجلسة</h3><button type="button" data-action="store">' + asset("rug.png") + ' اختيار الخلفية مجاناً</button><h3>تحكم الصوت</h3><button type="button" data-action="mute">' + (muted ? "تشغيل كل الأصوات" : "كتم كل الأصوات") + '</button><h3>مساعدة</h3><button type="button" data-action="rules">قواعد اللعب</button></div>', [{ label: "عودة", action: closeDialog }], "settings");
+  }
+
   function more() {
     var soundLabel = muted === null ? "تبديل الصوت" : (muted ? "تشغيل الصوت" : "كتم الصوت");
     var savedGame = typeof options.onNativeMenu === "function" ? '<button type="button" data-action="native-menu">استئناف حفظ سابق</button>' : "";
-    dialog("المزيد", '<div class="kl-dialog-list"><button type="button" data-action="profile">تغيير اسم اللاعب</button><button type="button" data-action="mute">' + soundLabel + '</button>' + savedGame + '<button type="button" data-action="rules">قواعد اللعب</button><button type="button" data-action="about">عن هذه النسخة</button></div>', [{ label: "عودة", action: closeDialog }]);
+    dialog("المزيد", '<div class="kl-dialog-list"><button type="button" data-action="rules">مساعدة</button><button type="button" data-action="settings">الإعدادات</button>' + savedGame + '<button type="button" data-action="about">عن هذه النسخة</button></div>', [{ label: "عودة", action: closeDialog }]);
   }
 
   function toggleMute() {
@@ -383,7 +391,7 @@
       if (result === false) { setStatus("الصوت غير جاهز بعد.", true); closeDialog(); return; }
       muted = result === null ? null : next;
       if (muted !== null) savePreference(MUTE_KEY, String(muted));
-      more();
+      settings();
     }).catch(function () { closeDialog(); setStatus("تعذر تغيير الصوت. حاول مجدداً.", true); });
   }
 
@@ -438,14 +446,24 @@
   }
 
   function dispatch(action, button) {
+    if (window.KammelnaUseBrowserTable !== false && window.KammelnaInterface) {
+      var experience = window.KammelnaInterface;
+      if (action === "more") { experience.more(); return; }
+      if (action === "store" || action === "gold" || action === "reward") { experience.open("store"); return; }
+      if (["settings", "profile", "archive"].indexOf(action) !== -1) { experience.open(action); return; }
+      if (action === "rules" || action === "help") { experience.open("help"); return; }
+      if (action === "local") { experience.startPractice(false); return; }
+      if (action === "resume" && window.KammelnaTable && window.KammelnaTable.hasSave()) { experience.startPractice(true); return; }
+    }
     var titles = {
       leaderboard: "المتصدرون", friends: "الأصدقاء", reward: "المكافآت", gold: "البطاقات الذهبية",
-      create: "إنشاء جلسة", rooms: "قائمة الجلسات", clubs: "الديوانيات", chat: "دردشة"
+      create: "إنشاء جلسة", rooms: "قائمة الجلسات", clubs: "الجلسات", chat: "دردشة"
     };
     if (action === "play") play(false);
     else if (action === "resume") play(true);
     else if (action === "profile") profile();
     else if (action === "more") more();
+    else if (action === "settings") settings();
     else if (action === "rules") rules();
     else if (action === "about") about();
     else if (action === "mute") toggleMute();
@@ -487,28 +505,30 @@
       '<div class="kl-avatar-cards" aria-hidden="true">' + asset("card-back.png") + asset("card-back.png") + '</div><div class="kl-rank">جديد</div>' +
       '<button type="button" class="kl-profile-leaderboard" data-action="leaderboard">' + asset("leaderboard.png") + '<span>المتصدرون</span></button>' +
       '<p class="kl-friend-code" hidden><span>رمز الصداقة</span> <b dir="ltr"></b></p>' +
-      '<button type="button" class="kl-reward" data-action="reward">اربح' + asset("chest.png") + '</button>' +
+      '<button type="button" class="kl-reward" data-action="reward">مجاني' + asset("chest.png") + '</button>' +
       '<div class="kl-stat kl-stat-games" aria-label="المباريات: صفر">' + asset("card-back.png") + '<b>0</b><span class="kl-stat-label">مباريات</span></div>' +
       '<div class="kl-stat kl-stat-wins" aria-label="الانتصارات: صفر">' + asset("achievement.png") + '<b>0</b><span class="kl-stat-label">انتصارات</span></div>' +
-      '<div class="kl-stat kl-stat-gold" aria-label="البطاقات الذهبية: صفر">' + asset("gold-cards.png") + '<b>0</b></div>' +
-      '<button type="button" class="kl-add-gold" data-action="gold" aria-label="البطاقات الذهبية">' + asset("plus.png") + '</button>' +
+      '<div class="kl-stat kl-stat-gold" aria-label="كل التصاميم مجانية">' + asset("gold-cards.png") + '<b>∞</b></div>' +
+      '<button type="button" class="kl-add-gold" data-action="gold" aria-label="فتح التصاميم المجانية">' + asset("plus.png") + '</button>' +
       '<div class="kl-stat kl-stat-points" aria-label="النقاط: صفر">' + asset("points.png") + '<b>0</b></div>' +
       '<div class="kl-stat kl-stat-rank" aria-label="نقاط التصنيف: صفر">' + asset("rank-points.png") + '<b>0</b></div></section>' +
       '<div class="kl-controls-background" aria-hidden="true"></div>' + asset("play-recess.png", "kl-play-recess") +
       '<button type="button" class="kl-play" data-action="play"><span>العب بلوت</span></button>' +
+      (window.KammelnaUseBrowserTable !== false ? '<button type="button" class="kl-side-button kl-local" data-action="local"><span>تدريب<br>محلي</span></button><button type="button" class="kl-side-button kl-help" data-action="help"><span>طريقة<br>اللعب</span></button>' : '') +
       '<button type="button" class="kl-side-button kl-create-room" data-action="create"><span>إنشاء<br>جلسة</span></button>' +
       '<button type="button" class="kl-side-button kl-rooms" data-action="rooms"><span>قائمة<br>الجلسات</span></button>' +
       '<p class="kl-play-status" role="status" aria-live="polite"></p><button type="button" class="kl-resume" data-action="resume" hidden>متابعة اللعب</button>' +
-      '<button type="button" class="kl-wallpaper-shortcut" data-action="store"><img class="kl-wallpaper-thumbnail" alt="" draggable="false"><span class="kl-wallpaper-shortcut-copy"><strong>خلفيات الطاولة</strong><span class="kl-wallpaper-current"></span><span class="kl-wallpaper-shortcut-link">اختر خلفيتك من المتجر</span></span>' + asset("arrow-down.png", "kl-wallpaper-shortcut-arrow") + '</button>' +
+      '<button type="button" class="kl-wallpaper-shortcut" data-action="store"><img class="kl-wallpaper-thumbnail" alt="" draggable="false"><span class="kl-wallpaper-shortcut-copy"><strong>خلفيات الطاولة</strong><span class="kl-wallpaper-current"></span><span class="kl-wallpaper-shortcut-link">كل التصاميم مجانية دائماً</span></span>' + asset("arrow-down.png", "kl-wallpaper-shortcut-arrow") + '</button>' +
       '<div class="kl-nav-background" aria-hidden="true"></div><nav class="kl-bottom-nav" aria-label="التنقل الرئيسي">' +
       '<button type="button" class="kl-nav-button" data-action="store">' + asset("store.png") + '<span>المتجر</span></button>' +
-      '<button type="button" class="kl-nav-button" data-action="clubs">' + asset("clubs.png") + '<span>الديوانيات</span></button>' +
+      '<button type="button" class="kl-nav-button" data-action="clubs">' + asset("clubs.png") + '<span>الجلسات</span></button>' +
       '<button type="button" class="kl-nav-button kl-nav-home" data-action="home" aria-current="page">' + asset("home.png") + '<span>الرئيسية</span></button>' +
       '<button type="button" class="kl-nav-button" data-action="chat">' + asset("chat.png") + '<span>دردشة</span></button></nav>' +
       '<p class="kl-mode-note" role="status" aria-live="polite">لعب محلي</p></div></div>' +
       '<div class="kl-dialog-layer" hidden><section class="kl-dialog" role="dialog" aria-modal="true" aria-labelledby="kl-dialog-title"><button type="button" class="kl-dialog-close" aria-label="إغلاق">×</button><h2 id="kl-dialog-title" class="kl-dialog-title"></h2><div class="kl-dialog-body"></div><div class="kl-dialog-actions"></div></section></div>';
     root = document.createElement("section");
     root.id = "kammelna-lobby";
+    if (window.KammelnaUseBrowserTable !== false) root.classList.add("kl-enhanced");
     root.lang = "ar";
     root.dir = "rtl";
     root.setAttribute("aria-label", "القائمة الرئيسية لكملنا");

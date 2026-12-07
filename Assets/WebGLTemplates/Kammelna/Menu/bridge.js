@@ -34,7 +34,7 @@
       if (hasSaveHint) window.localStorage.setItem(SAVE_HINT_KEY, "1");
       else window.localStorage.removeItem(SAVE_HINT_KEY);
     } catch (_) { /* Same-session resume still works with storage disabled. */ }
-    callLobby("setResumeAvailable", hasSaveHint);
+    callLobby("setResumeAvailable", window.KammelnaUseBrowserTable && window.KammelnaTable ? window.KammelnaTable.hasSave() : hasSaveHint);
   }
 
   function showError(message) {
@@ -224,7 +224,7 @@
       await ensureNativeMenu();
       if (startedHere && !saveWarning) rememberSave(true);
       showHomeButton(false);
-      callLobby("setResumeAvailable", hasSaveHint);
+      callLobby("setResumeAvailable", window.KammelnaUseBrowserTable && window.KammelnaTable ? window.KammelnaTable.hasSave() : hasSaveHint);
       callLobby("show");
       pauseMenu();
       return true;
@@ -364,7 +364,7 @@
       if (failed) return;
       ready = true;
       callLobby("setReady", true);
-      callLobby("setResumeAvailable", hasSaveHint);
+      callLobby("setResumeAvailable", window.KammelnaUseBrowserTable && window.KammelnaTable ? window.KammelnaTable.hasSave() : hasSaveHint);
       pauseMenu();
       if (window.KammelnaOnline && window.KammelnaOnline.connect) window.KammelnaOnline.connect(api);
     });
@@ -375,6 +375,10 @@
     failed = true;
     ready = false;
     showHomeButton(false);
+    if (window.KammelnaUseBrowserTable && window.KammelnaTable) {
+      callLobby("setReady", true);
+      return;
+    }
     callLobby("setUnavailable", message || "تعذر تشغيل اللعبة في هذا المتصفح. أعد التحميل للمحاولة مجدداً.");
     callLobby("hide");
   }
