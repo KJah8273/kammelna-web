@@ -7,12 +7,18 @@
   layout now includes a 1024 × 768 iPad-sized viewport.
 - Added working tray controls for sound, help/chat, scores and settings. Legal
   bidding actions and card confirmation take the tray's action slot when needed.
-- Added distinct victory/loss styling, both teams' names and portraits, and
-  cumulative match scores to the result panel. Online turn rings use the real
+- Recovered nine original victory/loss sprites from the supplied Unity export,
+  with atlas hashes and prefab provenance. The final result uses the original
+  gold/red score ribbon, stacked team panels and a full-screen blurred backdrop.
+- Added both teams' names and portraits and cumulative match scores to the result
+  panel. Online turn rings use the real
   server deadline; practice retains its untimed turns.
 - Recover up to two explicit temporary authentication failures while retaining
   the saved identity. Expired credentials and uncertain anonymous network
   failures are still reported without creating a replacement guest.
+- Fixed card taps moving away from the contact point because generic button
+  press styling overrode the fanned-card transform. Touch selection keeps the
+  card stable; mouse hover retains its preview lift.
 - Expanded the real browser gates with exposed card touch regions, desktop and
   tablet sidebar checks, all five result-panel sizes and narrowly verified
   authentication recovery. HTTP failures remain recorded in the evidence.
@@ -45,8 +51,8 @@
 
 The browser evidence uses Chrome/SwiftShader and CI-hosted release files with
 the real Unity backend. A complete online match and physical iPad/Safari play
-remain unverified. A fresh check in the user's connected Brave browser could
-not run in this continuation because that browser connection was unavailable.
+remain unverified. At that checkpoint, a fresh check in the user's connected Brave browser could
+not run because the browser connection was unavailable.
 The 26 pinned build-time sprite metadata exceptions remain documented in the
 [build/import record](BuildReports/cloud-build-2.md).
 

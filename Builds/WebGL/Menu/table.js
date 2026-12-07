@@ -354,7 +354,8 @@
     refs.tableControls.append(refs.chat, refs.sound, button("النتيجة", "scores", "kt-small"), button("إعدادات", "settings", "kt-small", "icon-settings.png"));
     refs.toast = el("p", "kt-toast"); refs.toast.hidden = true; refs.toast.setAttribute("role", "status");
     refs.round = el("section", "kt-round-result"); refs.round.hidden = true; refs.round.setAttribute("aria-label", "نتيجة التوزيعة");
-    board.append(refs.score, refs.contract, refs.turn, refs.actions, refs.hand, refs.handHint, refs.confirm, refs.tableControls, refs.round);
+    refs.resultLayer = el("div", "kt-result-layer"); refs.resultLayer.hidden = true; refs.resultLayer.appendChild(refs.round);
+    board.append(refs.score, refs.contract, refs.turn, refs.actions, refs.hand, refs.handHint, refs.confirm, refs.tableControls);
     var sidebar = el("aside", "kt-sidebar"); sidebar.setAttribute("aria-label", "لوحة الجلسة");
     var sideControls = el("div", "kt-side-controls");
     sideControls.append(button("الرئيسية", "home", "kt-small kt-home", "icon-home.png"), button("مساعدة", "help", "kt-small"), button("الصوت", "mute", "kt-small", "icon-sound.png"), button("إعدادات", "settings", "kt-small", "icon-settings.png"));
@@ -372,7 +373,7 @@
     sidebar.append(sideControls, refs.sideMode, refs.sideRound, sideScore, refs.sideContract, refs.sideStatus, refs.sideLog, refs.sideChat);
     announcer = el("div", "kt-sr-only"); announcer.setAttribute("role", "status"); announcer.setAttribute("aria-live", "polite");
     modal = el("div", "kt-modal-layer"); modal.hidden = true;
-    stage.append(refs.background, refs.veil, header, sidebar, board, refs.toast, announcer, modal); root.appendChild(stage); document.body.appendChild(root);
+    stage.append(refs.background, refs.veil, header, sidebar, board, refs.resultLayer, refs.toast, announcer, modal); root.appendChild(stage); document.body.appendChild(root);
     root.addEventListener("pointerdown", function () { audioUnlocked = true; syncMusic(); }, { passive: true });
     window.addEventListener("pointerdown", function () { audioUnlocked = true; syncMusic(); }, { once: true, passive: true });
     root.addEventListener("click", function (event) {
@@ -608,16 +609,24 @@
   function renderRound() {
     var showResult = game.phase === "roundEnd";
     refs.round.hidden = !showResult;
+    refs.resultLayer.hidden = !showResult;
     if (!showResult) return;
     var result = game.result || {}, key = JSON.stringify([mode, mode === "practice" ? practiceId : room && room.matchId,
       game.version, pending, localSeat, prefs.avatarUrl, players.map(function (player) { return player.name; })]);
     if (refs.round.dataset.key === key) return; refs.round.dataset.key = key; refs.round.replaceChildren();
-    var won = game.winner >= 0, title = won ? game.winner === ownTeam() ? "مبروك الفوز!" : "حظاً أوفر" : "نتيجة التوزيعة " + game.handNumber;
+    var won = game.winner >= 0, title = won ? game.winner === ownTeam() ? "مبروك الفوز!" : "خسرت القهوة" : "نتيجة التوزيعة " + game.handNumber;
     var winningTeam = won ? game.winner : result.wins;
     refs.round.dataset.outcome = winningTeam === ownTeam() ? "win" : winningTeam === 1 - ownTeam() ? "loss" : "draw";
     refs.round.dataset.finished = String(won);
+    refs.resultLayer.dataset.finished = String(won);
     refs.round.setAttribute("aria-label", won ? "نتيجة المباراة" : "نتيجة التوزيعة");
-    refs.round.append(el("h2", "kt-result-banner", title), el("p", "kt-result-reason", result.reason || "انتهت التوزيعة"));
+    var banner = el("header", "kt-result-banner"); banner.appendChild(el("h2", "kt-result-heading", title));
+    if (won) {
+      var bannerScores = el("div", "kt-result-banner-scores");
+      bannerScores.append(el("strong", "", game.score[ownTeam()]), el("small", "", "النتيجة"), el("strong", "", game.score[1 - ownTeam()]));
+      banner.appendChild(bannerScores);
+    }
+    refs.round.append(banner, el("p", "kt-result-reason", result.reason || "انتهت التوزيعة"));
     if (won) {
       var teams = el("div", "kt-result-teams");
       [ownTeam(), 1 - ownTeam()].forEach(function (team) {

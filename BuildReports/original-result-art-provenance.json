@@ -1,0 +1,468 @@
+{
+  "sourceArchive": "export-pristine.zip",
+  "sourceArchiveBytes": 251205434,
+  "sourceArchiveSha256": "5274c846faf388d34e63bebabc3c615618579cc1e2b4af4e76af6a2df2155a42",
+  "method": "Unchanged source atlas pixels extracted at serialized sprite rectangles; fractional pixel edges rounded to nearest integer. No source code executed. Preview thumbnails are resized only in contact sheet.",
+  "assets": [
+    {
+      "name": "congrats_3_0",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/congrats_3_0.asset",
+      "sourceSpriteSha256": "1876e97a3e4194d33ba3eb82a8116fa8c25342f460a46e5d3ddc5b714481152e",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (24)-a601d71b_0.png",
+      "atlasSha256": "c010ed17ceabe19f7b18d0161b8b7299ee65b3f2e40fa19814ff2a13eead455f",
+      "textureRectLowerLeft": [
+        0.0,
+        0.0,
+        2048.0,
+        1090.0
+      ],
+      "pixelCropBoxTopLeft": [
+        0,
+        3006,
+        2048,
+        4096
+      ],
+      "size": [
+        2048,
+        1090
+      ],
+      "settingsRaw": 67,
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pngSha256": "d7a4f604bc76134beaf71017790d2828979923722650ba0ec28723938ea0405e",
+      "rgbaPixelSha256": "465d8577ffc0019c770c603c699d2ec1f7c3966103b322a9faffd5194cc34e06",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Winner Score/Congrats",
+          "sprite": "Sprite/congrats_3_0.asset",
+          "component": "114242663538747681"
+        }
+      ],
+      "output": "assets/table/result/congrats.png"
+    },
+    {
+      "name": "gold_panel_0",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/gold_panel_0.asset",
+      "sourceSpriteSha256": "a6c075543bee4b3db09526a41e705d7ed5dff7ceee471122715df980f96ce75d",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (24)-a601d71b_0.png",
+      "atlasSha256": "c010ed17ceabe19f7b18d0161b8b7299ee65b3f2e40fa19814ff2a13eead455f",
+      "textureRectLowerLeft": [
+        0.0,
+        1097.0,
+        2048.0,
+        626.0
+      ],
+      "pixelCropBoxTopLeft": [
+        0,
+        2373,
+        2048,
+        2999
+      ],
+      "size": [
+        2048,
+        626
+      ],
+      "settingsRaw": 67,
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pngSha256": "06c3dce32dbc8cce593f04a0841312e3dbac1ca2d5b0d013a35e560f155887f9",
+      "rgbaPixelSha256": "d4190cb1b7748f8af006433251b57b60f8111a516131f46c052d1da12adfa78a",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Winner Score/Score",
+          "sprite": "Sprite/gold_panel_0.asset",
+          "component": "114945116736992106"
+        }
+      ],
+      "output": "assets/table/result/gold-score-panel.png"
+    },
+    {
+      "name": "lose_panel",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/lose_panel.asset",
+      "sourceSpriteSha256": "ea7183b28cbf52be7d62decb25f8e3bb0c7fdb1f845f2d10a5ac28c824540657",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-0-2048x2048-ETC2-Multiple Bundles (24) 1-fa4e3e4a.png",
+      "atlasSha256": "9c934a04d1f09bac63e5488171505e641d025a46d6180156bbb5b093ef2e08ae",
+      "textureRectLowerLeft": [
+        867.0,
+        1121.0,
+        456.0,
+        133.0
+      ],
+      "pixelCropBoxTopLeft": [
+        867,
+        794,
+        1323,
+        927
+      ],
+      "size": [
+        456,
+        133
+      ],
+      "settingsRaw": 67,
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pngSha256": "937be73ccfbecaf4f55c8b7b9ebfdddf22a8902a12327dbe0c704294f287c34e",
+      "rgbaPixelSha256": "5db631ade533b5ee458d5b2b61565d0e47333ce48dbdec2e95f6d3d2845db6eb",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Loser Score/label",
+          "sprite": "Sprite/lose_panel.asset",
+          "component": "114113058623911109"
+        }
+      ],
+      "output": "assets/table/result/loss-panel.png"
+    },
+    {
+      "name": "brown_alpha_deep_4",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/brown_alpha_deep_4.asset",
+      "sourceSpriteSha256": "d66ca5e367c226369ef7afd97e94adcafed6c2ec9a7ab647b9e0001de3c89db7",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-0-4096x2048-ETC2-Multiple Bundles (26)-b9bc7e26.png",
+      "atlasSha256": "d4654bb266ef8887f6bdc28a0295eb691696d9d49d52761bbe12ef1a9e364c2a",
+      "textureRectLowerLeft": [
+        999.0,
+        1605.0,
+        245.0,
+        72.0
+      ],
+      "pixelCropBoxTopLeft": [
+        999,
+        371,
+        1244,
+        443
+      ],
+      "size": [
+        245,
+        72
+      ],
+      "settingsRaw": 67,
+      "borderLeftBottomRightTop": [
+        44.0,
+        32.0,
+        44.0,
+        29.0
+      ],
+      "pngSha256": "a5f08e0add7a6e49ea055f6ef4f43d589a87c047110a5dc51ecd10bf07ef948c",
+      "rgbaPixelSha256": "f47d5a3aee6995663daf8d019caeade96395886e4faab103697acc66c3393f98",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Loser Score/label/Score/Score team 1",
+          "sprite": "Sprite/brown_alpha_deep_4.asset",
+          "component": "114622148826577841"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Loser Score/label/Score/Score team 2",
+          "sprite": "Sprite/brown_alpha_deep_4.asset",
+          "component": "114856833066381742"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Winner Score/Score/Score team 1",
+          "sprite": "Sprite/brown_alpha_deep_4.asset",
+          "component": "114795546192386083"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Winner Score/Score/Score team 2",
+          "sprite": "Sprite/brown_alpha_deep_4.asset",
+          "component": "114954046000416270"
+        }
+      ],
+      "output": "assets/table/result/score-well.png"
+    },
+    {
+      "name": "zats_heart_spade_0",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/zats_heart_spade_0.asset",
+      "sourceSpriteSha256": "bd74c2979e00d79e87744217149cc95a1a059e42973b607b4fc1065940a0b6c8",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-1-4096x4096-ETC2-Multiple Bundles (24)-a601d71b_0.png",
+      "atlasSha256": "388e9da360e1f1216a744b35f6a08b9a46085c6143928aee0872123bf59034dd",
+      "textureRectLowerLeft": [
+        1197.0,
+        0.0,
+        908.0,
+        615.9239
+      ],
+      "pixelCropBoxTopLeft": [
+        1197,
+        3480,
+        2105,
+        4096
+      ],
+      "size": [
+        908,
+        616
+      ],
+      "settingsRaw": 67,
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pngSha256": "acfbbf903576c6455475aaaf2dc13aef89de55f145e2904ea78338fd00eec75c",
+      "rgbaPixelSha256": "b5b62d3d67fdb4cbd42b4535ddc3f2c612318d9ebe4828f4236f1beb386bf114",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Winner Score/Zat/Zat right",
+          "sprite": "Sprite/zats_heart_spade_0.asset",
+          "component": "114767077347115439"
+        }
+      ],
+      "output": "assets/table/result/suits-right.png"
+    },
+    {
+      "name": "zats_diamond_club_0",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/zats_diamond_club_0.asset",
+      "sourceSpriteSha256": "46b5285672e9d347e57446977b0f474390b74133f3c2f9dd64a64a7f1aa22703",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-1-4096x4096-ETC2-Multiple Bundles (24)-a601d71b_0.png",
+      "atlasSha256": "388e9da360e1f1216a744b35f6a08b9a46085c6143928aee0872123bf59034dd",
+      "textureRectLowerLeft": [
+        0.0,
+        725.0,
+        992.0,
+        693.9239
+      ],
+      "pixelCropBoxTopLeft": [
+        0,
+        2677,
+        992,
+        3371
+      ],
+      "size": [
+        992,
+        694
+      ],
+      "settingsRaw": 67,
+      "borderLeftBottomRightTop": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pngSha256": "9559181842ebbe26951c55ba0a8f634a920fe51c7f3a7182a1c3ae3f2e4cb604",
+      "rgbaPixelSha256": "c78f18a2ade145f0497465625d69cfd586332cf69eeb1a4633580bf9e2e55c11",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Congrats section/Winner Score/Zat/Zat left",
+          "sprite": "Sprite/zats_diamond_club_0.asset",
+          "component": "114547222179839466"
+        }
+      ],
+      "output": "assets/table/result/suits-left.png"
+    },
+    {
+      "name": "white_deep_14pt",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/white_deep_14pt.asset",
+      "sourceSpriteSha256": "0a1820703170329565b78978492e22953648bc9014f4a38be6c726e5088f8cdf",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-0-4096x4096-ETC2-Multiple Bundles (13)-f2fb1466.png",
+      "atlasSha256": "b468c53723d51c1557b01004b727d06432d457a5351fa8428b01cde3a57956df",
+      "textureRectLowerLeft": [
+        3144.0,
+        0.0,
+        945.0,
+        945.0
+      ],
+      "pixelCropBoxTopLeft": [
+        3144,
+        3151,
+        4089,
+        4096
+      ],
+      "size": [
+        945,
+        945
+      ],
+      "settingsRaw": 3,
+      "borderLeftBottomRightTop": [
+        50.0,
+        59.0,
+        50.0,
+        44.0
+      ],
+      "pngSha256": "27cbb9ccc47eeea80a354faa9aaca5e71718090cadf649d3e0da6d560a5637ab",
+      "rgbaPixelSha256": "2757f11cac5a101b1d763a1be434d6191b1fa250cd8f9e6a690e553e4aae01a0",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Player Criteria/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114845666568172818"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Watcher view/Background Us",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114692879205857874"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Watcher view/Background Them",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114359389490549736"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Friendly room cover/Inner section",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114429841085637066"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Highlights&Statistics/Highlights/GameObject/Highlights Item 1/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114476108080979323"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Highlights&Statistics/Highlights/GameObject/Highlights Item 2/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114748647350178904"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Highlights&Statistics/Highlights/GameObject/Highlights Item 3/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114048451755060951"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Achievements/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114464699341092485"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Statistics Popup/Content/Container/Statistics section/Scroll View/Viewport/Items Container/Statistic Strip/Details/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114075375106187003"
+        },
+        {
+          "object": "End Game Popup - Baloot/Pay To Skip Ad Popup/Popup/Main view/Subscribe/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114427787752112280"
+        },
+        {
+          "object": "End Game Popup - Baloot/Pay To Skip Ad Popup/Popup/Main view/Pay to Skip Ads/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114660486819155654"
+        },
+        {
+          "object": "End Game Popup - Baloot/Pay To Skip Ad Popup/Popup/Main view/Watch Ad/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114452828323872833"
+        },
+        {
+          "object": "End Game Popup - Baloot/Pay To Skip Ad Popup/Popup/No Aces View/Play Mini Game/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114517995961461009"
+        },
+        {
+          "object": "End Game Popup - Baloot/Pay To Skip Ad Popup/Popup/No Aces View/Buy Golden Cards/Background",
+          "sprite": "Sprite/white_deep_14pt.asset",
+          "component": "114471877887888750"
+        }
+      ],
+      "output": "assets/table/result/team-panel.png"
+    },
+    {
+      "name": "white_15pt_panel",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/white_15pt_panel.asset",
+      "sourceSpriteSha256": "09e1fb239c18fc9b467b593038390fe604bc3ddeaf845cd48a863845d3350d76",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-0-2048x4096-ETC2-Multiple Bundles (17)-200bd358.png",
+      "atlasSha256": "74317e30bbf7b6d08f71ff124a402b179c9b08b7830d7cbd1979d641b4984d1e",
+      "textureRectLowerLeft": [
+        0.0,
+        0.0,
+        922.0,
+        922.0
+      ],
+      "pixelCropBoxTopLeft": [
+        0,
+        3174,
+        922,
+        4096
+      ],
+      "size": [
+        922,
+        922
+      ],
+      "settingsRaw": 3,
+      "borderLeftBottomRightTop": [
+        80.0,
+        80.0,
+        80.0,
+        80.0
+      ],
+      "pngSha256": "20e10bbdc32b1c64653692449ea3ecfc1f846257ab1ac24889713f16ec1f5699",
+      "rgbaPixelSha256": "cb3657840f235c046b6e6be8415fd884c5baa7e49f86b8e7c558315ad63ec6df",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section",
+          "sprite": "Sprite/white_15pt_panel.asset",
+          "component": "114577227825340609"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Body section/Friendly room cover",
+          "sprite": "Sprite/white_15pt_panel.asset",
+          "component": "114147432533205591"
+        },
+        {
+          "object": "End Game Popup - Baloot/Content/Statistics Popup/Content/Container/Statistics section",
+          "sprite": "Sprite/white_15pt_panel.asset",
+          "component": "114642145937912191"
+        }
+      ],
+      "output": "assets/table/result/body-panel.png"
+    },
+    {
+      "name": "grey_extruding_bottom_panel",
+      "sourceSprite": "export-pristine/ExportedProject/Assets/Sprite/grey_extruding_bottom_panel.asset",
+      "sourceSpriteSha256": "e50fc35dbf0f52e844f49eb5d26290fea5b891cd4bbadd97a7b2f0884b9ae5ca",
+      "atlas": "export-pristine/ExportedProject/Assets/Texture2D/sactx-0-4096x4096-ETC2-Friendly Challenge_Game Popups-654d5d9d.png",
+      "atlasSha256": "fa14eb263561ca01e39b3575ab0a11fbe5d5535e2db40ff4caef547243cfad13",
+      "textureRectLowerLeft": [
+        0.0,
+        1730.013,
+        873.0,
+        422.9871
+      ],
+      "pixelCropBoxTopLeft": [
+        0,
+        1943,
+        873,
+        2366
+      ],
+      "size": [
+        873,
+        423
+      ],
+      "settingsRaw": 67,
+      "borderLeftBottomRightTop": [
+        400.0,
+        174.98709,
+        400.0,
+        175.0
+      ],
+      "pngSha256": "d683dff87d4bfd663c02d1579119571daf4948a1dc8f1401293d9c2c3c681f2f",
+      "rgbaPixelSha256": "23be1964372b104f7dd17f603c714d9628a48dce65bb1379a843954d683b5742",
+      "prefabReferences": [
+        {
+          "object": "End Game Popup - Baloot/Content/Player/New Main container/Mask Points/Mask Buttons/Buttons section",
+          "sprite": "Sprite/grey_extruding_bottom_panel.asset",
+          "component": "114408501777709171"
+        }
+      ],
+      "output": "assets/table/result/footer-panel.png"
+    }
+  ],
+  "localization": {
+    "source": "export-pristine/ExportedProject/Assets/Resources/language/LocalizationText.txt",
+    "sha256": "9a1aff68bdc1a4c2a0e9373977a4e47314c698c537c15234bf5d44c010eed80c",
+    "keys": {
+      "Lost Game": "<EN>Lost Game</EN>\n            <AR>\n                <Default>خسرت اللعبة</Default>\n                <Baloot>خسرت القهوة</Baloot>\n                <Tarneeb>خسرت الصكة</Tarneeb>\n            </AR>",
+      "Lost Tournament Game": "<EN>Lost Tournament Game</EN>\n            <AR>\n                <Default>حظ أوفر</Default>\n            </AR>",
+      "The Score": "<EN>The Score</EN>\n            <AR>النتيجة</AR>"
+    }
+  },
+  "browserIntegration": "Exact recovered atlas crops; no Unity Resources or native build inputs were modified."
+}

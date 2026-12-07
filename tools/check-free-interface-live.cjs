@@ -19,7 +19,7 @@ const report = {
   startedAtUtc: new Date().toISOString(), passed: false,
   scope: "Default browser interface and actual local Baloot table: settings, free cosmetics, profile editing, persistence, phone/tablet portrait/landscape viewport rotation, touch controls, legal actions, local match and native-free startup. Chromium viewport checks; no physical iPhone/iPad or Safari claim, real account, online room or ranked match.",
   chromiumSandbox: true, browserDownloaded: false, steps: [], screenshots: [],
-  pageErrors: [], httpErrors: [], failedRequests: [], externalRequests: [], nativeRequests: [], console: []
+  pageErrors: [], httpErrors: [], failedRequests: [], externalRequests: [], nativeRequests: [], console: [], touchSelections: []
 };
 let browser, server, page, context, noWebglContext;
 
@@ -377,8 +377,44 @@ async function verifyResponsiveViewports() {
     }
     assert.match(framing.trayImage, /table\/ui\/tray\.png/, name + ": recovered bottom tray artwork is missing");
     const chosen = cards.find(card => card.card === legalCard.card); assert.ok(chosen?.exposed);
-    await page.touchscreen.tap(chosen.exposed.x, chosen.exposed.y);
-    await page.locator('[data-kt-action="cancel-card"]').waitFor({ state: "visible" });
+    const touch = { viewport: name, card: legalCard.card, point: chosen.exposed, patch: chosen.touchPatch };
+    report.touchSelections.push(touch);
+    touch.before = await page.evaluate(({ x, y, card }) => {
+      const hit = document.elementFromPoint(x, y), target = Array.from(document.querySelectorAll(".kt-hand-card")).find(node => node.dataset.card === card);
+      const events = [], types = ["pointerover", "pointerdown", "pointerup", "touchstart", "touchend", "mouseover", "mousedown", "mouseup", "click"];
+      const record = event => {
+        const control = event.target.closest?.("[data-kt-action]");
+        events.push({ type: event.type, pointerType: event.pointerType || null, target: event.target.tagName,
+          card: control?.dataset.card || null, action: control?.dataset.ktAction || null,
+          x: event.clientX, y: event.clientY,
+          intendedCardTransform: target && getComputedStyle(target).transform,
+          intendedCardActive: target?.matches(":active"), intendedCardHovered: target?.matches(":hover") });
+      };
+      for (const type of types) document.addEventListener(type, record, { capture: true, passive: true });
+      window.__kammelnaTouchProbe = { events, types, record };
+      return { hitCard: hit?.closest(".kt-hand-card")?.dataset.card || null, disabled: target?.disabled,
+        transform: target && getComputedStyle(target).transform, hovered: target?.matches(":hover"),
+        hoverCapable: matchMedia("(hover: hover) and (pointer: fine)").matches,
+        confirmEnabled: window.KammelnaPreferences.get().play.confirm, version: window.KammelnaTable.getSnapshot().game.version };
+    }, { ...chosen.exposed, card: legalCard.card });
+    try {
+      assert.equal(touch.before.hitCard, legalCard.card, name + ": measured card target changed before touch");
+      assert.equal(touch.before.disabled, false, name + ": selected test card is not enabled");
+      assert.equal(touch.before.confirmEnabled, true);
+      await page.touchscreen.tap(chosen.exposed.x, chosen.exposed.y);
+      await page.locator('[data-kt-action="cancel-card"]').waitFor({ state: "visible" });
+    } finally {
+      touch.after = await page.evaluate(({ x, y }) => {
+        const probe = window.__kammelnaTouchProbe;
+        if (probe) for (const type of probe.types) document.removeEventListener(type, probe.record, { capture: true });
+        const snapshot = window.KammelnaTable.getSnapshot(), hit = document.elementFromPoint(x, y);
+        const result = { events: probe?.events || [], hitCard: hit?.closest(".kt-hand-card")?.dataset.card || null,
+          selectedCard: document.querySelector(".kt-card-selected")?.dataset.card || null,
+          confirmationHidden: document.querySelector(".kt-confirm-card").hidden,
+          version: snapshot.game.version, turn: snapshot.game.turn, cards: snapshot.game.hand.length };
+        delete window.__kammelnaTouchProbe; return result;
+      }, chosen.exposed);
+    }
     await sameLiveHand(baseline, name + " card selection");
     assert.equal(await page.locator(".kt-table-controls").isVisible(), false, "Card confirmation must replace the normal bottom controls");
     await controlBounds(".kt-confirm-card button", name + " confirmation");

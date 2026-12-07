@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "browser-shell-overlay",
-  "packagedAtUtc": "2026-12-07T17:15:42.277394Z",
+  "packagedAtUtc": "2026-12-07T17:29:46.019863Z",
   "nativeBuildReused": true,
   "unityRebuiltThisRelease": false,
   "nativeExport": {
@@ -581,6 +581,15 @@
     "Menu/assets/table/cards/sk.png",
     "Menu/assets/table/cards/sq.png",
     "Menu/assets/table/provenance.json",
+    "Menu/assets/table/result/body-panel.png",
+    "Menu/assets/table/result/congrats.png",
+    "Menu/assets/table/result/footer-panel.png",
+    "Menu/assets/table/result/gold-score-panel.png",
+    "Menu/assets/table/result/loss-panel.png",
+    "Menu/assets/table/result/score-well.png",
+    "Menu/assets/table/result/suits-left.png",
+    "Menu/assets/table/result/suits-right.png",
+    "Menu/assets/table/result/team-panel.png",
     "Menu/assets/table/ui/avatar-frame.png",
     "Menu/assets/table/ui/avatar-holder.png",
     "Menu/assets/table/ui/bubble.png",
@@ -6285,6 +6294,87 @@
       "transform": "identity"
     },
     {
+      "path": "Menu/assets/table/result/body-panel.png",
+      "sizeBytes": 8341,
+      "sha256": "20e10bbdc32b1c64653692449ea3ecfc1f846257ab1ac24889713f16ec1f5699",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/body-panel.png",
+      "sourceSizeBytes": 8341,
+      "sourceSha256": "20e10bbdc32b1c64653692449ea3ecfc1f846257ab1ac24889713f16ec1f5699",
+      "transform": "identity"
+    },
+    {
+      "path": "Menu/assets/table/result/congrats.png",
+      "sizeBytes": 708056,
+      "sha256": "d7a4f604bc76134beaf71017790d2828979923722650ba0ec28723938ea0405e",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/congrats.png",
+      "sourceSizeBytes": 708056,
+      "sourceSha256": "d7a4f604bc76134beaf71017790d2828979923722650ba0ec28723938ea0405e",
+      "transform": "identity"
+    },
+    {
+      "path": "Menu/assets/table/result/footer-panel.png",
+      "sizeBytes": 93898,
+      "sha256": "d683dff87d4bfd663c02d1579119571daf4948a1dc8f1401293d9c2c3c681f2f",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/footer-panel.png",
+      "sourceSizeBytes": 93898,
+      "sourceSha256": "d683dff87d4bfd663c02d1579119571daf4948a1dc8f1401293d9c2c3c681f2f",
+      "transform": "identity"
+    },
+    {
+      "path": "Menu/assets/table/result/gold-score-panel.png",
+      "sizeBytes": 425481,
+      "sha256": "06c3dce32dbc8cce593f04a0841312e3dbac1ca2d5b0d013a35e560f155887f9",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/gold-score-panel.png",
+      "sourceSizeBytes": 425481,
+      "sourceSha256": "06c3dce32dbc8cce593f04a0841312e3dbac1ca2d5b0d013a35e560f155887f9",
+      "transform": "identity"
+    },
+    {
+      "path": "Menu/assets/table/result/loss-panel.png",
+      "sizeBytes": 23454,
+      "sha256": "937be73ccfbecaf4f55c8b7b9ebfdddf22a8902a12327dbe0c704294f287c34e",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/loss-panel.png",
+      "sourceSizeBytes": 23454,
+      "sourceSha256": "937be73ccfbecaf4f55c8b7b9ebfdddf22a8902a12327dbe0c704294f287c34e",
+      "transform": "identity"
+    },
+    {
+      "path": "Menu/assets/table/result/score-well.png",
+      "sizeBytes": 7152,
+      "sha256": "a5f08e0add7a6e49ea055f6ef4f43d589a87c047110a5dc51ecd10bf07ef948c",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/score-well.png",
+      "sourceSizeBytes": 7152,
+      "sourceSha256": "a5f08e0add7a6e49ea055f6ef4f43d589a87c047110a5dc51ecd10bf07ef948c",
+      "transform": "identity"
+    },
+    {
+      "path": "Menu/assets/table/result/suits-left.png",
+      "sizeBytes": 191123,
+      "sha256": "9559181842ebbe26951c55ba0a8f634a920fe51c7f3a7182a1c3ae3f2e4cb604",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/suits-left.png",
+      "sourceSizeBytes": 191123,
+      "sourceSha256": "9559181842ebbe26951c55ba0a8f634a920fe51c7f3a7182a1c3ae3f2e4cb604",
+      "transform": "identity"
+    },
+    {
+      "path": "Menu/assets/table/result/suits-right.png",
+      "sizeBytes": 175943,
+      "sha256": "acfbbf903576c6455475aaaf2dc13aef89de55f145e2904ea78338fd00eec75c",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/suits-right.png",
+      "sourceSizeBytes": 175943,
+      "sourceSha256": "acfbbf903576c6455475aaaf2dc13aef89de55f145e2904ea78338fd00eec75c",
+      "transform": "identity"
+    },
+    {
+      "path": "Menu/assets/table/result/team-panel.png",
+      "sizeBytes": 13503,
+      "sha256": "27cbb9ccc47eeea80a354faa9aaca5e71718090cadf649d3e0da6d560a5637ab",
+      "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/assets/table/result/team-panel.png",
+      "sourceSizeBytes": 13503,
+      "sourceSha256": "27cbb9ccc47eeea80a354faa9aaca5e71718090cadf649d3e0da6d560a5637ab",
+      "transform": "identity"
+    },
+    {
       "path": "Menu/assets/table/ui/avatar-frame.png",
       "sizeBytes": 18907,
       "sha256": "7dbc60246ea8f25683e7320a05bf5d5a6dbef7810e88a0c183cf6aeb1e7a8cc8",
@@ -6745,29 +6835,29 @@
     },
     {
       "path": "Menu/table.css",
-      "sizeBytes": 33806,
-      "sha256": "2dd86cfed2d150ec2e404d061831cb9df952fcfe29f20394a70265b5a351f6f2",
+      "sizeBytes": 39109,
+      "sha256": "6523392268db826469df21b0e09efe1391d14316c2af083264b426a7b1af0b22",
       "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/table.css",
-      "sourceSizeBytes": 33806,
-      "sourceSha256": "2dd86cfed2d150ec2e404d061831cb9df952fcfe29f20394a70265b5a351f6f2",
+      "sourceSizeBytes": 39109,
+      "sourceSha256": "6523392268db826469df21b0e09efe1391d14316c2af083264b426a7b1af0b22",
       "transform": "identity"
     },
     {
       "path": "Menu/table.js",
-      "sizeBytes": 65702,
-      "sha256": "82c14fc33fee0900753ae8ec7bda226e529e532658e82a57bf42a3f147431579",
+      "sizeBytes": 66287,
+      "sha256": "ae6c28aacee9af5921fa5e8b915a0cb7b9759417c8945b0834914b378ff32a28",
       "sourcePath": "Assets/WebGLTemplates/Kammelna/Menu/table.js",
-      "sourceSizeBytes": 65702,
-      "sourceSha256": "82c14fc33fee0900753ae8ec7bda226e529e532658e82a57bf42a3f147431579",
+      "sourceSizeBytes": 66287,
+      "sourceSha256": "ae6c28aacee9af5921fa5e8b915a0cb7b9759417c8945b0834914b378ff32a28",
       "transform": "identity"
     },
     {
       "path": "index.html",
       "sizeBytes": 16872,
-      "sha256": "30357d505544a7303e5e022ab34719e02643452169a6790e59b60dcc826417e9",
+      "sha256": "c2ffadc8194650e0464c18fbc0639ad1a3f603d7a3bc74a3987819acc563cb26",
       "sourcePath": "Assets/WebGLTemplates/Kammelna/index.html",
       "sourceSizeBytes": 17070,
-      "sourceSha256": "19b5eeec3025e6da30da9046ab6b4e860c0536148027f0f0e5be2521caa95084",
+      "sourceSha256": "86f5266b467abedc58c7ff59610a3fee0bc1b1a0962d60ea0d99247320a4cc47",
       "transform": "unity-template-v1"
     }
   ],

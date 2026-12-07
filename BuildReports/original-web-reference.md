@@ -44,12 +44,21 @@ proportions, not measurements of a physical phone or tablet. The port keeps the
 player's selected recovered wallpaper and card design while adapting those
 proportions to available space.
 
+A later spectator view reached a completed original match at **171–46**. The
+finished screen used a floating gold congratulation/score banner over a blurred
+full-screen table, two stacked light team panels with player portraits, a
+highlighted winning row, an additional statistics area and replay/leave/save
+controls. The reconstructed result binds its displayed scores and team members
+to the completed local or online match; it does not fabricate the original
+service's achievement badges or claim that its full replay system is restored.
+
 ## Verification boundary
 
-This review did not finish a reference-site match and therefore does not claim
-to have observed its final victory screen or established complete rules,
-animation, account or service parity. The port's own complete matches, scoring,
-results, persistence and online presentation are verified separately.
+The review observed a completed original match as a spectator; the directly
+played friendly reference session did not finish. These observations establish
+the visible table and victory-screen structure, not complete rules, animation,
+account or service parity. The port's own complete matches, scoring, results,
+persistence and online presentation are verified separately.
 
 The official browser exposes newer store previews that are absent from the
 provided local bundles. Direct asset requests were rejected by a Cloudflare
