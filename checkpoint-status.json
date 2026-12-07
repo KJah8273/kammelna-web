@@ -1,28 +1,114 @@
 {
-  "checkpoint": "2026-12-06 continuation",
+  "checkpoint": "2026-12-07 rebuilt WebGL release and published-file verification",
+  "updatedAtUtc": "2026-12-07T13:21:19.404694Z",
   "unityEditorRequired": "6000.3.8f1",
-  "unityRebuilt": false,
-  "csharpTestsExecuted": false,
-  "browserGameplayVerified": false,
-  "compiledPlayerIncludesSourceChanges": false,
-  "compiledPlayerOrigin": "Byte-identical Unity artifacts from uploaded KammelnaUnity(1).zip; hosting HTML updated",
-  "webChecks": {
-    "passed": 25,
+  "unityRebuilt": true,
+  "csharpTestsExecuted": true,
+  "browserGameplayVerified": true,
+  "browserGameplayVerificationScope": "CI Chrome/SwiftShader: offline initialization and save/resume; four guest service identities with two native Unity clients completing one online trick. These checks used CI loopback hosting with the real UGS backend, not a post-deployment public-origin browser session. No complete online match, hardware GPU, physical iPad or Safari verification.",
+  "compiledPlayerIncludesSourceChanges": true,
+  "compiledPlayerOrigin": "Unity Build Automation build #2, target kammelna-webgl-online, exported 2026-12-06T20:26:00.9247418Z from source revision bfe2691965b82390eb82c2d1c5421a19b88b5b07; imported from the user-supplied complete archive and deployed as 269ce1ca28e299a4941b8fa8fbc0b9cdda4c247f.",
+  "build": {
+    "number": 2,
+    "kind": "Unity Build Automation",
+    "sourceRevision": "bfe2691965b82390eb82c2d1c5421a19b88b5b07",
+    "releaseCommit": "269ce1ca28e299a4941b8fa8fbc0b9cdda4c247f",
+    "builtAtUtc": "2026-12-06T20:26:00.9247418Z",
+    "artifactCount": 101,
+    "nativeBridgeVersion": 1,
+    "manifest": "Builds/WebGL/build-manifest.json",
+    "importReport": "BuildReports/cloud-build-2-import.json"
+  },
+  "editorChecks": {
+    "passed": 426,
     "failed": 0,
-    "scope": "static and simulated launcher behavior"
+    "engineAndRecoveredAssets": 394,
+    "arabicUi": 19,
+    "onlinePresentation": 13,
+    "scope": "Unity 6000.3.8f1 Editor checks executed before build #2 export; existing build reports, not a new local Unity run."
+  },
+  "webChecks": {
+    "passed": 27,
+    "failed": 0,
+    "scope": "WebGL artifact integrity and simulated launcher control flow; no browser rendering or gameplay.",
+    "report": "BuildReports/cloud-build-2-web-check.json"
+  },
+  "browserChecks": {
+    "offline": {
+      "passed": true,
+      "stepsPassed": 10,
+      "stepsTotal": 10,
+      "report": "BuildReports/browser-build-2/menu/report.json"
+    },
+    "online": {
+      "passed": true,
+      "stepsPassed": 7,
+      "stepsTotal": 7,
+      "nativeClients": 2,
+      "isolatedGuestIdentities": 4,
+      "completedTricks": 1,
+      "includesSeparateMockedInterfaceScenario": true,
+      "successfulLeaveRequests": 4,
+      "report": "BuildReports/browser-build-2/online/report.json"
+    },
+    "browserVersion": "158.0.8127.88",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "physicalIpadSafariVerified": false,
+    "completeOnlineMatchVerified": false
+  },
+  "deployment": {
+    "releaseCommit": "269ce1ca28e299a4941b8fa8fbc0b9cdda4c247f",
+    "pagesUrl": "https://kjah8273.github.io/kammelna-web/",
+    "workflowRunUrl": "https://github.com/KJah8273/kammelna-web/actions/runs/47826230273",
+    "publishedFilesVerified": true,
+    "fullBodyArtifactHashesMatched": 101,
+    "buildManifestHashMatched": true,
+    "report": "BuildReports/browser-build-2/published-files.json"
+  },
+  "sourceComparison": {
+    "matchedAuthoredFiles": 318,
+    "lineEndingEquivalentSources": 119,
+    "buildRewrittenSettingsExcluded": 6,
+    "documentedMetadataRewriteCount": 26,
+    "metadataVerificationLimit": "These 26 sprite importer metadata files were rewritten during this exact Unity build. The corresponding PNG bytes, authored code, and every exported artifact were verified independently. The rewritten source .meta bytes are not present in the build ZIP, so their content and semantic equivalence are not claimed independently verified. These exact authored/build hash pairs are an explicit build-specific metadata exception, not a general .meta exclusion."
   },
   "originalNativeTablesVerified": 6,
   "originalMetadataMatchesRecovery": true,
+  "originalMetadataMatchesRecoveryScope": "Historical original APK recovery evidence; this does not assert that the 26 build-rewritten Unity sprite metadata files were independently verified.",
+  "remainingValidation": [
+    "Complete online deal and full-match scoring",
+    "Long-running sessions and load capacity",
+    "Reconnect after browser/device restart",
+    "Physical iPad/Safari and hardware-GPU gameplay",
+    "Complete original APK gameplay-rule parity; original accounts are not implemented"
+  ],
+  "previousCheckpoint": {
+    "checkpoint": "2026-12-06 continuation",
+    "compiledPlayerOrigin": "Byte-identical Unity artifacts from uploaded KammelnaUnity(1).zip; hosting HTML updated",
+    "note": "This superseded checkpoint described the original supplied offline player before the Unity Build Automation rebuild; it does not describe the deployed release."
+  },
+  "filesRevision": "269ce1ca28e299a4941b8fa8fbc0b9cdda4c247f",
+  "filesScope": "The original checkpoint's selected files plus key online source/output files, rehashed from the deployed Git commit. Packed WASM/data are decompressed before hashing. This is not an exhaustive source inventory or a checksum of later documentation edits; all 101 exported artifacts have independent public HTTPS checks in the linked report.",
   "files": [
     {
+      "path": "Assets/Editor.meta",
+      "sizeBytes": 172,
+      "sha256": "385a35bb554a7c369aa65f24121068bd4a46e1da45405db43af25f167733ffdc"
+    },
+    {
       "path": "Assets/Editor/KammelnaBuild.cs",
-      "sizeBytes": 10300,
-      "sha256": "68e37e0a32f1678f7f2eeeec69849dcc3142406caef5f26498aaf490c631b74f"
+      "sizeBytes": 16245,
+      "sha256": "d380b5fee01f00317d8780cc68d480a619608a68f0f98e92be06ae3958951afd"
     },
     {
       "path": "Assets/Editor/KammelnaBuild.cs.meta",
       "sizeBytes": 59,
       "sha256": "22a51a3546b96f427cff6bab888ef064468d35ebfdee42686384f8cf2dd0dfa5"
+    },
+    {
+      "path": "Assets/Editor/KammelnaOnlineTests.cs",
+      "sizeBytes": 35594,
+      "sha256": "1aad06bc0576ad74d51c13b6c079d8b476d487c445fc6dfc74171466fbd7a75e"
     },
     {
       "path": "Assets/Editor/KammelnaTests.cs",
@@ -45,9 +131,19 @@
       "sha256": "e929ee8ecd7e7b39cc2f9b0b65859fddebf5038782c74139c1924549c107be61"
     },
     {
-      "path": "Assets/Editor.meta",
+      "path": "Assets/Plugins/WebGL/KammelnaOnline.jslib",
+      "sizeBytes": 1765,
+      "sha256": "4f45d3866f8032b9133a22d0da4253d6a74b8a10529a8164db45ba94aac19fb3"
+    },
+    {
+      "path": "Assets/Resources.meta",
       "sizeBytes": 172,
-      "sha256": "385a35bb554a7c369aa65f24121068bd4a46e1da45405db43af25f167733ffdc"
+      "sha256": "f1206b905ccda97108e95520d97c1ce9ef5bffbf7157a4fe7ef35d1c5284dc00"
+    },
+    {
+      "path": "Assets/Resources/Art.meta",
+      "sizeBytes": 172,
+      "sha256": "97e45de5500edb9e75ffb4d8b42d1cf7b3a8f8eda299dbf36110afb1afcab610"
     },
     {
       "path": "Assets/Resources/Art/Baloot_Logo.png",
@@ -118,6 +214,11 @@
       "path": "Assets/Resources/Art/brown_panel.png.meta",
       "sizeBytes": 3007,
       "sha256": "e43183c0f2ac468f2c3e45991a8958cf6853111261d1d40b20e136fd0ba5ea0f"
+    },
+    {
+      "path": "Assets/Resources/Art/cards.meta",
+      "sizeBytes": 172,
+      "sha256": "d69ac201fd6de3278eb5f9f7ecf5db03442981baaed3ba9a5d7a67851f2a07eb"
     },
     {
       "path": "Assets/Resources/Art/cards/back.png",
@@ -460,11 +561,6 @@
       "sha256": "d0588fc39737a72f72cda603313c6ffc011c2877700ce8880be175fbd0340508"
     },
     {
-      "path": "Assets/Resources/Art/cards.meta",
-      "sizeBytes": 172,
-      "sha256": "d69ac201fd6de3278eb5f9f7ecf5db03442981baaed3ba9a5d7a67851f2a07eb"
-    },
-    {
       "path": "Assets/Resources/Art/darkBrown_gradient_25pt_panel_2.png",
       "sizeBytes": 105947,
       "sha256": "28934392a0a5798a70add9013c17b000555d71836d5aa5f417bfaa18c24ff2e0"
@@ -525,6 +621,11 @@
       "sha256": "778391ebac16ca55bff498003f5e3c3470ef9b1399c8c3a2811f434b50efb6a9"
     },
     {
+      "path": "Assets/Resources/Art/suits.meta",
+      "sizeBytes": 172,
+      "sha256": "1e94d6414ced9d24c8d6aae17552b7dd129af6e88dde9f9469db43e4ec1f2f34"
+    },
+    {
       "path": "Assets/Resources/Art/suits/club.png",
       "sizeBytes": 1218,
       "sha256": "5d051971fb3b82487da2695fb3f57756bef43f20486b64b41513b825d21a9549"
@@ -565,11 +666,6 @@
       "sha256": "dfd25f15751d17470f7cb25f686258d9038061a163125a5fc0b1ecfbb2c0cf41"
     },
     {
-      "path": "Assets/Resources/Art/suits.meta",
-      "sizeBytes": 172,
-      "sha256": "1e94d6414ced9d24c8d6aae17552b7dd129af6e88dde9f9469db43e4ec1f2f34"
-    },
-    {
       "path": "Assets/Resources/Art/white_brownBorder_button_4.png",
       "sizeBytes": 32769,
       "sha256": "af1c43fd306242a41f8ca5e1a27d5840e897f8525761d3b7fb3b71d54f191862"
@@ -580,9 +676,9 @@
       "sha256": "007b7c70b288283dc748f1fdcaddfba99072d3132c62ea109d85da012e1bc3a4"
     },
     {
-      "path": "Assets/Resources/Art.meta",
+      "path": "Assets/Resources/Audio.meta",
       "sizeBytes": 172,
-      "sha256": "97e45de5500edb9e75ffb4d8b42d1cf7b3a8f8eda299dbf36110afb1afcab610"
+      "sha256": "abc5ff59127ac07ec8d6525f6a536c9041bb9c997ddf3f9969e275cc67b67278"
     },
     {
       "path": "Assets/Resources/Audio/card1.ogg",
@@ -735,9 +831,9 @@
       "sha256": "17e911fc650ea2b136306c93c271394a74e93f092f38d87ae3cfa390da1d3803"
     },
     {
-      "path": "Assets/Resources/Audio.meta",
+      "path": "Assets/Resources/Fonts.meta",
       "sizeBytes": 172,
-      "sha256": "abc5ff59127ac07ec8d6525f6a536c9041bb9c997ddf3f9969e275cc67b67278"
+      "sha256": "e1cca6efc65cdcca44a8d22057664e7975c2689d24271e32b782d72c34180866"
     },
     {
       "path": "Assets/Resources/Fonts/HacenLiner.ttf",
@@ -760,14 +856,9 @@
       "sha256": "322f9b672e2de962218b706bf846ec413b8db486e0539323246013381c2887f5"
     },
     {
-      "path": "Assets/Resources/Fonts.meta",
+      "path": "Assets/Scenes.meta",
       "sizeBytes": 172,
-      "sha256": "e1cca6efc65cdcca44a8d22057664e7975c2689d24271e32b782d72c34180866"
-    },
-    {
-      "path": "Assets/Resources.meta",
-      "sizeBytes": 172,
-      "sha256": "f1206b905ccda97108e95520d97c1ce9ef5bffbf7157a4fe7ef35d1c5284dc00"
+      "sha256": "836ce6d24ccb878ba069e676b6577e42374de2d1318b5468ad2f74b021121e8f"
     },
     {
       "path": "Assets/Scenes/Main.unity",
@@ -780,9 +871,14 @@
       "sha256": "5d0e5d224f4e4baf613cc9130940380e692fc0283d663028e1cd9bfe8698d44a"
     },
     {
-      "path": "Assets/Scenes.meta",
+      "path": "Assets/Scripts.meta",
       "sizeBytes": 172,
-      "sha256": "836ce6d24ccb878ba069e676b6577e42374de2d1318b5468ad2f74b021121e8f"
+      "sha256": "efb7a3c08ff420f96157d3cee427c5ccd6296d9ab2c7505a1b30ae12d8d0ba0a"
+    },
+    {
+      "path": "Assets/Scripts/Baloot.meta",
+      "sizeBytes": 172,
+      "sha256": "7c0c3ef5e0c419f66a65bb5b6e88ad7a24c59efafb8e3d84a229ef1e54db47f0"
     },
     {
       "path": "Assets/Scripts/Baloot/BalootEngine.cs",
@@ -795,19 +891,24 @@
       "sha256": "844e65d54989cb617a265942550f0d1af2acfddcc918fbc47143ea326d58738d"
     },
     {
-      "path": "Assets/Scripts/Baloot.meta",
-      "sizeBytes": 172,
-      "sha256": "7c0c3ef5e0c419f66a65bb5b6e88ad7a24c59efafb8e3d84a229ef1e54db47f0"
-    },
-    {
       "path": "Assets/Scripts/KammelnaGame.cs",
-      "sizeBytes": 56598,
-      "sha256": "a8643b350c9c4adf03c9763da0d4692b7f948bfb634ebd4f7b499e5419dcd1a7"
+      "sizeBytes": 54538,
+      "sha256": "0b4063ea2a4844c40becd38b3662c8e05d2e0f9f8f2eaae6694ca9415eaf8243"
     },
     {
       "path": "Assets/Scripts/KammelnaGame.cs.meta",
       "sizeBytes": 59,
       "sha256": "a6a1a741c7ffc1fccee3c6f493c678bbb37c47bdf1efca7f7d144ea18e0e3ed4"
+    },
+    {
+      "path": "Assets/Scripts/OnlinePresentation.cs",
+      "sizeBytes": 44215,
+      "sha256": "19f18cd96db977e17488741bb1e7fa3619350d739c5d42125f6c1c237f2459ed"
+    },
+    {
+      "path": "Assets/Scripts/UI.meta",
+      "sizeBytes": 172,
+      "sha256": "5597ad377c512bfd4422aee937010493ba6cbbf8eb35da31ab3c97b5f3bea27c"
     },
     {
       "path": "Assets/Scripts/UI/ArabicText.cs",
@@ -831,8 +932,8 @@
     },
     {
       "path": "Assets/Scripts/UI/UiKit.cs",
-      "sizeBytes": 20714,
-      "sha256": "1fb0fd5c6f37ca926914a114efe03198b63206a3d6ae1cd6a8d27a9cd32b0c48"
+      "sizeBytes": 22074,
+      "sha256": "bf6933602bc2c0178e5a50e0a7a6f5423473e9b9c4b449cfd2187ff42b9a0d01"
     },
     {
       "path": "Assets/Scripts/UI/UiKit.cs.meta",
@@ -840,24 +941,9 @@
       "sha256": "9861599eb3ceec5f777a11bfb9bde981cfdd97c53ab356cda9432a152d0a31c2"
     },
     {
-      "path": "Assets/Scripts/UI.meta",
+      "path": "Assets/WebGLTemplates.meta",
       "sizeBytes": 172,
-      "sha256": "5597ad377c512bfd4422aee937010493ba6cbbf8eb35da31ab3c97b5f3bea27c"
-    },
-    {
-      "path": "Assets/Scripts.meta",
-      "sizeBytes": 172,
-      "sha256": "efb7a3c08ff420f96157d3cee427c5ccd6296d9ab2c7505a1b30ae12d8d0ba0a"
-    },
-    {
-      "path": "Assets/WebGLTemplates/Kammelna/index.html",
-      "sizeBytes": 13386,
-      "sha256": "e416446a6cc1bfd519559e0cb6546c86e45095eb556095732267b40b0182ae78"
-    },
-    {
-      "path": "Assets/WebGLTemplates/Kammelna/index.html.meta",
-      "sizeBytes": 155,
-      "sha256": "680d9a07ee54625b2fc4b65ff52e252198a2ae5b2d7c6f52668e8ee6bb9d0a60"
+      "sha256": "15b25981e33d526a21d560025128219396a6b2fe934c5b668e3e080e61700e01"
     },
     {
       "path": "Assets/WebGLTemplates/Kammelna.meta",
@@ -865,9 +951,29 @@
       "sha256": "4a27dfb4e20b24df558c2d2a7bcc4899445d3f9498ee6e2b793df584f7eca415"
     },
     {
-      "path": "Assets/WebGLTemplates.meta",
-      "sizeBytes": 172,
-      "sha256": "15b25981e33d526a21d560025128219396a6b2fe934c5b668e3e080e61700e01"
+      "path": "Assets/WebGLTemplates/Kammelna/Menu/online-client.js",
+      "sizeBytes": 16443,
+      "sha256": "b9a5a6e46cc942965e45f353f4a990e523d19cc7d44ce55e3ca2093750c1baf5"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/Menu/online.css",
+      "sizeBytes": 18207,
+      "sha256": "a223589a4408b2e79462738ccbeb9c49727555f7805b08bb2c79308a9742a2a8"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/Menu/online.js",
+      "sizeBytes": 49607,
+      "sha256": "1e24372e1353175bd6bc1e94fc01452ef31aecea07f9ac8cd3cd41e358743735"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/index.html",
+      "sizeBytes": 15152,
+      "sha256": "caeb03d55b97faa94e5d8ced182e6cac691c8d436115b9510a83dae32e5f7c23"
+    },
+    {
+      "path": "Assets/WebGLTemplates/Kammelna/index.html.meta",
+      "sizeBytes": 155,
+      "sha256": "680d9a07ee54625b2fc4b65ff52e252198a2ae5b2d7c6f52668e8ee6bb9d0a60"
     },
     {
       "path": "BuildReports/http-check.json",
@@ -881,33 +987,53 @@
     },
     {
       "path": "Builds/WebGL/Build/WebGL.data",
-      "sizeBytes": 8435441,
-      "sha256": "a8b31968f2e76e662a90717626031494340423d1f643369ac8bbba7021854e1b"
+      "sizeBytes": 14152405,
+      "sha256": "b778898e28b7d7ba6aaf6f6b173f1877dd6f046a84c99f2326c6eb2ed14bda69"
     },
     {
       "path": "Builds/WebGL/Build/WebGL.framework.js",
-      "sizeBytes": 421556,
-      "sha256": "686353fadd2176513b59321f22fb539c0824fe64ef1d7866f90dd400bcd6411b"
+      "sizeBytes": 423811,
+      "sha256": "9efec779c3d3774117091654f68fd46f0f78b14c8538270c70e0622acfa2625b"
     },
     {
       "path": "Builds/WebGL/Build/WebGL.loader.js",
       "sizeBytes": 26982,
-      "sha256": "8b76944081ba7619a65a55d2bf4c2be60f3805126adabbf570583cbd2427d953"
+      "sha256": "af2af35867f74110a4682e13f89fc8d01d24c48f72601144e2b762f5e4776fc7"
     },
     {
       "path": "Builds/WebGL/Build/WebGL.wasm",
-      "sizeBytes": 30010986,
-      "sha256": "c53df8771b9723e121af4f5c824d69a40e8542447f238420ded35bedc9ed8835"
+      "sizeBytes": 30103368,
+      "sha256": "f542a623e490e3fde4ad5f1fc464d3ca9342354313b12d2ef3f744c546341752"
+    },
+    {
+      "path": "Builds/WebGL/Menu/online-client.js",
+      "sizeBytes": 16443,
+      "sha256": "b9a5a6e46cc942965e45f353f4a990e523d19cc7d44ce55e3ca2093750c1baf5"
+    },
+    {
+      "path": "Builds/WebGL/Menu/online.css",
+      "sizeBytes": 18458,
+      "sha256": "8b5b69edc5ae9bdad78a606c2e9b83a0aa2ebfb7f81638319e3291a010572fc8"
+    },
+    {
+      "path": "Builds/WebGL/Menu/online.js",
+      "sizeBytes": 49607,
+      "sha256": "1e24372e1353175bd6bc1e94fc01452ef31aecea07f9ac8cd3cd41e358743735"
+    },
+    {
+      "path": "Builds/WebGL/build-manifest.json",
+      "sizeBytes": 119135,
+      "sha256": "11c45999767db88c5e2bd19764dc32d742e70cceb22017acb7a0207c8cd590c0"
     },
     {
       "path": "Builds/WebGL/index.html",
-      "sizeBytes": 13188,
-      "sha256": "3b0124734fff012c5a90ca88cd8d4a7f80d43ff6e5f8ad14a637de416174c09c"
+      "sizeBytes": 14954,
+      "sha256": "c65b82ad009decef588f662ecfdae8bf157e7507452918adf3cdd18672c67e16"
     },
     {
       "path": "CHANGES.md",
-      "sizeBytes": 2541,
-      "sha256": "3be81ef7582aaa4aa5470db1a5bdafbfa24355a6a4e7fda5818486f17b39c476"
+      "sizeBytes": 3308,
+      "sha256": "8132c168b2c45bba5aaf232ca8be3b947047d5887c670353ce81c3d84c437d24"
     },
     {
       "path": "Packages/manifest.json",
@@ -1026,8 +1152,8 @@
     },
     {
       "path": "README.md",
-      "sizeBytes": 7415,
-      "sha256": "1c30c85afff3b612e335e708dd61c2690c817b322e5562f5a7a1ded8f69fa5d4"
+      "sizeBytes": 11480,
+      "sha256": "8d481fe10de20fc24ea2504ffcc96db57229ea92f85533120096e0065f0b3ecc"
     },
     {
       "path": "RecoveryReports/audio-provenance.json",
@@ -1065,9 +1191,19 @@
       "sha256": "a9906c3d87fceaf161ed76a9ff8050a673986066f59424dd5649c6a814d4c2c8"
     },
     {
+      "path": "server/kammelna-cloud.js",
+      "sizeBytes": 52586,
+      "sha256": "6dac7bdc8821c0058102a85eef7a9dc5663b601dc66a79f02e6fb62cda2936d7"
+    },
+    {
+      "path": "server/kammelna-cloud.test.cjs",
+      "sizeBytes": 13318,
+      "sha256": "4b310f5aad89e3d911a5520ef7519c50fa40401353f72156d759a26b38d0476d"
+    },
+    {
       "path": "tools/BUILD_WEBGL.md",
-      "sizeBytes": 3762,
-      "sha256": "0f85f88a7318e4769e8d3bab452789ed1756a722bb6c03a30dc59861975d4392"
+      "sizeBytes": 10826,
+      "sha256": "067652a5f8b8ac433c15ed6eaeb9d42444680fe4a1f209b6bf9da680db7c6f07"
     },
     {
       "path": "tools/build-webgl.ps1",
@@ -1076,8 +1212,18 @@
     },
     {
       "path": "tools/check-webgl.mjs",
-      "sizeBytes": 18137,
-      "sha256": "06a2dcd82aeb3e1413f8615be3d2a7da240829578c24fcd5d83229668aa3446f"
+      "sizeBytes": 21196,
+      "sha256": "acfc5807ce33697a61984a745ee35ac21ac8123aefb63169e55ac2fcd8631505"
+    },
+    {
+      "path": "tools/import-cloud-build.py",
+      "sizeBytes": 19856,
+      "sha256": "c580f0b0d1554ca6f45b137dec55342a626b70210ef273999152a085e53137c5"
+    },
+    {
+      "path": "tools/known-build-metadata.json",
+      "sizeBytes": 9893,
+      "sha256": "82f96afa9d01f450cbdbe76823ba5e9a4cd546c971c01412325789069966b896"
     },
     {
       "path": "tools/recover-ui-assets.py",
@@ -1086,13 +1232,13 @@
     },
     {
       "path": "tools/serve-webgl.py",
-      "sizeBytes": 2014,
-      "sha256": "7c6974a4e0b256c238525a5639fd7ae3069d9be273258391e1a2039199fc986d"
+      "sizeBytes": 2435,
+      "sha256": "68a995412fb8edcfd1f07265d90c466f964e4b940a37eb07395d8f63331a400a"
     },
     {
       "path": "tools/update-web-shell.py",
-      "sizeBytes": 1716,
-      "sha256": "2a1dd1e63147c197c19f5b4eb232a91c3f039745c609b3c4fd551b1b0fb613be"
+      "sizeBytes": 1996,
+      "sha256": "a81d8ddf2f438009223d1af1213030fc039515d6d7ef3246a31a0aebe56fb6c9"
     },
     {
       "path": "tools/verify-original.py",

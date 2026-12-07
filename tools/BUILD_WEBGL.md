@@ -21,17 +21,29 @@ equivalents, with six build-rewritten settings excluded and 26 precisely pinned
 sprite metadata exceptions. The rewritten metadata bytes are not in the ZIP;
 their contents and semantic equivalence remain independently unverified.
 
-**Native browser verification and publication are pending. Pages still serves
-the previous player.** The local offline attempt could not start a browser
-because the available Chromium launcher had no installed binary. It establishes
-no native gameplay result. The flagged release push will run the offline and
-live online gates using Chrome in CI before deployment; no new Unity build is
-needed for these checks. See the [import report](../BuildReports/cloud-build-2-import.json)
-and [package check report](../BuildReports/cloud-build-2-web-check.json).
+**The new player is live.** Release
+[`269ce1c`](https://github.com/KJah8273/kammelna-web/commit/269ce1ca28e299a4941b8fa8fbc0b9cdda4c247f)
+passed **10/10 offline browser steps** and **7/7 online integration steps**, then
+deployed on **7 December 2026 at 17:04:51 UAE time** (13:04:51 UTC) in
+[Actions run 47826230273](https://github.com/KJah8273/kammelna-web/actions/runs/47826230273).
+The online gate used four isolated guests, two compiled Unity players and two
+service-only clients; it completed one trick with native actions and clean room
+exit. It did not complete a match or test a physical iPad.
+
+The released files were browser-tested on a CI loopback server with the real
+UGS backend. Separate public HTTPS GET checks confirmed all 101 exported files
+and the build manifest by complete response-body length and SHA-256, including
+the native WASM/data files. See the
+[published-file results](../BuildReports/browser-build-2/published-files.json),
+[native browser record](../BuildReports/native-online-browser-smoke.md),
+[offline report](../BuildReports/browser-build-2/menu/report.json),
+[online report](../BuildReports/browser-build-2/online/report.json),
+[import report](../BuildReports/cloud-build-2-import.json) and
+[package check report](../BuildReports/cloud-build-2-web-check.json).
 
 Build #1 stopped at an online-state regression. Build #2 includes its decoder
 fix and five literal service-state fixtures. See the
-[build #2 evidence and remaining steps](../BuildReports/cloud-build-2.md).
+[build #2 evidence and release result](../BuildReports/cloud-build-2.md).
 
 [Open build #2](https://cloud.unity.com/organizations/18968509149608/projects/fc16d10b-06a2-4f37-8319-3c1bc83a0a2a/cloud-build/buildtargets/kammelna-webgl-online/builds/2)
 
@@ -118,14 +130,15 @@ success, not just a completed download or generated folder. A manifest
 describes the files when exported; changing source requires another Unity
 build, and editing exported files changes their recorded hashes.
 
-## Continue from build #2 and publish the complete export
+## Reproduce the import and release checks
 
-The archive has been imported locally; browser gates and deployment remain.
-Steps 1–3 below describe how to reproduce the completed import. The authored
-Unity inputs must still match `bfe2691` under the source comparison rules,
-including the exact build-specific metadata exceptions recorded in
-`tools/known-build-metadata.json`. The import report documents the independent
-verification limit for those missing rewritten metadata bytes.
+The build #2 import, browser gates and release are complete. The steps below
+reproduce that workflow for the same archive or guide a later release. The
+authored Unity inputs must match the intended build under the source comparison
+rules. For build #2 they match `bfe2691`, including exact build-specific metadata
+exceptions recorded in `tools/known-build-metadata.json`. The import report
+documents the verification limit for the missing rewritten metadata bytes;
+those exceptions do not apply to arbitrary later builds.
 
 1. Retain the received complete build #2 ZIP and its build logs/reports. If
    another copy is required, obtain that existing export through the normal
@@ -204,9 +217,11 @@ and `.data` as `application/octet-stream`. A `file://` launch is unsupported.
 The new player renders this port's own server-authorized room state and retains
 separate offline practice. It does not restore original Kammelna accounts,
 purchases or the original multiplayer backend. Editor tests and artifact hashes
-establish their stated checks; actual browser interaction is still required
-to verify the native renderer, and desktop Chrome results do not establish
-physical iPad/Safari compatibility.
+establish their stated checks. Build #2 also passed the recorded native browser
+smoke test, covering one trick with two Unity clients. It does not establish full-match correctness,
+long-running reliability or physical iPad/Safari compatibility. Original
+Kammelna account sign-in is not implemented; complete original-rule parity
+remains unverified.
 
 ## Unity references
 

@@ -7,53 +7,59 @@
 A WebAssembly reconstruction of Kammelna Baloot, using the supplied Unity project
 and original artwork, fonts, audio and recovery evidence from the 3.10.1 XAPK.
 
-## Current build status
+## Current release
 
-Source commit `bfe2691` includes the online client, server integration, recovered
-table artwork, wallpaper shop and a Unity JSON decoding fix. **Unity Build
-Automation build #2 successfully exported the new WebAssembly player after
-all 426 Editor checks passed. The received archive has now been validated and
-imported into `Builds/WebGL`. Native browser verification and deployment remain
-pending; the website still serves the previous offline player.**
+**The rebuilt online WebAssembly player is live.** Release
+[`269ce1c`](https://github.com/KJah8273/kammelna-web/commit/269ce1ca28e299a4941b8fa8fbc0b9cdda4c247f)
+deployed successfully on **7 December 2026 at 17:04:51 UAE time**
+(13:04:51 UTC), after both browser gates passed in
+[Actions run 47826230273](https://github.com/KJah8273/kammelna-web/actions/runs/47826230273).
 
-All **101 manifest-listed artifact hashes** match, and **27 package checks**
-passed. Authored source comparison passed with documented build settings and
-26 build-specific sprite metadata exceptions; the rewritten metadata bytes
-are absent from the ZIP and their semantic equivalence is not independently
-verified. See the [build #2 record](BuildReports/cloud-build-2.md) for the exact
-verification scope. The release workflow must pass offline and live online
-browser gates before publishing this player.
+Unity Build Automation #2 compiled source `bfe2691` with **426 passing Editor
+checks**. The imported export passed all **101 artifact hashes** and **27
+package checks**. CI then passed **10 offline browser steps** and **7 online
+integration steps** before publishing the new player.
 
-Build #1 compiled the C# scripts and passed 394 engine/asset checks and 19 UI
-checks, then stopped at an online-state regression. The fix and additional
-literal server fixtures are included in build #2. See the
-[first build record](BuildReports/cloud-build-1.md).
-
-| Component | Current status |
+| Verification | Observed result and scope |
 | --- | --- |
-| Live GitHub Pages player | Previously supplied offline WebAssembly player; new deployment awaits browser gates |
-| Imported `Builds/WebGL` | New UBA #2 export; 101 artifact hashes verified and 27 package checks passed |
-| Latest `Assets` source | Successfully compiled and exported by UBA #2 from `bfe2691`; source comparison and its metadata limits are recorded in the import report |
-| Unity build target | **Kammelna WebGL Online**, Unity **6000.3.8f1**, Web target, free Windows builder; pre-export and post-export hooks configured |
-| New native client verification | 394 engine/asset + 19 Arabic UI + 13 online presentation checks passed; actual rebuilt-player browser gameplay pending |
-| Physical iPad | Not tested |
+| Unity Editor | 394 engine/asset, 19 Arabic UI and 13 online presentation checks; zero failures |
+| Offline browser | 10/10 steps, including five wallpaper choices, applying Majlis through native Unity, Play/Home/Resume and save/profile/wallpaper persistence after reload |
+| Online integration | 7/7 recorded steps; four isolated guest identities, two compiled Unity clients and two service-only clients completed one authoritative trick |
+| Native interaction | Sun bid through the real Unity button's `Press` callback, then one actual card click in each native client |
+| Shared private state | 20 distinct initial private cards; all four views reached version 6 with seven cards each after the trick |
+| Cleanup and diagnostics | 4/4 guests left the temporary room; zero ranked games added; no captured runtime/page/HTTP errors |
+| Public HTTPS output | All 101 exported files and the build manifest returned 200; complete response-body lengths and SHA-256 hashes match the approved release, including `.wasm` and `.data` |
+| Physical iPad and full online match | Not tested |
 
-The earlier hosted player passed a desktop Brave smoke test through a Hokom
-round, its score, the next deal and save/resume after reload. The earlier menu
-also passed nine real Chrome integration steps. Those records describe the
-previous player, not the new online export:
-[gameplay](BuildReports/live-smoke-test.md),
-[menu](BuildReports/menu-smoke-test.md).
+The browser gates ran against the released files on a CI loopback server and
+the real Unity backend. The public HTTPS checks separately confirmed the
+published output with 102 complete GET checks on 7 December 2026; they are not
+a post-deployment browser play test. See the
+[public-file results](BuildReports/browser-build-2/published-files.json). CI used
+installed Chrome with SwiftShader and portrait touch viewports. Portrait
+screenshots were visually reviewed. This does not establish physical iPad,
+Safari or hardware-GPU compatibility.
 
-The [live service check](BuildReports/online-service-smoke-test.md) separately
-verified four Unity guests, private/password rooms, friends, chat, private
-hands, one server-authorized trick and reconnect. It used REST requests and
-does not substitute for a rebuilt-player browser test.
+See the [native online smoke-test record](BuildReports/native-online-browser-smoke.md),
+[offline report](BuildReports/browser-build-2/menu/report.json),
+[online report](BuildReports/browser-build-2/online/report.json) and
+[build/import record](BuildReports/cloud-build-2.md). The online report separately
+labels its mocked interface checks; the room and gameplay scenarios used the
+real service. Earlier REST evidence for friends, chat and reconnect is recorded
+in the [service smoke test](BuildReports/online-service-smoke-test.md).
 
-See the [build guide](tools/BUILD_WEBGL.md) and
-[Unity build #2](https://cloud.unity.com/organizations/18968509149608/projects/fc16d10b-06a2-4f37-8319-3c1bc83a0a2a/cloud-build/buildtargets/kammelna-webgl-online/builds/2).
+Authored source comparison includes **26 explicitly pinned sprite metadata
+exceptions**. Their rewritten build-side bytes were absent from the ZIP, so
+semantic equivalence of those metadata files is not independently verified.
+The corresponding PNGs, authored code and every exported artifact were checked;
+the exact limitation remains documented in the build/import record.
 
-## Features in the updated source
+Build #1 stopped at a serialization regression; build #2 includes the fix and
+literal server fixtures. The [first build record](BuildReports/cloud-build-1.md)
+and earlier [offline gameplay](BuildReports/live-smoke-test.md)/[menu](BuildReports/menu-smoke-test.md)
+records remain historical evidence for the previous player.
+
+## Features in the live build
 
 - **Online Baloot:** named rooms, public/private visibility, optional password
   protection for public rooms and required passwords for private rooms. Four
@@ -118,10 +124,9 @@ validates the exported files and runs browser checks; it **does not compile
 Unity C#**. Unity Build Automation does not automatically replace the files in
 this repository.
 
-Build #2's complete archive has been received, validated, imported and packed.
-These local changes do not replace the live player until the release workflow
-passes and deploys them. To reproduce the import from the complete archive,
-use a checkout whose authored Unity inputs match `bfe2691`:
+Build #2's complete archive has been validated, imported, packed, browser-tested
+and deployed as release `269ce1c`. To reproduce the import from the complete
+archive, use a checkout whose authored Unity inputs match `bfe2691`:
 
 ```text
 python tools/import-cloud-build.py UNITY_BUILD.zip --validate-only
@@ -183,12 +188,11 @@ Pages deployment while retaining the available browser evidence. Do not add
 run offline verification only. The alternative is to dispatch **Publish Kammelna
 WebGL** manually with **verify_online** enabled after the release is on `main`.
 
-The prepared offline browser gate has ten steps, including wallpaper selection,
-the native wallpaper command and persistence. It blocks external requests and
-creates no online profiles. Neither browser gate has passed against the imported
-build #2 player yet. A local offline attempt stopped before browser launch
-because the Chromium launcher had no installed browser binary; it produced no
-gameplay result. CI is configured to run both gates with its installed Chrome.
+The offline browser gate has ten steps, including wallpaper selection, the
+native wallpaper command and persistence. It blocks external requests and
+creates no online profiles. Both browser gates passed for release `269ce1c`;
+the archived reports above record their exact scope. A prior local attempt
+could not launch a browser, so its result is not counted as verification.
 
 ## Recovery evidence and remaining limits
 
@@ -204,11 +208,11 @@ Offline and online rule implementations are separate and should not be assumed
 identical. The current native table remains a portrait 1080 × 1920 stage; the
 original wider tablet scene has not been fully restored.
 
-Next release gates are downloading and importing the verified build #2 archive,
-running the offline and native multi-client browser checks, and publishing the
-complete validated output. A complete match and physical iPad testing remain
-separate validation work. Recovered inputs remain outside this compact
-repository.
+The rebuilt release is published. Remaining validation includes a complete
+online match, full-match scoring, longer sessions, browser/device restart
+reconnection, and physical iPad/Safari play. Original account sign-in and
+complete original-game parity remain outside the current implementation.
+Recovered inputs remain outside this compact repository.
 
 Detailed evidence:
 

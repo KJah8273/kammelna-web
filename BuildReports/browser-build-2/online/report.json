@@ -1,0 +1,911 @@
+{
+  "startedAt": "2026-12-07T13:03:31.120Z",
+  "runId": "00081d87",
+  "scope": "Mocked DOM workflows plus real UGS state in four isolated browser identities, with native Unity acknowledgements and card actions in at least two clients. No complete match or device-specific Safari claim.",
+  "passed": true,
+  "nativeClients": 2,
+  "serviceClients": 4,
+  "chromiumSandbox": true,
+  "browserDownloaded": false,
+  "softwareRendererFallbackUsed": false,
+  "steps": [
+    {
+      "name": "installed Chrome provides sandboxed WebGL2",
+      "passed": true,
+      "milliseconds": 1157
+    },
+    {
+      "name": "online HTML workflows preserve input and render remote text safely",
+      "passed": true,
+      "milliseconds": 1880,
+      "checks": [
+        "no fresh automatic auth",
+        "private password required",
+        "create failure preserves fields",
+        "join failure preserves fields",
+        "profile callback",
+        "chat focus and draft preserved",
+        "remote strings rendered as text"
+      ]
+    },
+    {
+      "name": "new native capability and real service client load in isolated contexts",
+      "passed": true,
+      "milliseconds": 4554,
+      "nativeClients": 2,
+      "isolatedContexts": 4
+    },
+    {
+      "name": "four browser guests create and join their private room",
+      "passed": true,
+      "milliseconds": 35880,
+      "humanSeats": 4
+    },
+    {
+      "name": "actual room start opens distinct private hands in native Unity",
+      "passed": true,
+      "milliseconds": 5758,
+      "version": 1,
+      "distinctPrivateCards": 20
+    },
+    {
+      "name": "native bid button and two real card clicks reach the server",
+      "passed": true,
+      "milliseconds": 11019,
+      "nativeBid": true,
+      "nativeCardClicks": 2,
+      "version": 4
+    },
+    {
+      "name": "all four live clients agree after a complete trick",
+      "passed": true,
+      "milliseconds": 4196,
+      "version": 6,
+      "completedTricks": 1,
+      "handCounts": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "rankedGamesAdded": 0
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "00-mocked-chat-draft.png",
+      "bytes": 395686,
+      "sha256": "fcca2f7fec0606569303143d6bf61205ddbb19b41861c05641911813782d4df5"
+    },
+    {
+      "file": "01-player-0-five-cards.png",
+      "bytes": 474752,
+      "sha256": "fe82bf52deee3d2aaeea643bc2382614738681528539b5247e753de960d89dc5"
+    },
+    {
+      "file": "01-player-1-five-cards.png",
+      "bytes": 443685,
+      "sha256": "b63a3bc551620f4c2f9ebfe1ea676191e3a64b118676eb210678cb8a9ec9821e"
+    },
+    {
+      "file": "02-player-0-eight-cards.png",
+      "bytes": 496297,
+      "sha256": "0686ee07e5366edcb5cee3b7b60dbc0cb7abb529e0ebcf1d99406fe5eda11b9f"
+    },
+    {
+      "file": "02-player-1-eight-cards.png",
+      "bytes": 466956,
+      "sha256": "90f90c6135c9ba2841d9337a283c7421c89de853673bac32263747d8f716e790"
+    },
+    {
+      "file": "03-player-0-trick-complete.png",
+      "bytes": 481164,
+      "sha256": "3950b1a1cb8e97666052bffa6f54a00f2cc3e413b2de8b9cce15f35a82cacaf5"
+    },
+    {
+      "file": "03-player-1-trick-complete.png",
+      "bytes": 473515,
+      "sha256": "cc3d33577afea316026cc743a54e91b202db71a7d07cfe78c32d468ceaa11984"
+    }
+  ],
+  "console": [
+    {
+      "client": "ui-mock",
+      "type": "verbose",
+      "text": "[DOM] Input elements should have autocomplete attributes (suggested: \"username\"): (More info: https://goo.gl/9p2vKq) %o"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[UnityMemory] Configuration Parameters - Can be set up in boot.config\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-allocator-temp-initial-block-size-main=262144\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-allocator-temp-initial-block-size-worker=262144\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-audio-worker=65536\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-background-worker=32768\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-granularity=16\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-bucket-count=8\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-block-size=4194304\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-block-count=1\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-main-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-thread-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-gfx-main-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-gfx-thread-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-cache-allocator-block-size=4194304\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-typetree-allocator-block-size=2097152\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-granularity=16\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-bucket-count=8\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-block-size=4194304\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-block-count=1\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-editor-allocator-block-size=1048576\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-main=4194304\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-block-size=2097152\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-block-size-background=1048576\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[Physics::Module] Initialized fallback backend.\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[Physics::Module] Id: 0xdecafbad\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Loading player data from data.unity3d\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Initialize engine version: 6000.3.8f1 (1c7db571dde0)\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Creating WebGL 2.0 context."
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Renderer: WebKit WebGL\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Vendor:   WebKit\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "GLES:     3\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": " EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear OVR_multiview2 WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_com\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "pression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_OVR_multiview2 GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_shader_pixel_local_storage GL_WEBGL_stencil_texturing\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[Physics::Module] Selected backend.\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[Physics::Module] Name: PhysX\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[Physics::Module] Id: 0xf2b8ea05\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[Physics::Module] SDK Version: 4.1.2\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[Physics::Module] Integration Version: 1.0.0\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[Physics::Module] Threading Mode: Single-Threaded\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Input Manager initialize...\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "UnloadTime: 0.700000 ms\n"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Audio context resumed after 0.235 seconds."
+    },
+    {
+      "client": "player-0",
+      "type": "warning",
+      "text": "Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior."
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "[UnityCache] 'http://127.0.0.1:37979/Build/WebGL.data?v=20261206.4' successfully downloaded and stored in the browser cache"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[UnityMemory] Configuration Parameters - Can be set up in boot.config\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-allocator-temp-initial-block-size-main=262144\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-allocator-temp-initial-block-size-worker=262144\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-audio-worker=65536\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-background-worker=32768\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-granularity=16\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-bucket-count=8\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-block-size=4194304\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-bucket-allocator-block-count=1\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-main-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-thread-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-gfx-main-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-gfx-thread-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-cache-allocator-block-size=4194304\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-typetree-allocator-block-size=2097152\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-granularity=16\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-bucket-count=8\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-block-size=4194304\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-bucket-allocator-block-count=1\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-allocator-block-size=16777216\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-profiler-editor-allocator-block-size=1048576\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-temp-allocator-size-main=4194304\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-block-size=2097152\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-block-size-background=1048576\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "    \"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[Physics::Module] Initialized fallback backend.\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[Physics::Module] Id: 0xdecafbad\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Loading player data from data.unity3d\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Initialize engine version: 6000.3.8f1 (1c7db571dde0)\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Creating WebGL 2.0 context."
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Renderer: WebKit WebGL\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Vendor:   WebKit\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "GLES:     3\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": " EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear OVR_multiview2 WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_com\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "pression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_OVR_multiview2 GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_shader_pixel_local_storage GL_WEBGL_stencil_texturing\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[Physics::Module] Selected backend.\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[Physics::Module] Name: PhysX\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[Physics::Module] Id: 0xf2b8ea05\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[Physics::Module] SDK Version: 4.1.2\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[Physics::Module] Integration Version: 1.0.0\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[Physics::Module] Threading Mode: Single-Threaded\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Input Manager initialize...\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "UnloadTime: 0.799999 ms\n"
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Audio context resumed after 0.234 seconds."
+    },
+    {
+      "client": "player-1",
+      "type": "warning",
+      "text": "Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior."
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "[UnityCache] 'http://127.0.0.1:37979/Build/WebGL.data?v=20261206.4' successfully downloaded and stored in the browser cache"
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-0",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    },
+    {
+      "client": "player-1",
+      "type": "log",
+      "text": "Trying to get length of sound which is not loaded yet."
+    }
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "cleanup": [
+    {
+      "client": 0,
+      "leftRoom": true
+    },
+    {
+      "client": 1,
+      "leftRoom": true
+    },
+    {
+      "client": 2,
+      "leftRoom": true
+    },
+    {
+      "client": 3,
+      "leftRoom": true
+    }
+  ],
+  "graphics": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "browserVersion": "158.0.8127.88",
+  "roomCode": "QNL8FCGN7H0X",
+  "playerIds": [
+    "a1icK1ByN64t7YoOzoCHjLxv2krD",
+    "nISai2w3wbR2SQtHeW3Q44fYCR4i",
+    "pY2fFd4Hv6TyLi3Jd6X93oeCby6m",
+    "YLSZ7KBxifteCYCpAT82mFcbFJj6"
+  ],
+  "initialHands": [
+    {
+      "seat": 0,
+      "hand": [
+        "c8",
+        "d7",
+        "hq",
+        "sk",
+        "sq"
+      ]
+    },
+    {
+      "seat": 1,
+      "hand": [
+        "d10",
+        "dq",
+        "ha",
+        "h10",
+        "h7"
+      ]
+    },
+    {
+      "seat": 2,
+      "hand": [
+        "c10",
+        "da",
+        "d8",
+        "s10",
+        "sj"
+      ]
+    },
+    {
+      "seat": 3,
+      "hand": [
+        "c9",
+        "dk",
+        "dj",
+        "hk",
+        "s7"
+      ]
+    }
+  ],
+  "finalHands": [
+    {
+      "seat": 0,
+      "hand": [
+        "c8",
+        "c7",
+        "d7",
+        "hq",
+        "h9",
+        "sk",
+        "sq"
+      ]
+    },
+    {
+      "seat": 1,
+      "hand": [
+        "d10",
+        "dq",
+        "ha",
+        "h10",
+        "hj",
+        "h7",
+        "s8"
+      ]
+    },
+    {
+      "seat": 2,
+      "hand": [
+        "ck",
+        "da",
+        "d9",
+        "d8",
+        "h8",
+        "s10",
+        "sj"
+      ]
+    },
+    {
+      "seat": 3,
+      "hand": [
+        "c9",
+        "dk",
+        "dj",
+        "hk",
+        "sa",
+        "s9",
+        "s7"
+      ]
+    }
+  ],
+  "nativeClient0": {
+    "acks": [
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 1
+      },
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 1
+      },
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 2
+      },
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 3
+      },
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 6
+      }
+    ],
+    "rejected": [],
+    "actions": [
+      "1:sun",
+      "2:card:cq"
+    ],
+    "commands": [
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      },
+      {
+        "target": "Action 1:sun",
+        "method": "Press"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "OnlineActionFinished"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "OnlineActionFinished"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      }
+    ]
+  },
+  "nativeClient1": {
+    "acks": [
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 1
+      },
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 2
+      },
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 3
+      },
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 4
+      },
+      {
+        "roomCode": "QNL8FCGN7H0X",
+        "matchId": "UKMTD3XIJYWJ",
+        "version": 6
+      }
+    ],
+    "rejected": [],
+    "actions": [
+      "3:card:cj"
+    ],
+    "commands": [
+      {
+        "target": "Kammelna Application",
+        "method": "SetWallpaper"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "OnlineActionFinished"
+      },
+      {
+        "target": "Kammelna Application",
+        "method": "ApplyOnlineState"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-07T13:04:37.023Z",
+  "notes": [
+    "Fresh test guest profiles remain with zero completed games. Their session tokens were never exported.",
+    "The last human leaving removes the temporary room. No global chat or ranked result was written.",
+    "Native acknowledgement comes from compiled C# through the jslib callback, not a fabricated JavaScript acknowledgement.",
+    "The mock HTML scenario is separate from the live Unity/backend scenarios."
+  ]
+}
