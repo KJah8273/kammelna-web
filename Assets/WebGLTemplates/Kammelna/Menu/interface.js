@@ -34,7 +34,8 @@
     var banner = document.querySelector(".kl-rank"), user = online() && online().getState ? online().getState().user : null;
     if (banner) banner.textContent = p.appearance.title || (user && user.stats && user.stats.games ? "لاعب" : "جديد");
     var profile = document.querySelector(".kl-profile"); var pattern = getItem(catalog().patterns, p.appearance.patternId);
-    document.querySelectorAll(".kl-profile,.ki-profile-hero").forEach(function (panel) { panel.style.setProperty("--ki-pattern", pattern && pattern.image ? 'url("' + base + pattern.image + '")' : "none"); panel.classList.toggle("ki-pattern-active", !!(pattern && pattern.image)); });
+    var patternUrl = pattern && pattern.image ? new URL(base + pattern.image, document.baseURI).href : "";
+    document.querySelectorAll(".kl-profile,.ki-profile-hero").forEach(function (panel) { panel.style.setProperty("--ki-pattern", patternUrl ? 'url("' + patternUrl + '")' : "none"); panel.classList.toggle("ki-pattern-active", !!patternUrl); });
     var thumbnail = document.querySelector(".kl-wallpaper-thumbnail"), label = document.querySelector(".kl-wallpaper-current"), wall = selectedWallpaper();
     if (wall && thumbnail) { thumbnail.src = base + (wall.thumb || wall.portrait); thumbnail.alt = wall.name; if (label) label.textContent = wall.name; }
     if (lobby() && table()) lobby().setResumeAvailable(table().hasSave());
