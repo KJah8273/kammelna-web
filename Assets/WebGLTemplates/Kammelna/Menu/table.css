@@ -241,8 +241,8 @@
 .kt-round-result[data-finished="true"][data-outcome="win"] .kt-result-banner::before,
 .kt-round-result[data-finished="true"][data-outcome="win"] .kt-result-banner::after { display: block; }
 .kt-round-result .kt-result-heading {
-  width: 100%; margin: 0 auto 8px; min-height: 42px; line-height: 1.3; color: #fff7de;
-  text-shadow: 0 2px 2px #333; font-size: clamp(25px, 5vw, 33px);
+  width: 100%; margin: 0 auto 8px; min-height: 42px; line-height: 1.3; color: #66502f;
+  text-shadow: none; font-size: clamp(25px, 5vw, 33px);
 }
 /* The gold title is the recovered original Arabic lettering; its h2 text stays
    in the document for assistive technology and the non-image result data. */
@@ -264,7 +264,7 @@
 .kt-result-banner-scores strong:first-child { transform: translateY(-3px) rotate(-8deg); }
 .kt-result-banner-scores strong:last-child { transform: translateY(-3px) rotate(8deg); }
 .kt-result-banner-scores small { font-size: 14px; color: #73561c; transform: translateY(-4px); }
-.kt-round-result[data-outcome="loss"] .kt-result-heading { color: #fff; text-shadow: 0 2px 2px #4a211e; transform: rotate(-4deg); }
+.kt-round-result[data-finished="true"][data-outcome="loss"] .kt-result-heading { color: #fff; text-shadow: 0 2px 2px #4a211e; transform: rotate(-4deg); }
 .kt-round-result[data-outcome="loss"] .kt-result-banner-scores { background-image: url("assets/table/result/loss-panel.png"); }
 .kt-round-result[data-outcome="loss"] .kt-result-banner-scores small { color: #fff3dc; text-shadow: 0 1px #631c15; }
 .kt-round-result[data-outcome="draw"] .kt-result-banner-scores { filter: grayscale(1) drop-shadow(0 3px 3px #2225); }
